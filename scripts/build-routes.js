@@ -45,7 +45,7 @@ const rel = (p) => path.relative(ROOT, p).replace(/\\/g, '/');
 const CACHE_DIR = path.join(ROOT, 'scripts/.cache');
 const REFRESH = process.argv.includes('--refresh');
 
-const UA = 'tokyo-trip-map/1.0 (personal trip planner)';
+const UA = 'trip-website-map/1.0 (personal trip planner)';
 
 /* relation 先用 OSM 主 API 抓（穩定），失敗才用 Overpass；Overpass 主站常常 504 */
 const OSM_API = 'https://api.openstreetmap.org/api/0.6/relation/';

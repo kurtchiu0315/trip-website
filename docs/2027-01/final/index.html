@@ -1,0 +1,1905 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="v2 v2-final" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🇯🇵 北陸・京阪奈 冬季之旅 2027｜1/7 - 1/17</title>
+  <meta name="description" content="2027年1月7日至1月17日 北陸・京阪奈 冬季之旅行程表（金澤、白川鄉、京都、大阪、奈良）">
+  <meta name="theme-color" content="#FFFCF6">
+  <link rel="stylesheet" href="../../assets/itinerary.css?v=20261211a">
+  <!-- 字體非阻塞載入：CDN 連不上（例如在日本沒網路）時直接用系統內建中日文字型 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="manifest" href="../../manifest.json">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="北陸京阪奈 2027">
+<script src="../../assets/offline.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap"><link rel="stylesheet" href="../../assets/v2/core.css"><link rel="stylesheet" href="../../assets/v2/itinerary.css"><script src="../../assets/v2/v2.js" defer></script><script src="../../assets/v2/itinerary.js" defer></script>
+</head>
+<body>
+<nav class="v2-menu" aria-label="主選單"><div class="v2-menu-in"><a href="../../index.html"><span aria-hidden="true">⛩️</span>首頁</a><a href="../final/index.html" class="is-here" aria-current="page"><span aria-hidden="true">📅</span>行程</a><a href="../map/index.html"><span aria-hidden="true">🗺️</span>地圖</a><a href="../checklist/index.html"><span aria-hidden="true">✅</span>清單</a><a href="../budget/index.html"><span aria-hidden="true">💴</span>預算</a><a href="../stay/index.html"><span aria-hidden="true">🏠</span>住宿</a></div></nav>
+
+  <!-- ====== HEADER ====== -->
+  <header class="site-header" data-hero>
+    <div class="container">
+      <h1>🇯🇵 北陸・京阪奈 冬季之旅</h1>
+      <p class="trip-dates">2027年 1月7日（四）→ 1月17日（日）｜11天10夜・2 人</p>
+      <div class="toolbar">
+        <a class="tb-link" href="../../index.html">← 回首頁</a>
+        <a class="tb-link" href="../map/index.html">🗺️ 地圖</a>
+        <button id="jaToggle" type="button" aria-pressed="false" onclick="toggleJa()">🇯🇵 顯示日文地名</button>
+        <button id="themeToggle" type="button" onclick="cycleTheme()">🌗 主題</button>
+        <button id="copyDayBtn" type="button" onclick="copyDay()">📋 複製這天行程</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ====== FLIGHT BANNER ====== -->
+  <div class="flight-banner">
+    <div class="flight-row">
+      <div class="flight-item"><span>🛫</span><span><strong>去程 台灣虎航 IT252</strong> 11:50<span class="fb-ap"> TPE T1</span> → 15:35<span class="fb-ap"> KMQ 小松</span></span></div>
+    </div>
+    <div class="flight-row">
+      <div class="flight-item"><span>🛬</span><span><strong>回程 台灣虎航 IT213</strong> 18:55<span class="fb-ap"> KIX T1</span> → 21:15<span class="fb-ap"> TPE T1</span></span></div>
+    </div>
+  </div>
+
+  <!-- ====== STICKY DAY NAV ====== -->
+  <nav class="day-nav" id="dayNav" aria-label="日期切換">
+    <div class="day-nav-inner" role="tablist">
+      <button role="tab" aria-selected="true" aria-controls="day-1" onclick="showDay(1)" id="nav-1" class="active">DAY 1<br><small>1/7 (四)</small></button>
+      <button role="tab" aria-selected="false" aria-controls="day-2" onclick="showDay(2)" id="nav-2">DAY 2<br><small>1/8 (五)</small></button>
+      <button role="tab" aria-selected="false" aria-controls="day-3" onclick="showDay(3)" id="nav-3">DAY 3<br><small>1/9 (六)</small></button>
+      <button role="tab" aria-selected="false" aria-controls="day-4" onclick="showDay(4)" id="nav-4">DAY 4<br><small>1/10 (日)</small></button>
+      <button role="tab" aria-selected="false" aria-controls="day-5" onclick="showDay(5)" id="nav-5">DAY 5<br><small>1/11 (一)</small></button>
+      <button role="tab" aria-selected="false" aria-controls="day-6" onclick="showDay(6)" id="nav-6">DAY 6<br><small>1/12 (二)</small></button>
+      <button role="tab" aria-selected="false" aria-controls="day-7" onclick="showDay(7)" id="nav-7">DAY 7<br><small>1/13 (三)</small></button>
+      <button role="tab" aria-selected="false" aria-controls="day-8" onclick="showDay(8)" id="nav-8">DAY 8<br><small>1/14 (四)</small></button>
+      <button role="tab" aria-selected="false" aria-controls="day-9" onclick="showDay(9)" id="nav-9">DAY 9<br><small>1/15 (五)</small></button>
+      <button role="tab" aria-selected="false" aria-controls="day-10" onclick="showDay(10)" id="nav-10">DAY 10<br><small>1/16 (六)</small></button>
+      <button role="tab" aria-selected="false" aria-controls="day-11" onclick="showDay(11)" id="nav-11">DAY 11<br><small>1/17 (日)</small></button>
+    </div>
+  </nav>
+
+  <!-- ====== MAIN ====== -->
+  <main>
+
+    <!-- ====== DAY 1 ====== -->
+    <section class="day-section active" id="day-1" data-date="2027-01-07">
+      <div class="container">
+        <div class="day-header">
+          <div class="day-badge">
+            <span class="day-num">1</span>
+            <span class="day-label">DAY</span>
+          </div>
+          <div class="day-info">
+            <h2>Day 1｜1月7日（四）</h2>
+            <p class="date-str">抵達小松，進金澤（住 Hotel Vista 金澤）</p>
+          </div>
+        </div>
+        <div class="kind-legend"><span><b style="color:var(--primary)">▌</b>主行程＝已訂或非去不可</span><span><b style="color:var(--on-surface-muted)">┆</b>交通＝移動，不算在行程裡</span><span><b style="color:var(--secondary)">┊</b>彈性＝可左右滑動換方案</span></div>
+
+        <div class="timeline">
+
+          <div class="timeline-item is-main">
+            <div class="tl-header">
+              <span class="tl-time">15:35</span>
+              <span class="tl-icon">🛬</span>
+              <span class="tl-title">抵達小松機場（台灣虎航 IT252）</span>
+              <span class="tl-kind main">主行程</span>
+            </div>
+            <div class="tl-detail">
+              <p>桃園第 1 航廈 11:50 起飛、15:35 抵達小松（使用者機票）<sup class="src-ref"><a href="#src-it252" title="Trip.com：IT252 航班動態">[1]</a></sup>。近期實際起飛常晚 20～90 分鐘，以當天為準。入境、領行李、過海關約 16:10 才出得來（估算）。</p>
+            </div>
+            <div class="tl-tips">
+              <div class="tip info"><span class="tip-ico">💡</span><span class="tip-body"><b>平日</b><br>1/7 是週四平日，不是三連休；JR 西日本時刻表是平日班表<sup class="src-ref"><a href="#src-fc1" title="JR 西日本時刻表：小松站 2027/1/7">[2]</a></sup>。</span></div>
+            </div>
+            <a class="map-link" href="https://maps.google.com/maps?q=小松空港" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              小松空港
+            </a>
+          </div>
+
+          <div class="timeline-item is-move transport">
+            <div class="tl-header">
+              <span class="tl-time">16:40</span>
+              <span class="tl-icon">🚌</span>
+              <span class="tl-title">路線巴士｜小松機場 約 16:40 → JR 小松站 約 16:52</span>
+              <span class="tl-kind move">交通</span>
+            </div>
+            <div class="tl-detail">
+              <p><span class="cert-est" style="font-size:.74em;border:1px solid currentColor;border-radius:4px;padding:0 4px;margin-right:4px;color:var(--secondary,#4A6FA5)">估算</span>導遊型交通指引：</p>
+              <ol>
+                <li>北鐵加賀巴士的規則是「飛機抵達後約 15 分鐘發車」，車程約 12 分鐘，大人 ¥310，可用交通 IC 卡也可付現<sup class="src-ref"><a href="#src-fc2" title="北陸先端大學：小松機場 ↔ 小松站巴士時刻 2026">[3]</a></sup>。</li>
+                <li>時刻表只查到國內線對應班次：16:25 抵達的班對應約 16:40 發車；15:55 那班入境來不及。IT252 的專屬班次與 1 月班表沒有查到，現場看站牌（待補）。</li>
+                <li>周遊券<b>不能</b>搭這段巴士<sup class="src-ref"><a href="#src-pass_komatsu" title="vivianexplore.tw：JR 北陸地區鐵路周遊券（小松機場到小松站）">[4]</a></sup>。</li>
+              </ol>
+            </div>
+            <div class="tl-tips">
+              <div class="tip near"><span class="tip-ico">👉</span><span class="tip-body"><b>備案</b><br>行李多或趕不上巴士：利木津巴士直達金澤站，約 40 分鐘、約 ¥1,300（估算，未查證）。走這條就沒有經過小松站，要改在金澤站取周遊券（營業到 20:00）。</span></div>
+            </div>
+          </div>
+
+          <div class="timeline-item is-main">
+            <div class="tl-header">
+              <span class="tl-time">16:55</span>
+              <span class="tl-icon">🎫</span>
+              <span class="tl-title">小松站取北陸地區鐵路周遊券（啟用日 1/7）</span>
+              <span class="tl-kind main">主行程</span>
+            </div>
+            <div class="tl-detail">
+              <p>4 天 ¥7,000，連續使用，有效 1/7～1/10<sup class="src-ref"><a href="#src-pass" title="JR 西日本：北陸地區鐵路周遊券">[5]</a></sup>。兌換後不能更改啟用日與使用期間。取票時間為估算，要趕 17:25 那班新幹線。</p>
+            </div>
+            <div class="tl-tips">
+              <div class="tip book"><span class="tip-ico">📌</span><span class="tip-body"><b>取票要帶</b><br>護照、訂票用的信用卡、預訂編號、訂票時自設的 4 位認證號碼；綠色售票機需晶片護照<sup class="src-ref"><a href="#src-pass" title="JR 西日本：北陸地區鐵路周遊券">[5]</a></sup>。官網預約的可領取車站含小松、金澤（部落格整理）<sup class="src-ref"><a href="#src-pass_pickup" title="nicklee.tw：北陸地區鐵路周遊券（取票車站清單）">[6]</a></sup>。</span></div>
+              <div class="tip info"><span class="tip-ico">💡</span><span class="tip-body"><b>取票站與營業時間</b><br>JR 西日本官網有取票站與營業時間頁<sup class="src-ref"><a href="#src-fc3" title="JR 西日本：周遊券取票站">[7]</a></sup>；小松站窗口的 1/7 營業時間要先查（待補）。</span></div>
+            </div>
+            <a class="map-link" href="https://maps.google.com/maps?q=小松駅+石川県" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              JR 小松站
+            </a>
+          </div>
+
+          <div class="timeline-item is-move transport">
+            <div class="tl-header">
+              <span class="tl-time">17:25</span>
+              <span class="tl-icon">🚄</span>
+              <span class="tl-title">北陸新幹線つるぎ 30 號｜小松 17:25 → 金澤 17:36（自由席）</span>
+              <span class="tl-kind move">交通</span>
+            </div>
+            <div class="tl-detail">
+              <p><span class="cert-est" style="font-size:.74em;border:1px solid currentColor;border-radius:4px;padding:0 4px;margin-right:4px;color:var(--secondary,#4A6FA5)">估算</span>導遊型交通指引：</p>
+              <ol>
+                <li>小松站往金澤傍晚約每小時 1 班：16:27 つるぎ 28 號、17:25 つるぎ 30 號、18:24 つるぎ 34 號，都有自由席，約 11 分鐘<sup class="src-ref"><a href="#src-fc4" title="Yahoo! 路線情報：小松 → 金澤 2027/1/7">[8]</a></sup>。17:00 前後沒有班次。</li>
+                <li>錯過 17:25 就等 18:24；另一個選擇是 IR 石川鐵道普通車（17:06、17:20，¥580，周遊券不能用，核查者資料）。</li>
+                <li>小松 ↔ 金澤自由席車資參考 ¥1,390，周遊券抵用<sup class="src-ref"><a href="#src-fare_kz_km" title="のぞみ新幹線ナビ：金澤→小松 票價">[9]</a></sup>。</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="timeline-item is-main">
+            <div class="tl-header">
+              <span class="tl-time">17:50</span>
+              <span class="tl-icon">🏨</span>
+              <span class="tl-title">入住｜Hotel Vista 金澤<span class="ja-name">ホテルビスタ金沢</span></span>
+              <span class="tl-kind main">主行程</span>
+            </div>
+            <div class="tl-detail">
+              <p>金澤站金澤港口（西口）步行約 5 分鐘<sup class="src-ref"><a href="#src-vista_knt" title="近畿日本旅遊：Hotel Vista 金澤">[10]</a></sup>；約 17:50 入住（估算）。地址：石川縣金澤市廣岡 2-13-27。入住 15:00、退房 11:00 是訂房網站資料<sup class="src-ref"><a href="#src-vista_ltike" title="L-tike：Hotel Vista 金澤（入住退房時間）">[11]</a></sup>，飯店官方頁沒有找到，以訂單為準。</p>
+            </div>
+            <div class="tl-tips">
+              <div class="tip info"><span class="tip-ico">💡</span><span class="tip-body"><b>大浴場</b><br>男女分開的大浴場（微細氣泡浴、寢湯），<b>不是溫泉</b>；開放 6:00–10:00、16:00–24:00（另一頁寫到 25:00）。<b>不提供浴巾</b>，要帶客房毛巾<sup class="src-ref"><a href="#src-vista_knt" title="近畿日本旅遊：Hotel Vista 金澤">[10]</a></sup>。沒有露天風呂、三溫暖、包場風呂。</span></div>
+              <div class="tip warn"><span class="tip-ico">⚠️</span><span class="tip-body"><b>早餐不含</b><br>這筆訂單<b>沒有含早餐</b>（使用者確認）。館內餐廳有和洋自助早餐，加購約每位大人 ¥1,800<sup class="src-ref"><a href="#src-vista_newt" title="NEWT：Hotel Vista 金澤（早餐費用）">[12]</a></sup>；也可在金澤站先買。</span></div>
+              <div class="tip info"><span class="tip-ico">💡</span><span class="tip-body"><b>其他設施</b><br>洗衣區、餐廳、付費停車場；入住前可寄放行李<sup class="src-ref"><a href="#src-vista_icotto" title="icotto：Hotel Vista 金澤（設施）">[13]</a></sup>；退房後也可寄放行李（使用者確認）。</span></div>
+            </div>
+            <a class="map-link" href="https://maps.google.com/maps?q=石川県金沢市広岡2-13-27" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              Hotel Vista 金澤
+            </a>
+          </div>
+
+          <div class="timeline-item is-flex is-suggest">
+            <div class="tl-header">
+              <span class="tl-time">19:15</span>
+              <span class="tl-icon">🍢</span>
+              <span class="tl-title">晚餐｜金澤關東煮</span>
+              <span class="tl-kind flex">彈性</span><span class="tl-plan" aria-hidden="true">A</span>
+            </div>
+            <div class="plans" data-plans>
+              <div class="plans-nav"><span class="plans-hint">方案</span><button type="button" class="plan-arrow" data-dir="-1" aria-label="上一個方案">‹</button><div class="plan-dots"><button type="button" class="plan-dot active" data-i="0" aria-label="方案 A">A</button><button type="button" class="plan-dot" data-i="1" aria-label="方案 B">B</button></div><button type="button" class="plan-arrow" data-dir="1" aria-label="下一個方案">›</button></div>
+              <div class="plans-viewport">
+                <div class="plans-track">
+                  <div class="plan is-active" data-i="0" data-icon="🍢" role="tabpanel" aria-label="首選"><span class="plan-title" hidden>晚餐｜金澤關東煮</span><div class="plan-head"><span class="plan-tag">A</span>金澤關東煮（估算）</div><div class="plan-body"><div class="tl-detail"><p>金澤關東煮有車麩、梅貝、高湯蛋捲等特色。店名沒有指定（待補），名店常有固定公休、傍晚排隊，先定店名再查 1/7（週四）有沒有營業。</p></div></div></div>
+                  <div class="plan" data-i="1" data-icon="🍤" role="tabpanel" aria-label="方案 B"><span class="plan-title" hidden>晚餐｜百番街 天婦羅、鹽烤喉黑魚</span><div class="plan-head"><span class="plan-tag">B</span>金澤站百番街（估算）</div><div class="plan-body"><div class="tl-detail"><p>炸蝦天婦羅、鹽烤喉黑魚都是熟食（未查證店家與營業時間）。旅伴不吃生海鮮：金澤的甜蝦、白蝦預設是生食，要指定唐揚或天婦羅。</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="day-maps">
+          <h4>📍 今日相關地圖</h4>
+          <div class="map-list">
+            <a class="map-chip map-chip-primary" href="../map/index.html?day=1">🗺️ 在地圖上看這天</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== DAY 2 ====== -->
+    <section class="day-section" id="day-2" data-date="2027-01-08">
+      <div class="container">
+        <div class="day-header">
+          <div class="day-badge">
+            <span class="day-num">2</span>
+            <span class="day-label">DAY</span>
+          </div>
+          <div class="day-info">
+            <h2>Day 2｜1月8日（五）</h2>
+            <p class="date-str">白川鄉合掌村</p>
+          </div>
+        </div>
+        <div class="kind-legend"><span><b style="color:var(--primary)">▌</b>主行程＝已訂或非去不可</span><span><b style="color:var(--on-surface-muted)">┆</b>交通＝移動，不算在行程裡</span><span><b style="color:var(--secondary)">┊</b>彈性＝可左右滑動換方案</span></div>
+
+        <div class="timeline">
+
+          <div class="timeline-item is-move transport">
+            <div class="tl-header">
+              <span class="tl-time">07:25</span>
+              <span class="tl-icon">🚶</span>
+              <span class="tl-title">步行｜Hotel Vista → 金澤站</span>
+              <span class="tl-kind move">交通</span>
+            </div>
+            <div class="tl-detail">
+              <p><span class="cert-est" style="font-size:.74em;border:1px solid currentColor;border-radius:4px;padding:0 4px;margin-right:4px;color:var(--secondary,#4A6FA5)">估算</span>導遊型交通指引：</p>
+              <ol>
+                <li>07:25 從飯店出門（估算）；金澤站金澤港口（西口）步行約 5 分鐘<sup class="src-ref"><a href="#src-vista_knt" title="近畿日本旅遊：Hotel Vista 金澤">[10]</a></sup>。</li>
+              </ol>
+            </div>
+            <div class="tl-tips">
+              <div class="tip warn"><span class="tip-ico">⚠️</span><span class="tip-body"><b>早餐</b><br>Hotel Vista 這筆訂單<b>沒有含早餐</b>。選項：加購館內自助早餐約每位大人 ¥1,800<sup class="src-ref"><a href="#src-vista_newt" title="NEWT：Hotel Vista 金澤（早餐費用）">[12]</a></sup>（用餐時間未查），或在金澤站先買早餐、水、暖暖包。</span></div>
+            </div>
+            <a class="map-link" href="https://maps.google.com/maps?q=金沢駅" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              JR 金澤站
+            </a>
+          </div>
+
+          <div class="timeline-item is-move transport">
+            <div class="tl-header">
+              <span class="tl-time">07:47</span>
+              <span class="tl-icon">🚄</span>
+              <span class="tl-title">新幹線つるぎ 62 號｜金澤 07:47 → 新高岡 08:01（周遊券自由席）</span>
+              <span class="tl-kind move">交通</span>
+            </div>
+            <div class="tl-detail">
+              <p>導遊型交通指引：</p>
+              <ol>
+                <li>搭 07:47 的つるぎ 62 號（Google 地圖顯示 08:02 到）<sup class="src-ref"><a href="#src-tt_kz_stk" title="駅探：金澤→新高岡 新幹線時刻">[14]</a></sup>。</li>
+                <li>保險版是 07:19 發的はくたか 554 號（07:33 到）<sup class="src-ref"><a href="#src-tt_kz_stk" title="駅探：金澤→新高岡 新幹線時刻">[14]</a></sup>；金澤出發的巴士班次當初顯示 0 座位，所以改在新高岡上車。</li>
+                <li>金澤 ↔ 新高岡自由席車資參考 ¥1,560，周遊券抵用<sup class="src-ref"><a href="#src-fare_kz_stk" title="のぞみ新幹線ナビ：金澤→新高岡 票價">[15]</a></sup>。</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="timeline-item is-move transport">
+            <div class="tl-header">
+              <span class="tl-time">08:30</span>
+              <span class="tl-icon">🚌</span>
+              <span class="tl-title">高速巴士｜新高岡站南口 08:30 → 白川鄉（荻町）09:55</span>
+              <span class="tl-kind move">交通</span>
+            </div>
+            <div class="tl-detail">
+              <p>導遊型交通指引：</p>
+              <ol>
+                <li>新高岡站南口上車，¥2,200；終點是高山，白川鄉是中途站<sup class="src-ref"><a href="#src-jbo_out" title="Japan Bus Online：金澤→白川鄉 2027/1/8 班次">[16]</a></sup>。</li>
+                <li>使用者已訂好這一班。南口站牌確切位置未查（待補）。</li>
+                <li>08:15 高岡站前、09:00 砺波站南口是同一班車的前後站<sup class="src-ref"><a href="#src-jbo_out" title="Japan Bus Online：金澤→白川鄉 2027/1/8 班次">[16]</a></sup>。</li>
+                <li>濃飛巴士官網有這條白川鄉路線的說明<sup class="src-ref"><a href="#src-fc5" title="濃飛巴士：白川鄉路線">[17]</a></sup>。</li>
+              </ol>
+            </div>
+            <div class="tl-tips">
+              <div class="tip info"><span class="tip-ico">💡</span><span class="tip-body"><b>冬天裝備與現金</b><br>穿防水鞋加簡易冰爪；帶現金。</span></div>
+            </div>
+            <a class="map-link" href="https://maps.google.com/maps?q=新高岡駅" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              新高岡站（南口）
+            </a>
+          </div>
+
+          <div class="timeline-item is-main">
+            <div class="tl-header">
+              <span class="tl-time">09:55</span>
+              <span class="tl-icon">🏘️</span>
+              <span class="tl-title">抵達白川鄉（荻町）合掌村</span>
+              <span class="tl-kind main">主行程</span>
+            </div>
+            <div class="tl-detail">
+              <p>高速巴士 09:55 抵達荻町<sup class="src-ref"><a href="#src-jbo_out" title="Japan Bus Online：金澤→白川鄉 2027/1/8 班次">[16]</a></sup>。停留約 3.5～4 小時（估算）；合掌屋和店家約 9:00 開（估算）。</p>
+            </div>
+            <div class="tl-tips">
+              <div class="tip info"><span class="tip-ico">💡</span><span class="tip-body"><b>雪況未查</b><br>1 月上旬通常有積雪，但今年雪況未查；可搜尋「白川郷 ライブカメラ」（估算）。</span></div>
+              <div class="tip info"><span class="tip-ico">💡</span><span class="tip-body"><b>點燈不影響</b><br>白川鄉合掌村 2027 點燈日是 1/11、1/17、1/24、1/31，完全預約制；<b>1/8 不受影響</b>，白天不用預約<sup class="src-ref"><a href="#src-lightup" title="白川鄉點燈 2027 日期與預約">[18]</a></sup><sup class="src-ref"><a href="#src-lightup2" title="GOOD LUCK TRIP：白川鄉點燈">[19]</a></sup>。</span></div>
+              <div class="tip info"><span class="tip-ico">💡</span><span class="tip-body"><b>便利商店</b><br>白川鄉唯一的便利商店是ニューヤマザキデイリーストア 飛騨白川郷店<sup class="src-ref"><a href="#src-shira_shop" title="白川鄉觀光協會：吃與買">[20]</a></sup>。</span></div>
+              <div class="tip warn"><span class="tip-ico">⚠️</span><span class="tip-body"><b>冬季延誤</b><br>冬季巴士可能因雪況或停車場排隊延誤；到站時間以當天為準（核查者提醒，估算）。</span></div>
+            </div>
+            <a class="map-link" href="https://maps.google.com/maps?q=白川郷 荻町合掌造り集落" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              白川鄉 荻町合掌村
+            </a>
+          </div>
+
+          <div class="timeline-item is-flex">
+            <div class="tl-header">
+              <span class="tl-time">10:00</span>
+              <span class="tl-icon">📸</span>
+              <span class="tl-title">展望台看全景，逛村子，進合掌屋參觀</span>
+              <span class="tl-kind flex">彈性</span>
+            </div>
+            <div class="tl-detail">
+              <p><span class="cert-est" style="font-size:.74em;border:1px solid currentColor;border-radius:4px;padding:0 4px;margin-right:4px;color:var(--secondary,#4A6FA5)">估算</span>10:00～11:45（估算）。<b>冬季（約 12 月至 3 月）往展望台的步道封閉</b>，官方地圖標示「Closed during winter」，要搭接駁車：從和田家附近的站牌發車，9:00–15:40 每 20 分鐘一班，車程約 10 分鐘，單程 ¥300、上車付款（官方地圖 2025 年 11 月版，出發前再確認）<sup class="src-ref"><a href="#src-fc6" title="白川鄉觀光協會：官方地圖（展望台接駁車）">[21]</a></sup>。和田家、神田家是我提出的常見選擇，營業時間與門票沒有查。</p>
+            </div>
+          </div>
+
+          <div class="timeline-item is-flex is-suggest">
+            <div class="tl-header">
+              <span class="tl-time">11:45</span>
+              <span class="tl-icon">🍲</span>
+              <span class="tl-title">午餐｜いろり（合掌屋改裝的鄉土料理）</span>
+              <span class="tl-kind flex">彈性</span><span class="tl-plan" aria-hidden="true">A</span>
+            </div>
+            <div class="plans" data-plans>
+              <div class="plans-nav"><span class="plans-hint">方案</span><button type="button" class="plan-arrow" data-dir="-1" aria-label="上一個方案">‹</button><div class="plan-dots"><button type="button" class="plan-dot active" data-i="0" aria-label="方案 A">A</button><button type="button" class="plan-dot" data-i="1" aria-label="方案 B">B</button><button type="button" class="plan-dot" data-i="2" aria-label="方案 C">C</button><button type="button" class="plan-dot" data-i="3" aria-label="方案 D">D</button></div><button type="button" class="plan-arrow" data-dir="1" aria-label="下一個方案">›</button></div>
+              <div class="plans-viewport">
+                <div class="plans-track">
+                  <div class="plan is-active" data-i="0" data-icon="🍲" role="tabpanel" aria-label="首選"><span class="plan-title" hidden>午餐｜いろり（合掌屋改裝的鄉土料理）</span><div class="plan-head"><span class="plan-tag">A</span>朴葉味噌、鄉土料理</div><div class="plan-body"><div class="tl-detail"><p>荻町 374-1，巴士站步行約 5 分鐘；午間 10:00–14:00<sup class="src-ref"><a href="#src-shira_food" title="白川鄉美食 15 選">[22]</a></sup>。餐廳收得早。</p></div></div></div>
+                  <div class="plan" data-i="1" data-icon="🍢" role="tabpanel" aria-label="方案 B"><span class="plan-title" hidden>午餐｜おけさ（飛驒牛握壽司）</span><div class="plan-head"><span class="plan-tag">B</span>飛驒牛握壽司、串燒類</div><div class="plan-body"><div class="tl-detail"><p>荻町 151；11:00–15:00，賣完為止，不定休<sup class="src-ref"><a href="#src-shira_cafe" title="岐阜縣觀光：白川鄉咖啡與邊走邊吃">[23]</a></sup>。旅伴不吃生食：請店家多烤一點（よく炙ってください）。</p></div></div></div>
+                  <div class="plan" data-i="2" data-icon="🍵" role="tabpanel" aria-label="方案 C"><span class="plan-title" hidden>午餐｜白水園（合掌屋裡的和食店）</span><div class="plan-head"><span class="plan-tag">C</span>朴葉味噌御膳</div><div class="plan-body"><div class="tl-detail"><p>合掌屋裡的和食店，有朴葉味噌御膳<sup class="src-ref"><a href="#src-shira_shop" title="白川鄉觀光協會：吃與買">[20]</a></sup>。營業時間未查。</p></div></div></div>
+                  <div class="plan" data-i="3" data-icon="🍡" role="tabpanel" aria-label="方案 D"><span class="plan-title" hidden>小吃｜五平餅、飛驒牛可樂餅、串燒</span><div class="plan-head"><span class="plan-tag">D</span>邊走邊吃</div><div class="plan-body"><div class="tl-detail"><p>どっこらしょ在天守閣展望台旁，賣飛驒牛可樂餅、串燒、咖啡<sup class="src-ref"><a href="#src-shira_shop" title="白川鄉觀光協會：吃與買">[20]</a></sup>。</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-item is-move transport">
+            <div class="tl-header">
+              <span class="tl-time">13:50</span>
+              <span class="tl-icon">🚌</span>
+              <span class="tl-title">高速巴士｜白川鄉 13:50 → 金澤站西口 15:05（直達）</span>
+              <span class="tl-kind move">交通</span>
+            </div>
+            <div class="tl-detail">
+              <p>導遊型交通指引：</p>
+              <ol>
+                <li>白川鄉 13:50 發、金澤站西口 15:05 到，¥2,900，濃飛巴士直達，需預約（已訂）<sup class="src-ref"><a href="#src-jbo_back" title="Japan Bus Online：白川鄉→金澤／高岡／富山 2027/1/8 班次">[24]</a></sup><sup class="src-ref"><a href="#src-fc5" title="濃飛巴士：白川鄉路線">[17]</a></sup>。</li>
+                <li>13:30 就往巴士站走。</li>
+              </ol>
+            </div>
+            <div class="tl-tips">
+              <div class="tip book"><span class="tip-ico">📌</span><span class="tip-body"><b>改期與取消</b><br>付款後不能改班次，只能取消重訂；期限前可在 Manage my Booking 自行取消，手續費依路線而定；過了期限或沒搭車不退款<sup class="src-ref"><a href="#src-jbo_faq" title="Japan Bus Online：FAQ（取消規則）">[25]</a></sup>。因天候停駛可免手續費退款<sup class="src-ref"><a href="#src-jbo_faq" title="Japan Bus Online：FAQ（取消規則）">[25]</a></sup>。</span></div>
+            </div>
+          </div>
+
+          <div class="timeline-item is-main">
+            <div class="tl-header">
+              <span class="tl-time">15:05</span>
+              <span class="tl-icon">🛬</span>
+              <span class="tl-title">抵達金澤站西口</span>
+              <span class="tl-kind main">主行程</span>
+            </div>
+            <div class="tl-detail">
+              <p>巴士 15:05 抵達金澤站西口<sup class="src-ref"><a href="#src-jbo_back" title="Japan Bus Online：白川鄉→金澤／高岡／富山 2027/1/8 班次">[24]</a></sup>。冬季雪況可能延誤，晚到時東茶屋街多數店家 17:00 關門，可改去金澤站周邊直接吃晚餐。</p>
+            </div>
+            <a class="map-link" href="https://maps.google.com/maps?q=金沢駅" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              JR 金澤站
+            </a>
+          </div>
+
+          <div class="timeline-item is-flex">
+            <div class="tl-header">
+              <span class="tl-time">15:40</span>
+              <span class="tl-icon">🏮</span>
+              <span class="tl-title">東茶屋街、主計町</span>
+              <span class="tl-kind flex">彈性</span><span class="tl-plan" aria-hidden="true">A</span>
+            </div>
+            <div class="plans" data-plans>
+              <div class="plans-nav"><span class="plans-hint">方案</span><button type="button" class="plan-arrow" data-dir="-1" aria-label="上一個方案">‹</button><div class="plan-dots"><button type="button" class="plan-dot active" data-i="0" aria-label="方案 A">A</button></div><button type="button" class="plan-arrow" data-dir="1" aria-label="下一個方案">›</button></div>
+              <div class="plans-viewport">
+                <div class="plans-track">
+                  <div class="plan is-active" data-i="0" data-icon="🏮" role="tabpanel" aria-label="首選"><span class="plan-title" hidden>東茶屋街、主計町</span><div class="plan-head"><span class="plan-tag">A</span>原訂行程</div><div class="plan-body"><div class="tl-detail"><p><span class="cert-est" style="font-size:.74em;border:1px solid currentColor;border-radius:4px;padding:0 4px;margin-right:4px;color:var(--secondary,#4A6FA5)">估算</span>店家多半 17:00 前後關；金澤 1 月約 17:00 天黑（估算）。東茶屋街在金澤站東側，從金澤站西口要穿過車站到東口，再搭公車（約 10～15 分鐘，核查者估算；路線與車資沒查，待補）。</p></div></div></div>
+                </div>
+              </div>
+            </div>
+            <a class="map-link" href="https://maps.google.com/maps?q=東茶屋街" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              東茶屋街
+            </a>
+          </div>
+
+          <div class="timeline-item is-flex is-suggest">
+            <div class="tl-header">
+              <span class="tl-time">18:00</span>
+              <span class="tl-icon">🦐</span>
+              <span class="tl-title">晚餐｜甜蝦唐揚、炸蝦天婦羅</span>
+              <span class="tl-kind flex">彈性</span><span class="tl-plan" aria-hidden="true">A</span>
+            </div>
+            <div class="plans" data-plans>
+              <div class="plans-nav"><span class="plans-hint">方案</span><button type="button" class="plan-arrow" data-dir="-1" aria-label="上一個方案">‹</button><div class="plan-dots"><button type="button" class="plan-dot active" data-i="0" aria-label="方案 A">A</button><button type="button" class="plan-dot" data-i="1" aria-label="方案 B">B</button><button type="button" class="plan-dot" data-i="2" aria-label="方案 C">C</button></div><button type="button" class="plan-arrow" data-dir="1" aria-label="下一個方案">›</button></div>
+              <div class="plans-viewport">
+                <div class="plans-track">
+                  <div class="plan is-active" data-i="0" data-icon="🦐" role="tabpanel" aria-label="首選"><span class="plan-title" hidden>晚餐｜甜蝦唐揚、炸蝦天婦羅</span><div class="plan-head"><span class="plan-tag">A</span>熟食的蝦類（估算）</div><div class="plan-body"><div class="tl-detail"><p>金澤的甜蝦預設是生食，要指定唐揚或天婦羅（未查證店家）。</p></div></div></div>
+                  <div class="plan" data-i="1" data-icon="🍳" role="tabpanel" aria-label="方案 B"><span class="plan-title" hidden>晚餐｜Hanton 飯（蛋包飯上放炸蝦）</span><div class="plan-head"><span class="plan-tag">B</span>金澤鄉土洋食（估算）</div><div class="plan-body"><div class="tl-detail"><p>蛋包飯上放炸蝦，是熟食（未查證店家）。</p></div></div></div>
+                  <div class="plan" data-i="2" data-icon="🍢" role="tabpanel" aria-label="方案 C"><span class="plan-title" hidden>晚餐｜金澤關東煮</span><div class="plan-head"><span class="plan-tag">C</span>關東煮（估算）</div><div class="plan-body"><div class="tl-detail"><p>車麩、梅貝、高湯蛋捲（未查證店家）。</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-item is-flex">
+            <div class="tl-header">
+              <span class="tl-time">20:00</span>
+              <span class="tl-icon">♨️</span>
+              <span class="tl-title">回飯店泡大浴場</span>
+              <span class="tl-kind flex">彈性</span>
+            </div>
+            <div class="tl-detail">
+              <p>大浴場開放到 24:00，不是溫泉，不提供浴巾<sup class="src-ref"><a href="#src-vista_knt" title="近畿日本旅遊：Hotel Vista 金澤">[10]</a></sup>。</p>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="day-maps">
+          <h4>📍 今日相關地圖</h4>
+          <div class="map-list">
+            <a class="map-chip map-chip-primary" href="../map/index.html?day=2">🗺️ 在地圖上看這天</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== DAY 3 ====== -->
+    <section class="day-section" id="day-3" data-date="2027-01-09">
+      <div class="container">
+        <div class="day-header">
+          <div class="day-badge">
+            <span class="day-num">3</span>
+            <span class="day-label">DAY</span>
+          </div>
+          <div class="day-info">
+            <h2>Day 3｜1月9日（六）</h2>
+            <p class="date-str">清晨雨晴海岸（看天氣），下午山中溫泉雙人湯（待確認）</p>
+          </div>
+        </div>
+        <div class="kind-legend"><span><b style="color:var(--primary)">▌</b>主行程＝已訂或非去不可</span><span><b style="color:var(--on-surface-muted)">┆</b>交通＝移動，不算在行程裡</span><span><b style="color:var(--secondary)">┊</b>彈性＝可左右滑動換方案</span></div>
+
+        <div class="timeline">
+
+          <div class="timeline-item is-flex">
+            <div class="tl-header">
+              <span class="tl-time">06:30</span>
+              <span class="tl-icon">🌤️</span>
+              <span class="tl-title">看天氣決定去不去雨晴海岸</span>
+              <span class="tl-kind flex">彈性</span>
+            </div>
+            <div class="tl-detail">
+              <p><span class="cert-est" style="font-size:.74em;border:1px solid currentColor;border-radius:4px;padding:0 4px;margin-right:4px;color:var(--secondary,#4A6FA5)">估算</span>看不到立山就不去，睡到 9 點（估算）。高岡市與道之驛雨晴沒有找到官方即時影像頁，看天氣預報與現場照片（可用的即時影像連結待補）。雨晴 1 月看得到立山的機率，查到的數字不可靠，當作運氣好的加分。要去的話約 07:00 前從飯店出門，早餐在車站買或外食（訂單不含早餐）。</p>
+            </div>
+            <div class="tl-tips">
+              <div class="tip info"><span class="tip-ico">💡</span><span class="tip-body"><b>三連休第一天</b><br>1/9（六）到 1/11（一）是日本三連休，1/11 是成人之日<sup class="src-ref"><a href="#src-ebisu" title="京都觀光 Navi：十日惠美須大祭 2027">[27]</a></sup>。</span></div>
+            </div>
+          </div>
+
+          <div class="timeline-item is-move transport">
+            <div class="tl-header">
+              <span class="tl-time">07:19</span>
+              <span class="tl-icon">🚄</span>
+              <span class="tl-title">新幹線はくたか 554 號｜金澤 07:19 → 新高岡 07:33</span>
+              <span class="tl-kind move">交通</span>
+            </div>
+            <div class="tl-detail">
+              <p>導遊型交通指引：</p>
+              <ol>
+                <li>飯店步行約 5 分鐘到金澤站<sup class="src-ref"><a href="#src-vista_knt" title="近畿日本旅遊：Hotel Vista 金澤">[10]</a></sup>。</li>
+                <li>搭 07:19 的はくたか 554 號（周遊券自由席），07:33 到新高岡<sup class="src-ref"><a href="#src-tt_kz_stk" title="駅探：金澤→新高岡 新幹線時刻">[14]</a></sup>。</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="timeline-item is-move transport">
+            <div class="tl-header">
+              <span class="tl-time">07:50</span>
+              <span class="tl-icon">🚃</span>
+              <span class="tl-title">JR 城端線・氷見線｜新高岡 07:50 → 高岡轉車 → 雨晴 08:28</span>
+              <span class="tl-kind move">交通</span>
+            </div>
+            <div class="tl-detail">
+              <p>導遊型交通指引：</p>
+              <ol>
+                <li>新高岡 07:50 發，高岡轉車，08:28 到雨晴<sup class="src-ref"><a href="#src-tt_stk_ama" title="NAVITIME：新高岡→雨晴">[28]</a></sup>。</li>
+                <li>新高岡 ↔ 雨晴車資參考 ¥240，周遊券抵用<sup class="src-ref"><a href="#src-fare_stk_ama" title="駅探：新高岡→雨晴 票價">[29]</a></sup>。</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="timeline-item is-main">
+            <div class="tl-header">
+              <span class="tl-time">08:30</span>
+              <span class="tl-icon">🌊</span>
+              <span class="tl-title">雨晴海岸</span>
+              <span class="tl-kind main">主行程</span>
+            </div>
+            <div class="tl-detail">
+              <p>08:30～09:15。JR 冰見線雨晴站步行 5 分鐘，隔著富山灣看 3,000 公尺級的立山連峰<sup class="src-ref"><a href="#src-amaharashi" title="GOOD LUCK TRIP：雨晴海岸">[30]</a></sup>。雨晴站往高岡的班次少（09:03、09:38、10:30），要趕 09:38。</p>
+            </div>
+            <div class="tl-tips">
+              <div class="tip info"><span class="tip-ico">💡</span><span class="tip-body"><b>替代案</b><br>只在走替代案時需要：雨晴溫泉 磯はなび（高岡市太田 88-1，電話 0766-44-6161）日歸方案，個室＋會席午餐＋入浴 10:00–15:00，兩人利用時每人 ¥9,900，週二、四休，雨晴站免費接送要先打電話；貸切風呂限部分方案，能否使用待確認<sup class="src-ref"><a href="#src-isohanabi" title="高岡觀光 Navi：雨晴溫泉 磯はなび">[31]</a></sup><sup class="src-ref"><a href="#src-isohanabi_r" title="樂天旅遊：磯はなび 日歸方案">[32]</a></sup>。</span></div>
+            </div>
+            <a class="map-link" href="https://maps.google.com/maps?q=雨晴海岸" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              雨晴海岸
+            </a>
+          </div>
+
+          <div class="timeline-item is-move transport">
+            <div class="tl-header">
+              <span class="tl-time">09:38</span>
+              <span class="tl-icon">🚃</span>
+              <span class="tl-title">回程｜雨晴 09:38 → 高岡 → 新高岡 10:16 → 金澤 11:01</span>
+              <span class="tl-kind move">交通</span>
+            </div>
+            <div class="tl-detail">
+              <p>導遊型交通指引：</p>
+              <ol>
+                <li>雨晴 09:38 發（JR 氷見線）→ 高岡 10:00 到、10:13 發（JR 城端線）→ 新高岡 10:16 到、10:47 發はくたか 553 號 → 金澤 11:01 到（IC 約 ¥1,870，含自由席特急費 ¥880）<sup class="src-ref"><a href="#src-fc8" title="Yahoo! 路線情報：雨晴 → 金澤 2027/1/9">[33]</a></sup>。</li>
+                <li>上一班是 09:03 發（在高岡轉あいの風とやま鉄道，10:45 到金澤，約 ¥1,110）；下一班是 10:30 發、11:43 到。</li>
+                <li>周遊券抵用的是新幹線與 JR 區間（fares 的試算含雨晴往返）。</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="timeline-item is-move transport">
+            <div class="tl-header">
+              <span class="tl-time">12:05</span>
+              <span class="tl-icon">🚄</span>
+              <span class="tl-title">新幹線つるぎ 21 號｜金澤 12:05 → 加賀溫泉 12:23（周遊券自由席）</span>
+              <span class="tl-kind move">交通</span>
+            </div>
+            <div class="tl-detail">
+              <p>導遊型交通指引：</p>
+              <ol>
+                <li>11:01 回到金澤後在金澤休息，搭 12:05 つるぎ 21 號，12:23 到加賀溫泉；11:05 つるぎ 19 號（11:23 到）只有 4 分鐘轉乘，太緊<sup class="src-ref"><a href="#src-fc9" title="Yahoo! 路線情報：金澤 → 加賀溫泉 2027/1/9">[34]</a></sup>。</li>
+                <li><b>沒有 11:20、11:35 發的新幹線</b>；11:54 かがやき 507 號是全車指定席，要另付指定席特急券。</li>
+                <li>金澤 ↔ 加賀溫泉自由席車資參考 ¥2,640，周遊券抵用<sup class="src-ref"><a href="#src-fare_kz_kaga" title="のぞみ新幹線ナビ：金澤→加賀溫泉 票價">[35]</a></sup>。</li>
+              </ol>
+            </div>
+            <a class="map-link" href="https://maps.google.com/maps?q=金沢駅" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              JR 金澤站
+            </a>
+          </div>
+
+          <div class="timeline-item is-move transport">
+            <div class="tl-header">
+              <span class="tl-time">12:30</span>
+              <span class="tl-icon">🚌</span>
+              <span class="tl-title">路線巴士｜加賀溫泉站 12:30 → 山中溫泉 13:01</span>
+              <span class="tl-kind move">交通</span>
+            </div>
+            <div class="tl-detail">
+              <p>導遊型交通指引：</p>
+              <ol>
+                <li>北鐵加賀巴士溫泉山中線，每天行駛、1/9 週六有班；約 31 分鐘，車資約 ¥470（參考），下車付款<sup class="src-ref"><a href="#src-fc7" title="加賀溫泉鄉：路線巴士時刻（溫泉山中線）">[26]</a></sup><sup class="src-ref"><a href="#src-kaga_bus_nav" title="NAVITIME：山中溫泉→加賀溫泉站 巴士">[36]</a></sup>。</li>
+                <li>12:23 下新幹線到 12:30 發車只有 7 分鐘，錯過就搭 12:50（參考）。</li>
+                <li><b>付款方式</b>：可付現金（帶零錢）；也可用信用卡或簽帳卡觸碰付款，接受 Visa、JCB、American Express、Diners Club、Discover、銀聯，<b>不接受 Mastercard</b>；北鐵自家的 ICa 卡可用。Suica、ICOCA 等全國交通 IC 卡在加賀地區能不能用沒有官方資料證實，不要依賴。</li>
+              </ol>
+            </div>
+            <a class="map-link" href="https://maps.google.com/maps?q=加賀温泉駅" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              加賀溫泉站
+            </a>
+          </div>
+
+          <div class="timeline-item is-flex">
+            <div class="tl-header">
+              <span class="tl-time">13:00</span>
+              <span class="tl-icon">🏞️</span>
+              <span class="tl-title">山中溫泉：溫泉街午餐、蟋蟀橋、鶴仙溪雪景</span>
+              <span class="tl-kind flex">彈性</span><span class="tl-plan" aria-hidden="true">A</span>
+            </div>
+            <div class="plans" data-plans>
+              <div class="plans-nav"><span class="plans-hint">方案</span><button type="button" class="plan-arrow" data-dir="-1" aria-label="上一個方案">‹</button><div class="plan-dots"><button type="button" class="plan-dot active" data-i="0" aria-label="方案 A">A</button></div><button type="button" class="plan-arrow" data-dir="1" aria-label="下一個方案">›</button></div>
+              <div class="plans-viewport">
+                <div class="plans-track">
+                  <div class="plan is-active" data-i="0" data-icon="🏞️" role="tabpanel" aria-label="首選"><span class="plan-title" hidden>山中溫泉：溫泉街午餐、蟋蟀橋、鶴仙溪雪景</span><div class="plan-head"><span class="plan-tag">A</span>原訂行程</div><div class="plan-body"><div class="tl-detail"><p><span class="cert-est" style="font-size:.74em;border:1px solid currentColor;border-radius:4px;padding:0 4px;margin-right:4px;color:var(--secondary,#4A6FA5)">估算</span>午餐吃溫泉街現炸可樂餅、寒鰤涮涮鍋或冰見牛（food_guide，未查證店家）。蟋蟀橋、鶴仙溪雪景。</p></div></div></div>
+                </div>
+              </div>
+            </div>
+            <a class="map-link" href="https://maps.google.com/maps?q=こおろぎ橋+山中温泉" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              蟋蟀橋（こおろぎ橋）
+            </a>
+          </div>
+
+          <div class="timeline-item is-main">
+            <div class="tl-header">
+              <span class="tl-time">14:30</span>
+              <span class="tl-icon">♨️</span>
+              <span class="tl-title">お花見久兵衛 包場露天風呂（雙人）：待確認</span>
+              <span class="tl-kind main">主行程</span>
+            </div>
+            <div class="tl-detail">
+              <p><b>目前沒有訂，1 月是否販售也不知道（待確認）</b>。包場露天風呂日歸方案，面向溪谷；2025/10 新聞稿的通常價是 ¥2,500（含稅，10/20 起限期特價 ¥2,300），現價未確認；新聞稿連結現在回 404，樂天的日歸頁目前顯示沒有可預約方案<sup class="src-ref"><a href="#src-kyubei" title="お花見久兵衛 新聞稿（包場露天風呂日歸方案）">[37]</a></sup>。可訂時段、每次多久都查不到，要直接打電話給旅館（0761-78-1301）或在じゃらん確認。</p>
+            </div>
+            <div class="tl-tips">
+              <div class="tip book"><span class="tip-ico">📌</span><span class="tip-body"><b>最優先要訂</b><br>じゃらん「遊び・体験」；那天是三連休週六。如果 1 月沒有販售，下午的主要行程就不成立（待確認，備案待補）。</span></div>
+              <div class="tip info"><span class="tip-ico">💡</span><span class="tip-body"><b>交通</b><br>山中溫泉巴士總站到お花見久兵衛計程車約 5 分鐘（估算）。</span></div>
+            </div>
+            <a class="map-link" href="https://maps.google.com/maps?q=お花見久兵衛+山中温泉" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              お花見久兵衛
+            </a>
+          </div>
+
+          <div class="timeline-item is-move transport">
+            <div class="tl-header">
+              <span class="tl-time">17:08</span>
+              <span class="tl-icon">🚌</span>
+              <span class="tl-title">路線巴士｜山中溫泉 17:08 → 加賀溫泉站 17:41</span>
+              <span class="tl-kind move">交通</span>
+            </div>
+            <div class="tl-detail">
+              <p>導遊型交通指引：</p>
+              <ol>
+                <li>1/9（週六）山中溫泉 → 加賀溫泉站班次：14:00（14:33 到）、14:53（15:23）、15:50（16:21）、<b>17:08（17:41）</b>、17:35（18:06）、18:35（19:06，末班）<sup class="src-ref"><a href="#src-fc7" title="加賀溫泉鄉：路線巴士時刻（溫泉山中線）">[26]</a></sup>。</li>
+                <li><b>不要搭 16:27</b>：那是 15:55 從加賀溫泉站開來的車抵達山中溫泉的時間，下一站往栢野，不會到加賀溫泉站。14:17 與 18:52 的車也往栢野。</li>
+                <li>泡完湯再走，預設搭 17:08；想早走搭 15:50（16:21 到，接 17:18 つるぎ 30 號，17:36 到金澤）；最晚實際可搭 17:35。</li>
+                <li>付款方式見 12:30 那張卡。山中溫泉 → 加賀溫泉站計程車約 20 分鐘（估算）。</li>
+              </ol>
+            </div>
+            <div class="tl-tips">
+              <div class="tip warn"><span class="tip-ico">⚠️</span><span class="tip-body"><b>暴風雪</b><br>暴風雪時改留在金澤。</span></div>
+            </div>
+            <a class="map-link" href="https://maps.google.com/maps?q=加賀温泉駅" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              加賀溫泉站
+            </a>
+          </div>
+
+          <div class="timeline-item is-move transport">
+            <div class="tl-header">
+              <span class="tl-time">18:17</span>
+              <span class="tl-icon">🚄</span>
+              <span class="tl-title">新幹線つるぎ 34 號｜加賀溫泉 18:17 → 金澤 18:35（周遊券自由席）</span>
+              <span class="tl-kind move">交通</span>
+            </div>
+            <div class="tl-detail">
+              <p>導遊型交通指引：</p>
+              <ol>
+                <li>周遊券可搭的自由席：17:18 つるぎ 30 號（17:36 到金澤）、18:17 つるぎ 34 號（18:35 到金澤）；兩班之間沒有其他新幹線。搭 17:08 或 17:35 的巴士都接 18:17<sup class="src-ref"><a href="#src-fc10" title="Yahoo! 路線情報：加賀溫泉 → 金澤 2027/1/9">[38]</a></sup>。巴士到站時間沒有查核。</li>
+                <li>回到金澤約 18:35（搭 15:50 巴士則是 17:36）。</li>
+              </ol>
+            </div>
+            <a class="map-link" href="https://maps.google.com/maps?q=金沢駅" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              JR 金澤站
+            </a>
+          </div>
+
+          <div class="timeline-item is-flex is-suggest">
+            <div class="tl-header">
+              <span class="tl-time">19:15</span>
+              <span class="tl-icon">🦀</span>
+              <span class="tl-title">晚餐｜水煮或炭烤加能蟹（要先訂位）</span>
+              <span class="tl-kind flex">彈性</span><span class="tl-plan" aria-hidden="true">A</span>
+            </div>
+            <div class="plans" data-plans>
+              <div class="plans-nav"><span class="plans-hint">方案</span><button type="button" class="plan-arrow" data-dir="-1" aria-label="上一個方案">‹</button><div class="plan-dots"><button type="button" class="plan-dot active" data-i="0" aria-label="方案 A">A</button><button type="button" class="plan-dot" data-i="1" aria-label="方案 B">B</button></div><button type="button" class="plan-arrow" data-dir="1" aria-label="下一個方案">›</button></div>
+              <div class="plans-viewport">
+                <div class="plans-track">
+                  <div class="plan is-active" data-i="0" data-icon="🦀" role="tabpanel" aria-label="首選"><span class="plan-title" hidden>晚餐｜水煮或炭烤加能蟹（要先訂位）</span><div class="plan-head"><span class="plan-tag">A</span>加能蟹（公蟹）</div><div class="plan-body"><div class="tl-detail"><p>公蟹（加能蟹）漁期 11/6–3/20；母蟹（香箱蟹）漁期到 12/29，所以 1 月的「蟹面」多半吃不到<sup class="src-ref"><a href="#src-crab" title="星野集團：金澤螃蟹指南">[39]</a></sup>。整隻水煮蟹在金澤居酒屋約 ¥15,000（採訪當時）<sup class="src-ref"><a href="#src-crab" title="星野集團：金澤螃蟹指南">[39]</a></sup>。建議訂約 19:00 的位子（店名待補，目前未訂）。</p></div></div></div>
+                  <div class="plan" data-i="1" data-icon="🥘" role="tabpanel" aria-label="方案 B"><span class="plan-title" hidden>晚餐｜治部煮、能登牛</span><div class="plan-head"><span class="plan-tag">B</span>金澤鄉土料理（估算）</div><div class="plan-body"><div class="tl-detail"><p>治部煮、能登牛都是熟食（未查證店家）。</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="day-maps">
+          <h4>📍 今日相關地圖</h4>
+          <div class="map-list">
+            <a class="map-chip map-chip-primary" href="../map/index.html?day=3">🗺️ 在地圖上看這天</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== DAY 4 ====== -->
+    <section class="day-section" id="day-4" data-date="2027-01-10">
+      <div class="container">
+        <div class="day-header">
+          <div class="day-badge">
+            <span class="day-num">4</span>
+            <span class="day-label">DAY</span>
+          </div>
+          <div class="day-info">
+            <h2>Day 4｜1月10日（日）</h2>
+            <p class="date-str">兼六園，移動到京都（住 Hotel Ecclesia），晚上十日戎</p>
+          </div>
+        </div>
+        <div class="kind-legend"><span><b style="color:var(--primary)">▌</b>主行程＝已訂或非去不可</span><span><b style="color:var(--on-surface-muted)">┆</b>交通＝移動，不算在行程裡</span><span><b style="color:var(--secondary)">┊</b>彈性＝可左右滑動換方案</span></div>
+
+        <div class="timeline">
+
+          <div class="timeline-item is-move transport">
+            <div class="tl-header">
+              <span class="tl-time">07:30</span>
+              <span class="tl-icon">🧳</span>
+              <span class="tl-title">退房，行李寄放在 Hotel Vista</span>
+              <span class="tl-kind move">交通</span>
+            </div>
+            <div class="tl-detail">
+              <p><span class="cert-est" style="font-size:.74em;border:1px solid currentColor;border-radius:4px;padding:0 4px;margin-right:4px;color:var(--secondary,#4A6FA5)">估算</span>導遊型交通指引：</p>
+              <ol>
+                <li>退房後可寄放行李（使用者確認）；入住前也可寄放<sup class="src-ref"><a href="#src-vista_icotto" title="icotto：Hotel Vista 金澤（設施）">[13]</a></sup>。</li>
+                <li>全程只有這天要帶大行李上新幹線。</li>
+                <li>飯店到兼六園的交通方式資料裡沒有，出發前用 Google 地圖查。</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="timeline-item is-main">
+            <div class="tl-header">
+              <span class="tl-time">08:00</span>
+              <span class="tl-icon">⛄</span>
+              <span class="tl-title">兼六園看雪吊，順路金澤城公園</span>
+              <span class="tl-kind main">主行程</span>
+            </div>
+            <div class="tl-detail">
+              <p>兼六園 8:00 開園、約 2 小時（估算）；開園時間與門票以官方為準<sup class="src-ref"><a href="#src-fc11" title="石川縣：兼六園資訊">[40]</a></sup>。兼六園是使用者指定一定要去。三連休中間的週日人潮多。順路金澤城公園。</p>
+            </div>
+            <a class="map-link" href="https://maps.google.com/maps?q=兼六園" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              兼六園
+            </a>
+          </div>
+
+          <div class="timeline-item is-flex">
+            <div class="tl-header">
+              <span class="tl-time">10:30</span>
+              <span class="tl-icon">🦪</span>
+              <span class="tl-title">近江町市場早午餐：現烤干貝、烤蝦、蟹肉可樂餅</span>
+              <span class="tl-kind flex">彈性</span><span class="tl-plan" aria-hidden="true">A</span>
+            </div>
+            <div class="plans" data-plans>
+              <div class="plans-nav"><span class="plans-hint">方案</span><button type="button" class="plan-arrow" data-dir="-1" aria-label="上一個方案">‹</button><div class="plan-dots"><button type="button" class="plan-dot active" data-i="0" aria-label="方案 A">A</button></div><button type="button" class="plan-arrow" data-dir="1" aria-label="下一個方案">›</button></div>
+              <div class="plans-viewport">
+                <div class="plans-track">
+                  <div class="plan is-active" data-i="0" data-icon="🦪" role="tabpanel" aria-label="首選"><span class="plan-title" hidden>近江町市場早午餐：現烤干貝、烤蝦、蟹肉可樂餅</span><div class="plan-head"><span class="plan-tag">A</span>原訂行程</div><div class="plan-body"><div class="tl-detail"><p><span class="cert-est" style="font-size:.74em;border:1px solid currentColor;border-radius:4px;padding:0 4px;margin-right:4px;color:var(--secondary,#4A6FA5)">估算</span>現烤奶油干貝、烤蝦、蟹肉可樂餅都是熟食（food_guide，未查證店家與營業時間）。</p></div></div></div>
+                </div>
+              </div>
+            </div>
+            <a class="map-link" href="https://maps.google.com/maps?q=近江町市場" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              近江町市場
+            </a>
+          </div>
+
+          <div class="timeline-item is-main">
+            <div class="tl-header">
+              <span class="tl-time">12:00</span>
+              <span class="tl-icon">🧳</span>
+              <span class="tl-title">回 Hotel Vista 取行李</span>
+              <span class="tl-kind main">主行程</span>
+            </div>
+            <div class="tl-detail">
+              <p><span class="cert-est" style="font-size:.74em;border:1px solid currentColor;border-radius:4px;padding:0 4px;margin-right:4px;color:var(--secondary,#4A6FA5)">估算</span>從近江町走回飯店取行李，再走到金澤站西口，約要多抓 20～30 分鐘（核查者估算）。</p>
+            </div>
+            <a class="map-link" href="https://maps.google.com/maps?q=石川県金沢市広岡2-13-27" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              Hotel Vista 金澤
+            </a>
+          </div>
+
+          <div class="timeline-item is-move transport">
+            <div class="tl-header">
+              <span class="tl-time">12:40</span>
+              <span class="tl-icon">🚉</span>
+              <span class="tl-title">到金澤站月台排自由席</span>
+              <span class="tl-kind move">交通</span>
+            </div>
+            <div class="tl-detail">
+              <p><span class="cert-est" style="font-size:.74em;border:1px solid currentColor;border-radius:4px;padding:0 4px;margin-right:4px;color:var(--secondary,#4A6FA5)">估算</span>導遊型交通指引：</p>
+              <ol>
+                <li>12:45 前到金澤站月台；つるぎ 23 號從富山開來（估算）。</li>
+                <li>北陸新幹線大行李：頭頂行李架放不下 28 吋以上，可放最後一排座位後方，先到先用；不需預約行李位（估算）。</li>
+              </ol>
+            </div>
+            <a class="map-link" href="https://maps.google.com/maps?q=金沢駅" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              JR 金澤站
+            </a>
+          </div>
+
+          <div class="timeline-item is-move transport">
+            <div class="tl-header">
+              <span class="tl-time">13:05</span>
+              <span class="tl-icon">🚄</span>
+              <span class="tl-title">新幹線つるぎ 23 號｜金澤 13:05 → 敦賀 14:02（周遊券最後一天）</span>
+              <span class="tl-kind move">交通</span>
+            </div>
+            <div class="tl-detail">
+              <p>導遊型交通指引：</p>
+              <ol>
+                <li>つるぎ 21 號 12:05 → 13:02、つるぎ 23 號 13:05 → 14:02<sup class="src-ref"><a href="#src-tt_kz_tsu" title="駅探：金澤→敦賀 新幹線時刻">[41]</a></sup>；周遊券有效到 1/10。</li>
+                <li>金澤 → 敦賀自由席車資參考 ¥4,950，周遊券抵用<sup class="src-ref"><a href="#src-fare_kz_tsu" title="駅探：金澤→敦賀 票價">[42]</a></sup>。</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="timeline-item is-main">
+            <div class="tl-header">
+              <span class="tl-time">14:14</span>
+              <span class="tl-icon">🚃</span>
+              <span class="tl-title">特急雷鳥 24 號｜敦賀 14:14 → 京都 15:09</span>
+              <span class="tl-kind main">主行程</span>
+            </div>
+            <div class="tl-detail">
+              <p>使用者決定<b>當天買票</b>（敦賀轉乘 12 分鐘，來不及在敦賀買，在金澤站上車前或用手機買）。首選 14:14 雷鳥 24 號，¥3,420（乘車券 ¥1,690＋特急券 ¥1,730）<sup class="src-ref"><a href="#src-fare_tsu_kyo" title="のぞみ新幹線ナビ：京都－敦賀 票價">[43]</a></sup>；使用者的 Google 地圖截圖顯示 1/10 為 ¥3,420。訂 C、D 席可看琵琶湖<sup class="src-ref"><a href="#src-tb_seat" title="雷鳥號 A 席／D 席說明">[44]</a></sup>。</p>
+            </div>
+            <div class="tl-tips">
+              <div class="tip near"><span class="tip-ico">👉</span><span class="tip-body"><b>買不到座位時，依序往下</b><br>① 14:14 雷鳥 24 號（15:09 到京都）→ ② 14:20 新快速（約 15:58 到京都；周遊券不能搭，要另買敦賀 → 京都乘車券約 ¥1,690，在金澤站先買好）→ ③ 15:14 雷鳥（16:09 到）→ ④ 15:44 雷鳥（16:39 到）→ ⑤ 全部客滿時買<b>立席特急券</b>，站著搭<sup class="src-ref"><a href="#src-tb_stops" title="交通&旅行情報局：雷鳥號停靠站與つるぎ接續">[45]</a></sup><sup class="src-ref"><a href="#src-tsu_kyo_yahoo" title="Yahoo! 路線情報：敦賀→京都">[46]</a></sup><sup class="src-ref"><a href="#src-tb_standing" title="新幹線研究：雷鳥號時刻與立席特急券">[47]</a></sup>。雷鳥號全車指定席。<sup class="src-ref"><a href="#src-fc12" title="Yahoo! 路線情報：敦賀 → 京都 2027/1/10">[48]</a></sup></span></div>
+              <div class="tip info"><span class="tip-ico">💡</span><span class="tip-body"><b>接駁</b><br>つるぎ與雷鳥號視為同一趟車，新幹線誤點時特急會等<sup class="src-ref"><a href="#src-tsurugi" title="交通&旅行情報局：つるぎ停靠站與敦賀轉乘">[49]</a></sup>。三連休中間的週日，往關西方向可能很擠（估算）。</span></div>
+            </div>
+            <a class="map-link" href="https://maps.google.com/maps?q=敦賀駅" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              敦賀站
+            </a>
+          </div>
+
+          <div class="timeline-item is-main">
+            <div class="tl-header">
+              <span class="tl-time">15:40</span>
+              <span class="tl-icon">🏨</span>
+              <span class="tl-title">入住｜Hotel Ecclesia<span class="ja-name">ホテル エクレシア</span></span>
+              <span class="tl-kind main">主行程</span>
+            </div>
+            <div class="tl-detail">
+              <p>15:09 到京都後，嵯峨野線 15:11 那班來不及（月台距離遠），搭下一班約 15:30 到二條（估算）；京都站 → 二條 JR 約 7 分鐘、單程 ¥180<sup class="src-ref"><a href="#src-fc13" title="Yahoo! 路線情報：京都 → 二條 2027/1/13">[50]</a></sup>；飯店離二條站步行 5 分鐘<sup class="src-ref"><a href="#src-ecc_jalan" title="Jalan：HOTEL ECCLESIA">[51]</a></sup>。約 15:40 入住，入住 15:00–24:00、退房 10:00<sup class="src-ref"><a href="#src-ecc_tour" title="Travelko：HOTEL ECCLESIA（入住退房時間）">[52]</a></sup>。地址：京都市中京區西ノ京永本町 23。</p>
+            </div>
+            <div class="tl-tips">
+              <div class="tip info"><span class="tip-ico">💡</span><span class="tip-body"><b>設施</b><br>22 間客房；自助洗衣、電梯、共用微波爐、24 小時櫃檯<sup class="src-ref"><a href="#src-ecc_travelocity" title="Travelocity：HOTEL ECCLESIA（設施）">[53]</a></sup>；入住前與退房後可寄放行李（使用者）。</span></div>
+              <div class="tip warn"><span class="tip-ico">⚠️</span><span class="tip-body"><b>備品與洗衣</b><br>住客評論：牙刷、棉花棒、水等備品幾乎都要另外付費<sup class="src-ref"><a href="#src-ecc_trip" title="Trip.com：Hotel Ecclesia（洗衣標示付費、評論）">[54]</a></sup>。洗衣<b>可能收費</b>：Trip.com 標示付費，Klook 簡介寫免費，金額查不到<sup class="src-ref"><a href="#src-ecc_trip" title="Trip.com：Hotel Ecclesia（洗衣標示付費、評論）">[54]</a></sup><sup class="src-ref"><a href="#src-ecc_klook" title="Klook：HOTEL ECCLESIA（簡介寫免費洗衣）">[55]</a></sup>。查到的訂房方案全部標示不含餐<sup class="src-ref"><a href="#src-ecc_tour" title="Travelko：HOTEL ECCLESIA（入住退房時間）">[52]</a></sup>。</span></div>
+            </div>
+            <a class="map-link" href="https://maps.google.com/maps?q=京都府京都市中京区西ノ京永本町23" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              Hotel Ecclesia（京都二條）
+            </a>
+          </div>
+
+          <div class="timeline-item is-main">
+            <div class="tl-header">
+              <span class="tl-time">16:30</span>
+              <span class="tl-icon">⚡</span>
+              <span class="tl-title">寶可夢中心京都</span>
+              <span class="tl-kind main">主行程</span>
+            </div>
+            <div class="tl-detail">
+              <p>京都經濟中心 SUINA 室町 2 樓，10:00–20:00；地鐵四條站、阪急烏丸站 26 號出口直通<sup class="src-ref"><a href="#src-pokecen_kyoto" title="Walkerplus：寶可夢中心京都">[56]</a></sup>。二條到四條烏丸搭地鐵東西線到烏丸御池轉烏丸線，約 10 分鐘（估算）。</p>
+            </div>
+            <a class="map-link" href="https://maps.google.com/maps?q=ポケモンセンターキョウト 京都市" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              寶可夢中心京都
+            </a>
+          </div>
+
+          <div class="timeline-item is-main">
+            <div class="tl-header">
+              <span class="tl-time">17:30</span>
+              <span class="tl-icon">🎮</span>
+              <span class="tl-title">Nintendo KYOTO</span>
+              <span class="tl-kind main">主行程</span>
+            </div>
+            <div class="tl-detail">
+              <p>京都高島屋 S.C. T8 7 樓，10:30–20:00<sup class="src-ref"><a href="#src-nintendo" title="任天堂官方商店（營業時間、整理券）">[57]</a></sup>。寶可夢中心走到這裡約 15 分鐘，或搭阪急一站（核查者估算）。</p>
+            </div>
+            <div class="tl-tips">
+              <div class="tip warn"><span class="tip-ico">⚠️</span><span class="tip-body"><b>週日很可能領完整理券</b><br>週六、週日、假日等預期人多的日子發整理券：開店前在 1 樓 T8 入口瑪利歐前，開店後在 7 樓店門口<sup class="src-ref"><a href="#src-nintendo" title="任天堂官方商店（營業時間、整理券）">[57]</a></sup>。17:30 去很可能已經發完；領不到就改 1/12（平日目前不發整理券）。</span></div>
+            </div>
+            <a class="map-link" href="https://maps.google.com/maps?q=京都髙島屋 京都市下京区" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              Nintendo KYOTO（京都髙島屋 7F）
+            </a>
+          </div>
+
+          <div class="timeline-item is-main">
+            <div class="tl-header">
+              <span class="tl-time">18:30</span>
+              <span class="tl-icon">🎍</span>
+              <span class="tl-title">十日惠美須大祭，逛攤販街<span class="ja-name">京都ゑびす神社</span></span>
+              <span class="tl-kind main">主行程</span>
+            </div>
+            <div class="tl-detail">
+              <p>2027 年 1/8–1/12；<b>1/10 是正日，神社整夜開門</b>。京阪祇園四條站步行 6 分鐘；攤販沿大和大路通從四條通排到神社<sup class="src-ref"><a href="#src-ebisu" title="京都觀光 Navi：十日惠美須大祭 2027">[27]</a></sup><sup class="src-ref"><a href="#src-ebisu_blog" title="京都觀光旅行指南：十日惠美須（攤販、人潮）">[58]</a></sup>。高島屋走到神社約 10～15 分鐘（核查者估算）。</p>
+            </div>
+            <div class="tl-tips">
+              <div class="tip warn"><span class="tip-ico">⚠️</span><span class="tip-body"><b>人潮</b><br>1/10 傍晚到深夜人最多，可能管制入場；18:30–21:00 攤販最熱鬧<sup class="src-ref"><a href="#src-ebisu_blog" title="京都觀光旅行指南：十日惠美須（攤販、人潮）">[58]</a></sup>。攤販有章魚燒、烤物、炸物（food_guide，旅伴不吃生食）。</span></div>
+            </div>
+            <a class="map-link" href="https://maps.google.com/maps?q=京都ゑびす神社" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              京都惠美須神社
+            </a>
+          </div>
+
+          <div class="timeline-item is-move transport">
+            <div class="tl-header">
+              <span class="tl-time">23:30</span>
+              <span class="tl-icon">🚇</span>
+              <span class="tl-title">地鐵東西線｜三條京阪 → 二條（末班車 23:49）</span>
+              <span class="tl-kind move">交通</span>
+            </div>
+            <div class="tl-detail">
+              <p>導遊型交通指引：</p>
+              <ol>
+                <li>三條京阪 → 太秦天神川的末班車 23:49 發、23:59 到（週日、假日時刻）；23 點以後還有 23:03、23:15、23:27、23:49 四班<sup class="src-ref"><a href="#src-tozai_last" title="駅探：三條京阪→太秦天神川 末班車">[59]</a></sup><sup class="src-ref"><a href="#src-tozai_tt" title="Yahoo! 路線情報：三條京阪站 東西線時刻">[60]</a></sup>。</li>
+                <li>23:30 前到三條京阪站；神社走到三條京阪約 15 分鐘，人多時更久。</li>
+              </ol>
+            </div>
+            <a class="map-link" href="https://maps.google.com/maps?q=三条京阪駅 京都市" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              三條京阪站
+            </a>
+          </div>
+
+        </div>
+
+        <div class="day-maps">
+          <h4>📍 今日相關地圖</h4>
+          <div class="map-list">
+            <a class="map-chip map-chip-primary" href="../map/index.html?day=4">🗺️ 在地圖上看這天</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== DAY 5 ====== -->
+    <section class="day-section" id="day-5" data-date="2027-01-11">
+      <div class="container">
+        <div class="day-header">
+          <div class="day-badge">
+            <span class="day-num">5</span>
+            <span class="day-label">DAY</span>
+          </div>
+          <div class="day-info">
+            <h2>Day 5｜1月11日（一・成人之日）</h2>
+            <p class="date-str">嵐山清晨、金閣寺</p>
+          </div>
+        </div>
+        <div class="kind-legend"><span><b style="color:var(--primary)">▌</b>主行程＝已訂或非去不可</span><span><b style="color:var(--on-surface-muted)">┆</b>交通＝移動，不算在行程裡</span><span><b style="color:var(--secondary)">┊</b>彈性＝可左右滑動換方案</span></div>
+
+        <div class="timeline">
+
+          <div class="timeline-item is-move transport">
+            <div class="tl-header">
+              <span class="tl-time">07:40</span>
+              <span class="tl-icon">🚃</span>
+              <span class="tl-title">JR 嵯峨野線｜二條 07:40 → 嵯峨嵐山 07:51</span>
+              <span class="tl-kind move">交通</span>
+            </div>
+            <div class="tl-detail">
+              <p><span class="cert-est" style="font-size:.74em;border:1px solid currentColor;border-radius:4px;padding:0 4px;margin-right:4px;color:var(--secondary,#4A6FA5)">估算</span>導遊型交通指引：</p>
+              <ol>
+                <li>飯店步行 5 分鐘到二條站<sup class="src-ref"><a href="#src-ecc_jalan" title="Jalan：HOTEL ECCLESIA">[51]</a></sup>；搭 JR 嵯峨野線約 10 分鐘，07:51 到嵯峨嵐山<sup class="src-ref"><a href="#src-fc14" title="Yahoo! 路線情報：二條 → 嵯峨嵐山 2027/1/11">[61]</a></sup>。</li>
+              </ol>
+            </div>
+            <div class="tl-tips">
+              <div class="tip info"><span class="tip-ico">💡</span><span class="tip-body"><b>洗衣</b><br>洗衣在 Hotel Ecclesia 自助洗衣（可能收費）；建議 1/11 或 1/12 晚上洗，自備旅行用洗衣精。</span></div>
+            </div>
+            <a class="map-link" href="https://maps.google.com/maps?q=二条駅 京都市中京区" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              JR 二條站
+            </a>
+          </div>
+
+          <div class="timeline-item is-main">
+            <div class="tl-header">
+              <span class="tl-time">08:05</span>
+              <span class="tl-icon">🎋</span>
+              <span class="tl-title">竹林小徑、渡月橋、嵐山商店街</span>
+              <span class="tl-kind main">主行程</span>
+            </div>
+            <div class="tl-detail">
+              <p><span class="cert-est" style="font-size:.74em;border:1px solid currentColor;border-radius:4px;padding:0 4px;margin-right:4px;color:var(--secondary,#4A6FA5)">估算</span>車站走到竹林小徑約 10～15 分鐘（核查者估算，沒有官方步行時間），所以約 08:05 才到，不是 8:00 前。竹林小徑是戶外步道，沒有開放時間限制。</p>
+            </div>
+            <a class="map-link" href="https://maps.google.com/maps?q=嵐山 竹林の小径 京都市右京区" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              嵐山 竹林小徑
+            </a>
+          </div>
+
+          <div class="timeline-item is-flex is-suggest">
+            <div class="tl-header">
+              <span class="tl-time">12:00</span>
+              <span class="tl-icon">🍲</span>
+              <span class="tl-title">午餐｜湯豆腐</span>
+              <span class="tl-kind flex">彈性</span><span class="tl-plan" aria-hidden="true">A</span>
+            </div>
+            <div class="plans" data-plans>
+              <div class="plans-nav"><span class="plans-hint">方案</span><button type="button" class="plan-arrow" data-dir="-1" aria-label="上一個方案">‹</button><div class="plan-dots"><button type="button" class="plan-dot active" data-i="0" aria-label="方案 A">A</button><button type="button" class="plan-dot" data-i="1" aria-label="方案 B">B</button></div><button type="button" class="plan-arrow" data-dir="1" aria-label="下一個方案">›</button></div>
+              <div class="plans-viewport">
+                <div class="plans-track">
+                  <div class="plan is-active" data-i="0" data-icon="🍲" role="tabpanel" aria-label="首選"><span class="plan-title" hidden>午餐｜湯豆腐</span><div class="plan-head"><span class="plan-tag">A</span>嵐山的湯豆腐（估算）</div><div class="plan-body"><div class="tl-detail"><p>湯豆腐是熟食（food_guide，未查證店家）。店名沒有指定（待補）。</p></div></div></div>
+                  <div class="plan" data-i="1" data-icon="🍱" role="tabpanel" aria-label="方案 B"><span class="plan-title" hidden>午餐｜鰻魚飯</span><div class="plan-head"><span class="plan-tag">B</span>鰻魚飯（估算）</div><div class="plan-body"><div class="tl-detail"><p>鰻魚飯是熟食（food_guide，未查證店家）。嵐山名店「廣川」有非官方資料寫週一公休，1/11 是週一，祝日是否營業查不到；要去先打電話確認並訂位。</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-item is-main">
+            <div class="tl-header">
+              <span class="tl-time">14:00</span>
+              <span class="tl-icon">🏯</span>
+              <span class="tl-title">金閣寺</span>
+              <span class="tl-kind main">主行程</span>
+            </div>
+            <div class="tl-detail">
+              <p><span class="cert-est" style="font-size:.74em;border:1px solid currentColor;border-radius:4px;padding:0 4px;margin-right:4px;color:var(--secondary,#4A6FA5)">估算</span>嵐山搭計程車約 20 分鐘是最理想的情況（估算）；1/11 是連假最後一天，嵐山一帶容易塞車、叫車可能要排隊，備案是市營巴士（路線與時間未查，待補）。金閣寺 17:00 關門，最晚約 16:30 前要到<sup class="src-ref"><a href="#src-fc15" title="金閣寺：常見問題">[62]</a></sup>。</p>
+            </div>
+            <a class="map-link" href="https://maps.google.com/maps?q=金閣寺 京都市北区" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              金閣寺
+            </a>
+          </div>
+
+          <div class="timeline-item is-flex is-suggest">
+            <div class="tl-header">
+              <span class="tl-time">18:00</span>
+              <span class="tl-icon">🍽️</span>
+              <span class="tl-title">晚餐｜四條河原町</span>
+              <span class="tl-kind flex">彈性</span><span class="tl-plan" aria-hidden="true">A</span>
+            </div>
+            <div class="plans" data-plans>
+              <div class="plans-nav"><span class="plans-hint">方案</span><button type="button" class="plan-arrow" data-dir="-1" aria-label="上一個方案">‹</button><div class="plan-dots"><button type="button" class="plan-dot active" data-i="0" aria-label="方案 A">A</button></div><button type="button" class="plan-arrow" data-dir="1" aria-label="下一個方案">›</button></div>
+              <div class="plans-viewport">
+                <div class="plans-track">
+                  <div class="plan is-active" data-i="0" data-icon="🍽️" role="tabpanel" aria-label="首選"><span class="plan-title" hidden>晚餐｜四條河原町</span><div class="plan-head"><span class="plan-tag">A</span>四條河原町一帶（估算）</div><div class="plan-body"><div class="tl-detail"><p>四條河原町一帶找熟食店（店名待補）。金閣寺到四條河原町搭市營巴士或計程車約 30～40 分鐘（未查證）。十日戎殘福祭開到 24:00，想逛攤販可再去惠美須神社（京阪祇園四條站步行 6 分鐘）<sup class="src-ref"><a href="#src-ebisu" title="京都觀光 Navi：十日惠美須大祭 2027">[27]</a></sup>。</p></div></div></div>
+                </div>
+              </div>
+            </div>
+            <a class="map-link" href="https://maps.google.com/maps?q=四条河原町 京都市" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              四條河原町
+            </a>
+          </div>
+
+          <div class="timeline-item is-move transport">
+            <div class="tl-header">
+              <span class="tl-time">22:30</span>
+              <span class="tl-icon">🚇</span>
+              <span class="tl-title">回二條（地鐵東西線）</span>
+              <span class="tl-kind move">交通</span>
+            </div>
+            <div class="tl-detail">
+              <p><span class="cert-est" style="font-size:.74em;border:1px solid currentColor;border-radius:4px;padding:0 4px;margin-right:4px;color:var(--secondary,#4A6FA5)">估算</span>導遊型交通指引：</p>
+              <ol>
+                <li>三條京阪搭地鐵東西線直達二條，末班車 23:49<sup class="src-ref"><a href="#src-tozai_last" title="駅探：三條京阪→太秦天神川 末班車">[59]</a></sup>；殘福祭開到 24:00，想待到最後會搭不到地鐵。</li>
+              </ol>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="day-maps">
+          <h4>📍 今日相關地圖</h4>
+          <div class="map-list">
+            <a class="map-chip map-chip-primary" href="../map/index.html?day=5">🗺️ 在地圖上看這天</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== DAY 6 ====== -->
+    <section class="day-section" id="day-6" data-date="2027-01-12">
+      <div class="container">
+        <div class="day-header">
+          <div class="day-badge">
+            <span class="day-num">6</span>
+            <span class="day-label">DAY</span>
+          </div>
+          <div class="day-info">
+            <h2>Day 6｜1月12日（二）</h2>
+            <p class="date-str">清水寺、祇園、錦市場</p>
+          </div>
+        </div>
+        <div class="kind-legend"><span><b style="color:var(--primary)">▌</b>主行程＝已訂或非去不可</span><span><b style="color:var(--on-surface-muted)">┆</b>交通＝移動，不算在行程裡</span><span><b style="color:var(--secondary)">┊</b>彈性＝可左右滑動換方案</span></div>
+
+        <div class="timeline">
+
+          <div class="timeline-item is-move transport">
+            <div class="tl-header">
+              <span class="tl-time">07:30</span>
+              <span class="tl-icon">🚕</span>
+              <span class="tl-title">計程車｜Hotel Ecclesia → 清水寺</span>
+              <span class="tl-kind move">交通</span>
+            </div>
+            <div class="tl-detail">
+              <p><span class="cert-est" style="font-size:.74em;border:1px solid currentColor;border-radius:4px;padding:0 4px;margin-right:4px;color:var(--secondary,#4A6FA5)">估算</span>導遊型交通指引：</p>
+              <ol>
+                <li>計程車約 20 分鐘（估算，西ノ京到清水坂約 6～7 公里）；車資資料裡沒有。</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="timeline-item is-main">
+            <div class="tl-header">
+              <span class="tl-time">08:00</span>
+              <span class="tl-icon">⛩️</span>
+              <span class="tl-title">清水寺</span>
+              <span class="tl-kind main">主行程</span>
+            </div>
+            <div class="tl-detail">
+              <p><span class="cert-est" style="font-size:.74em;border:1px solid currentColor;border-radius:4px;padding:0 4px;margin-right:4px;color:var(--secondary,#4A6FA5)">估算</span>開門時間與門票以官方為準<sup class="src-ref"><a href="#src-fc16" title="清水寺：開門時間">[63]</a></sup>（待確認）；停留約 1 小時（估算）。二年坂、三年坂的店約 9–10 點才開。</p>
+            </div>
+            <a class="map-link" href="https://maps.google.com/maps?q=清水寺 京都市東山区" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              清水寺
+            </a>
+          </div>
+
+          <div class="timeline-item is-main">
+            <div class="tl-header">
+              <span class="tl-time">09:30</span>
+              <span class="tl-icon">🏘️</span>
+              <span class="tl-title">三年坂、二年坂、八坂塔、八坂神社、祇園花見小路</span>
+              <span class="tl-kind main">主行程</span>
+            </div>
+            <div class="tl-detail">
+              <p><span class="cert-est" style="font-size:.74em;border:1px solid currentColor;border-radius:4px;padding:0 4px;margin-right:4px;color:var(--secondary,#4A6FA5)">估算</span>從清水寺往下走會先到三年坂，再到二年坂，接著八坂塔、八坂神社、花見小路（估算）。八坂神社 24 小時開放、花見小路是一般街道；各店營業時間不同，沒有統一資料。</p>
+            </div>
+            <a class="map-link" href="https://maps.google.com/maps?q=八坂神社" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              八坂神社・祇園
+            </a>
+          </div>
+
+          <div class="timeline-item is-flex is-suggest">
+            <div class="tl-header">
+              <span class="tl-time">12:00</span>
+              <span class="tl-icon">🍤</span>
+              <span class="tl-title">午餐｜錦市場</span>
+              <span class="tl-kind flex">彈性</span><span class="tl-plan" aria-hidden="true">A</span>
+            </div>
+            <div class="plans" data-plans>
+              <div class="plans-nav"><span class="plans-hint">方案</span><button type="button" class="plan-arrow" data-dir="-1" aria-label="上一個方案">‹</button><div class="plan-dots"><button type="button" class="plan-dot active" data-i="0" aria-label="方案 A">A</button></div><button type="button" class="plan-arrow" data-dir="1" aria-label="下一個方案">›</button></div>
+              <div class="plans-viewport">
+                <div class="plans-track">
+                  <div class="plan is-active" data-i="0" data-icon="🍤" role="tabpanel" aria-label="首選"><span class="plan-title" hidden>午餐｜錦市場</span><div class="plan-head"><span class="plan-tag">A</span>錦市場（估算）</div><div class="plan-body"><div class="tl-detail"><p>炸蝦天婦羅串、烤干貝串、高湯蛋捲都是熟食（food_guide，未查證店家）。很多攤位 17:00 左右收（估算）。</p></div></div></div>
+                </div>
+              </div>
+            </div>
+            <a class="map-link" href="https://maps.google.com/maps?q=錦市場" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              錦市場
+            </a>
+          </div>
+
+          <div class="timeline-item is-main">
+            <div class="tl-header">
+              <span class="tl-time">14:00</span>
+              <span class="tl-icon">🎮</span>
+              <span class="tl-title">河原町逛街；補逛 Nintendo KYOTO</span>
+              <span class="tl-kind main">主行程</span>
+            </div>
+            <div class="tl-detail">
+              <p>Nintendo KYOTO 在京都高島屋 S.C. T8 7 樓，10:30–20:00；<b>平日目前不發整理券</b><sup class="src-ref"><a href="#src-nintendo" title="任天堂官方商店（營業時間、整理券）">[57]</a></sup>。</p>
+            </div>
+            <a class="map-link" href="https://maps.google.com/maps?q=京都髙島屋 京都市下京区" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              Nintendo KYOTO（京都髙島屋 7F）
+            </a>
+          </div>
+
+          <div class="timeline-item is-flex is-suggest">
+            <div class="tl-header">
+              <span class="tl-time">18:00</span>
+              <span class="tl-icon">🍢</span>
+              <span class="tl-title">晚餐｜先斗町</span>
+              <span class="tl-kind flex">彈性</span><span class="tl-plan" aria-hidden="true">A</span>
+            </div>
+            <div class="plans" data-plans>
+              <div class="plans-nav"><span class="plans-hint">方案</span><button type="button" class="plan-arrow" data-dir="-1" aria-label="上一個方案">‹</button><div class="plan-dots"><button type="button" class="plan-dot active" data-i="0" aria-label="方案 A">A</button></div><button type="button" class="plan-arrow" data-dir="1" aria-label="下一個方案">›</button></div>
+              <div class="plans-viewport">
+                <div class="plans-track">
+                  <div class="plan is-active" data-i="0" data-icon="🍢" role="tabpanel" aria-label="首選"><span class="plan-title" hidden>晚餐｜先斗町</span><div class="plan-head"><span class="plan-tag">A</span>先斗町一帶（估算）</div><div class="plan-body"><div class="tl-detail"><p>先斗町晚餐，找熟食店（店名待補）；店大多晚上才開，先確認週二是否公休。旅伴不吃生海鮮；可以吃五分熟牛肉，生拌牛肉、韃靼牛肉要避開（trip_profile）。</p></div></div></div>
+                </div>
+              </div>
+            </div>
+            <a class="map-link" href="https://maps.google.com/maps?q=先斗町" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              先斗町
+            </a>
+          </div>
+
+          <div class="timeline-item is-move transport">
+            <div class="tl-header">
+              <span class="tl-time">20:30</span>
+              <span class="tl-icon">🚇</span>
+              <span class="tl-title">回二條（地鐵東西線直達）</span>
+              <span class="tl-kind move">交通</span>
+            </div>
+            <div class="tl-detail">
+              <p><span class="cert-est" style="font-size:.74em;border:1px solid currentColor;border-radius:4px;padding:0 4px;margin-right:4px;color:var(--secondary,#4A6FA5)">估算</span>導遊型交通指引：</p>
+              <ol>
+                <li>三條京阪搭地鐵東西線直達二條，不用轉車，末班車 23:49<sup class="src-ref"><a href="#src-tozai_last" title="駅探：三條京阪→太秦天神川 末班車">[59]</a></sup>。</li>
+                <li>祇園到二條搭計程車約 15 分鐘，估 ¥1,500–2,000（估算）。</li>
+                <li>十日惠美須大祭 1/12 開到 22:00，從花見小路或先斗町走過去都很近，可當順路選項<sup class="src-ref"><a href="#src-ebisu" title="京都觀光 Navi：十日惠美須大祭 2027">[27]</a></sup>。</li>
+              </ol>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="day-maps">
+          <h4>📍 今日相關地圖</h4>
+          <div class="map-list">
+            <a class="map-chip map-chip-primary" href="../map/index.html?day=6">🗺️ 在地圖上看這天</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== DAY 7 ====== -->
+    <section class="day-section" id="day-7" data-date="2027-01-13">
+      <div class="container">
+        <div class="day-header">
+          <div class="day-badge">
+            <span class="day-num">7</span>
+            <span class="day-label">DAY</span>
+          </div>
+          <div class="day-info">
+            <h2>Day 7｜1月13日（三）</h2>
+            <p class="date-str">京都空手半日（伏見稻荷），下午進大阪（住 Apartment Hotel 11 Namba Minami 7）</p>
+          </div>
+        </div>
+        <div class="kind-legend"><span><b style="color:var(--primary)">▌</b>主行程＝已訂或非去不可</span><span><b style="color:var(--on-surface-muted)">┆</b>交通＝移動，不算在行程裡</span><span><b style="color:var(--secondary)">┊</b>彈性＝可左右滑動換方案</span></div>
+
+        <div class="timeline">
+
+          <div class="timeline-item is-main">
+            <div class="tl-header">
+              <span class="tl-time">10:00</span>
+              <span class="tl-icon">🧳</span>
+              <span class="tl-title">退房，行李寄放飯店</span>
+              <span class="tl-kind main">主行程</span>
+            </div>
+            <div class="tl-detail">
+              <p>退房 10:00<sup class="src-ref"><a href="#src-ecc_tour" title="Travelko：HOTEL ECCLESIA（入住退房時間）">[52]</a></sup>；退房後寄放行李（使用者說可寄放，櫃檯入住時再確認）。14:30 回來拿。</p>
+            </div>
+            <a class="map-link" href="https://maps.google.com/maps?q=京都府京都市中京区西ノ京永本町23" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              Hotel Ecclesia
+            </a>
+          </div>
+
+          <div class="timeline-item is-move transport">
+            <div class="tl-header">
+              <span class="tl-time">10:20</span>
+              <span class="tl-icon">🚃</span>
+              <span class="tl-title">JR 嵯峨野線・奈良線｜二條 → 京都 → 稻荷</span>
+              <span class="tl-kind move">交通</span>
+            </div>
+            <div class="tl-detail">
+              <p><span class="cert-est" style="font-size:.74em;border:1px solid currentColor;border-radius:4px;padding:0 4px;margin-right:4px;color:var(--secondary,#4A6FA5)">估算</span>導遊型交通指引：</p>
+              <ol>
+                <li>二條搭 JR 嵯峨野線到京都站（約 7 分鐘、¥180），轉 JR 奈良線到稻荷站<sup class="src-ref"><a href="#src-fc17" title="Yahoo! 路線情報：二條 → 稻荷 2027/1/13">[64]</a></sup>。</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="timeline-item is-main">
+            <div class="tl-header">
+              <span class="tl-time">10:50</span>
+              <span class="tl-icon">⛩️</span>
+              <span class="tl-title">伏見稻荷大社（千本鳥居）</span>
+              <span class="tl-kind main">主行程</span>
+            </div>
+            <div class="tl-detail">
+              <p><b>已確定去，排在 1/13 上午</b>（1/10 晚上不去）。24 小時開放；走到四辻折返約 1.5 小時（估算）。到達時間為估算。</p>
+            </div>
+            <div class="tl-tips">
+              <div class="tip near"><span class="tip-ico">👉</span><span class="tip-body"><b>不想去伏見稻荷時的替代</b><br>二條城（飯店步行約 15 分鐘）；白鬚神社：京都 → 近江高島搭 JR 湖西線新快速直達約 38 分鐘、¥860，約每小時一班，再搭計程車約 5 分鐘；湖西線遇強風常停駛、時間很緊<sup class="src-ref"><a href="#src-fc18" title="Yahoo! 路線情報：京都 → 近江高島 2027/1/13">[65]</a></sup>。使用者說白鬚神社不一定要去。</span></div>
+            </div>
+            <a class="map-link" href="https://maps.google.com/maps?q=伏見稲荷大社 京都市伏見区" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              伏見稻荷大社
+            </a>
+          </div>
+
+          <div class="timeline-item is-main">
+            <div class="tl-header">
+              <span class="tl-time">14:30</span>
+              <span class="tl-icon">🧳</span>
+              <span class="tl-title">回飯店拿行李</span>
+              <span class="tl-kind main">主行程</span>
+            </div>
+            <div class="tl-detail">
+              <p>回 Hotel Ecclesia 拿行李。稻荷 → 二條要經過京都站，稻荷在京都站南邊，寄放行李造成多跑一趟（可接受）。</p>
+            </div>
+            <a class="map-link" href="https://maps.google.com/maps?q=京都府京都市中京区西ノ京永本町23" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              Hotel Ecclesia
+            </a>
+          </div>
+
+          <div class="timeline-item is-move transport">
+            <div class="tl-header">
+              <span class="tl-time">14:47</span>
+              <span class="tl-icon">🚃</span>
+              <span class="tl-title">JR 二條 14:47 → 京都 → 新快速到新大阪 → 御堂筋線到大國町 15:55</span>
+              <span class="tl-kind move">交通</span>
+            </div>
+            <div class="tl-detail">
+              <p><span class="cert-est" style="font-size:.74em;border:1px solid currentColor;border-radius:4px;padding:0 4px;margin-right:4px;color:var(--secondary,#4A6FA5)">估算</span>導遊型交通指引：</p>
+              <ol>
+                <li>全程約 59～68 分鐘，轉乘 2 次，IC 約 ¥1,040～1,080<sup class="src-ref"><a href="#src-fc19" title="Yahoo! 路線情報：二條 → 大國町 2027/1/13">[66]</a></sup>。</li>
+                <li>路線一：京都轉新快速到大阪，步行到西梅田站轉四つ橋線，15:46 到大國町（59 分、¥1,080）。路線二：在新大阪轉御堂筋線，15:55 到大國町（68 分、¥1,040）。</li>
+                <li>帶行李建議走路線二（新大阪是御堂筋線起站，有座位，不必走地下街）；下一班 14:57 發、16:04 到。</li>
+                <li>住處沒有櫃檯可寄放，建議 14:45～15:00 再從二條出發，不要太早到。</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="timeline-item is-main">
+            <div class="tl-header">
+              <span class="tl-time">16:00</span>
+              <span class="tl-icon">🏠</span>
+              <span class="tl-title">入住｜Apartment Hotel 11 Namba Minami 7</span>
+              <span class="tl-kind main">主行程</span>
+            </div>
+            <div class="tl-detail">
+              <p>地址：大阪市浪速區大國 1-4-10；最早 16:00 入住（使用者）。<b>沒有電梯、沒有櫃檯</b>（行李要自己搬上樓梯）；入住說明會在入住前 72 小時內以電子郵件寄出<sup class="src-ref"><a href="#src-apt_newt" title="NEWT：Apartment Hotel 11 Namba Minami 7">[67]</a></sup>。</p>
+            </div>
+            <div class="tl-tips">
+              <div class="tip book"><span class="tip-ico">📌</span><span class="tip-body"><b>抵達前要做</b><br>抵達前至少 24 小時聯絡住處安排入住，並先在線上登記、上傳有照片的身分證件（使用者提供）。</span></div>
+              <div class="tip info"><span class="tip-ico">💡</span><span class="tip-body"><b>房內設備</b><br>全 13 室；房內有廚房、大冰箱、爐具、微波爐、電熱水壺、43 吋電視、免費 Wi-Fi；離今宮戎神社約 0.7 公里<sup class="src-ref"><a href="#src-apt_newt" title="NEWT：Apartment Hotel 11 Namba Minami 7">[67]</a></sup>。洗衣機有無待確認。</span></div>
+            </div>
+            <a class="map-link" href="https://maps.google.com/maps?q=大阪府大阪市浪速区大国1-4-10" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              Apartment Hotel 11 Namba Minami 7
+            </a>
+          </div>
+
+          <div class="timeline-item is-flex is-suggest">
+            <div class="tl-header">
+              <span class="tl-time">18:30</span>
+              <span class="tl-icon">🐙</span>
+              <span class="tl-title">晚餐｜難波、道頓堀</span>
+              <span class="tl-kind flex">彈性</span><span class="tl-plan" aria-hidden="true">A</span>
+            </div>
+            <div class="plans" data-plans>
+              <div class="plans-nav"><span class="plans-hint">方案</span><button type="button" class="plan-arrow" data-dir="-1" aria-label="上一個方案">‹</button><div class="plan-dots"><button type="button" class="plan-dot active" data-i="0" aria-label="方案 A">A</button></div><button type="button" class="plan-arrow" data-dir="1" aria-label="下一個方案">›</button></div>
+              <div class="plans-viewport">
+                <div class="plans-track">
+                  <div class="plan is-active" data-i="0" data-icon="🐙" role="tabpanel" aria-label="首選"><span class="plan-title" hidden>晚餐｜難波、道頓堀</span><div class="plan-head"><span class="plan-tag">A</span>大阪燒、章魚燒、燒肉（估算）</div><div class="plan-body"><div class="tl-detail"><p>大阪燒、章魚燒、燒肉都是熟食（food_guide，未查證店家）。店名待補；早睡（estimates）。</p></div></div></div>
+                </div>
+              </div>
+            </div>
+            <a class="map-link" href="https://maps.google.com/maps?q=道頓堀 大阪市中央区" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              道頓堀
+            </a>
+          </div>
+
+        </div>
+
+        <div class="day-maps">
+          <h4>📍 今日相關地圖</h4>
+          <div class="map-list">
+            <a class="map-chip map-chip-primary" href="../map/index.html?day=7">🗺️ 在地圖上看這天</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== DAY 8 ====== -->
+    <section class="day-section" id="day-8" data-date="2027-01-14">
+      <div class="container">
+        <div class="day-header">
+          <div class="day-badge">
+            <span class="day-num">8</span>
+            <span class="day-label">DAY</span>
+          </div>
+          <div class="day-info">
+            <h2>Day 8｜1月14日（四）</h2>
+            <p class="date-str">USJ（超級任天堂世界，快速通關）</p>
+          </div>
+        </div>
+        <div class="kind-legend"><span><b style="color:var(--primary)">▌</b>主行程＝已訂或非去不可</span><span><b style="color:var(--on-surface-muted)">┆</b>交通＝移動，不算在行程裡</span><span><b style="color:var(--secondary)">┊</b>彈性＝可左右滑動換方案</span></div>
+
+        <div class="timeline">
+
+          <div class="timeline-item is-move transport">
+            <div class="tl-header">
+              <span class="tl-time">07:00</span>
+              <span class="tl-icon">🚃</span>
+              <span class="tl-title">JR 環狀線・夢咲線｜今宮 → 西九條 → 環球影城</span>
+              <span class="tl-kind move">交通</span>
+            </div>
+            <div class="tl-detail">
+              <p><span class="cert-est" style="font-size:.74em;border:1px solid currentColor;border-radius:4px;padding:0 4px;margin-right:4px;color:var(--secondary,#4A6FA5)">估算</span>導遊型交通指引：</p>
+              <ol>
+                <li>大國町步行約 10 分鐘到 JR 今宮站（估算，沒有用地圖量過）；今宮搭環狀線到西九條，轉夢咲線；全程約 30 分鐘（估算）。</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="timeline-item is-flex">
+            <div class="tl-header">
+              <span class="tl-time">開園前</span>
+              <span class="tl-icon">🎡</span>
+              <span class="tl-title">到門口</span>
+              <span class="tl-kind flex">彈性</span>
+            </div>
+            <div class="tl-detail">
+              <p><span class="cert-est" style="font-size:.74em;border:1px solid currentColor;border-radius:4px;padding:0 4px;margin-right:4px;color:var(--secondary,#4A6FA5)">估算</span>USJ 官方 1/14 開園時間沒有查到（待補）。第三方網站寫 9:00～20:00，沒有官方出處，只當參考。</p>
+            </div>
+          </div>
+
+          <div class="timeline-item is-main">
+            <div class="tl-header">
+              <span class="tl-time">10:30</span>
+              <span class="tl-icon">🍄</span>
+              <span class="tl-title">超級任天堂世界（快速通關指定時間）</span>
+              <span class="tl-kind main">主行程</span>
+            </div>
+            <div class="tl-detail">
+              <p>入園門票已買；快速通關是「ユニバーサル・エクスプレス・パス 5 ～トロッコ＆レース～」<sup class="src-ref"><a href="#src-fc20" title="USJ：快速通關">[68]</a></sup>。園區玩法不另外排。</p>
+            </div>
+            <div class="tl-tips">
+              <div class="tip book"><span class="tip-ico">📌</span><span class="tip-body"><b>快速通關的指定時間</b><br><b>10:30～</b> 進入超級任天堂世界（<b>進入後不能再入場</b>）；10:30–11:00 瑪利歐賽車；11:00–11:30 咚奇剛的瘋狂礦車。</span></div>
+              <div class="tip info"><span class="tip-ico">💡</span><span class="tip-body"><b>沒有指定時間的</b><br>飛天翼龍（ザ・フライング・ダイナソー）、哈利波特禁忌之旅（ハリー・ポッター・アンド・ザ・フォービドゥン・ジャーニー）、名偵探柯南 4-D 現場秀（場次看當天 USJ App）。</span></div>
+              <div class="tip warn"><span class="tip-ico">⚠️</span><span class="tip-body"><b>1/14 停駛的設施</b><br>侏羅紀公園・乘船遊 2027/1/9～1/22 停駛（1/23 起預定恢復）；太空幻想列車長期停駛（官網寫「當面の間」）。出發前再看 USJ 官網「休止情報」<sup class="src-ref"><a href="#src-fc21" title="Inside the Magic：USJ 2027 設施停駛">[69]</a></sup>。</span></div>
+            </div>
+            <a class="map-link" href="https://maps.google.com/maps?q=ユニバーサル・スタジオ・ジャパン 大阪市此花区" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              日本環球影城
+            </a>
+          </div>
+
+        </div>
+
+        <div class="day-maps">
+          <h4>📍 今日相關地圖</h4>
+          <div class="map-list">
+            <a class="map-chip map-chip-primary" href="../map/index.html?day=8">🗺️ 在地圖上看這天</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== DAY 9 ====== -->
+    <section class="day-section" id="day-9" data-date="2027-01-15">
+      <div class="container">
+        <div class="day-header">
+          <div class="day-badge">
+            <span class="day-num">9</span>
+            <span class="day-label">DAY</span>
+          </div>
+          <div class="day-info">
+            <h2>Day 9｜1月15日（五）</h2>
+            <p class="date-str">奈良（吃完午餐再逛，傍晚直接到難波吃蟹）</p>
+          </div>
+        </div>
+        <div class="kind-legend"><span><b style="color:var(--primary)">▌</b>主行程＝已訂或非去不可</span><span><b style="color:var(--on-surface-muted)">┆</b>交通＝移動，不算在行程裡</span><span><b style="color:var(--secondary)">┊</b>彈性＝可左右滑動換方案</span></div>
+
+        <div class="timeline">
+
+          <div class="timeline-item is-move transport">
+            <div class="tl-header">
+              <span class="tl-time">10:00</span>
+              <span class="tl-icon">🚃</span>
+              <span class="tl-title">御堂筋線｜大國町 10:00 → 難波，近鐵快速急行 → 近鐵奈良 10:51</span>
+              <span class="tl-kind move">交通</span>
+            </div>
+            <div class="tl-detail">
+              <p>導遊型交通指引：</p>
+              <ol>
+                <li>近鐵大阪難波 → 近鐵奈良快速急行約 37～40 分鐘、¥680；從大國町出發全程約 45～50 分鐘（例：10:03 或 10:06 出發、10:51 到近鐵奈良），含難波站步行轉乘；加御堂筋線大國町 → 難波 ¥190，合計 ¥870（IC）<sup class="src-ref"><a href="#src-fc22" title="Yahoo! 路線情報：大國町 → 近鐵奈良 2027/1/15">[70]</a></sup>。</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="timeline-item is-flex is-suggest">
+            <div class="tl-header">
+              <span class="tl-time">11:15</span>
+              <span class="tl-icon">🍚</span>
+              <span class="tl-title">午餐｜志津香（七種釜飯）</span>
+              <span class="tl-kind flex">彈性</span><span class="tl-plan" aria-hidden="true">A</span>
+            </div>
+            <div class="plans" data-plans>
+              <div class="plans-nav"><span class="plans-hint">方案</span><button type="button" class="plan-arrow" data-dir="-1" aria-label="上一個方案">‹</button><div class="plan-dots"><button type="button" class="plan-dot active" data-i="0" aria-label="方案 A">A</button><button type="button" class="plan-dot" data-i="1" aria-label="方案 B">B</button></div><button type="button" class="plan-arrow" data-dir="1" aria-label="下一個方案">›</button></div>
+              <div class="plans-viewport">
+                <div class="plans-track">
+                  <div class="plan is-active" data-i="0" data-icon="🍚" role="tabpanel" aria-label="首選"><span class="plan-title" hidden>午餐｜志津香（七種釜飯）</span><div class="plan-head"><span class="plan-tag">A</span>釜飯（估算）</div><div class="plan-body"><div class="tl-detail"><p>志津香七種釜飯，蝦、蟹等熟食（food_guide）。平日最後點餐約 15:00，不能訂位、要排隊，建議到站後先吃午餐（11:00 開門）再逛東大寺<sup class="src-ref"><a href="#src-fc23" title="食べログ：志津香 公園店">[71]</a></sup>。</p></div></div></div>
+                  <div class="plan" data-i="1" data-icon="🍡" role="tabpanel" aria-label="方案 B"><span class="plan-title" hidden>點心｜中谷堂現搗艾草麻糬</span><div class="plan-head"><span class="plan-tag">B</span>艾草麻糬（估算）</div><div class="plan-body"><div class="tl-detail"><p>營業時間各來源不一致：10:00–19:00 不定休，或 10:00–18:00 週二公休；週五都有營業<sup class="src-ref"><a href="#src-fc24" title="GOOD LUCK TRIP：中谷堂">[72]</a></sup>。旅伴不吃抹茶，艾草口味要先問。</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-item is-main">
+            <div class="tl-header">
+              <span class="tl-time">12:30</span>
+              <span class="tl-icon">🦌</span>
+              <span class="tl-title">奈良公園、東大寺、二月堂</span>
+              <span class="tl-kind main">主行程</span>
+            </div>
+            <div class="tl-detail">
+              <p><span class="cert-est" style="font-size:.74em;border:1px solid currentColor;border-radius:4px;padding:0 4px;margin-right:4px;color:var(--secondary,#4A6FA5)">估算</span>東大寺、二月堂、奈良公園約 5 小時（估算）；可用時間約 10:51 到站至 16:30 回程。東大寺大佛殿冬季 17:00 關門、法華堂到 16:00（核查者資料，以官網為準<sup class="src-ref"><a href="#src-fc25" title="東大寺：拝観案内">[73]</a></sup>），16:30 回程的話參拜要在 16:00 前結束。</p>
+            </div>
+            <a class="map-link" href="https://maps.google.com/maps?q=東大寺" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              東大寺
+            </a>
+          </div>
+
+          <div class="timeline-item is-move transport">
+            <div class="tl-header">
+              <span class="tl-time">16:30</span>
+              <span class="tl-icon">🚃</span>
+              <span class="tl-title">近鐵奈良 16:31 → 大阪難波 17:09（不回大國町）</span>
+              <span class="tl-kind move">交通</span>
+            </div>
+            <div class="tl-detail">
+              <p><span class="cert-est" style="font-size:.74em;border:1px solid currentColor;border-radius:4px;padding:0 4px;margin-right:4px;color:var(--secondary,#4A6FA5)">估算</span>導遊型交通指引：</p>
+              <ol>
+                <li>近鐵奈良 → 大阪難波 ¥680；搭 16:31 的車約 17:09 到<sup class="src-ref"><a href="#src-fc26" title="Yahoo! 路線情報：近鐵奈良 → 大國町 2027/1/15">[74]</a></sup>。直接在難波下車去吃晚餐，不要先回大國町再出門。</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="timeline-item is-main">
+            <div class="tl-header">
+              <span class="tl-time">18:00</span>
+              <span class="tl-icon">🦀</span>
+              <span class="tl-title">道頓堀蟹道樂（要先訂位）</span>
+              <span class="tl-kind main">主行程</span>
+            </div>
+            <div class="tl-detail">
+              <p><span class="cert-est" style="font-size:.74em;border:1px solid currentColor;border-radius:4px;padding:0 4px;margin-right:4px;color:var(--secondary,#4A6FA5)">估算</span>水煮、炭烤、蟹鍋、蟹釜飯（food_guide）。<b>要訂位，目前未訂</b>，訂位時間待補；店在難波站步行約 2 分鐘（核查者資料）。營業時間沒有查證。</p>
+            </div>
+            <a class="map-link" href="https://maps.google.com/maps?q=かに道楽 道頓堀本店 大阪市中央区" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              蟹道樂 道頓堀
+            </a>
+          </div>
+
+        </div>
+
+        <div class="day-maps">
+          <h4>📍 今日相關地圖</h4>
+          <div class="map-list">
+            <a class="map-chip map-chip-primary" href="../map/index.html?day=9">🗺️ 在地圖上看這天</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== DAY 10 ====== -->
+    <section class="day-section" id="day-10" data-date="2027-01-16">
+      <div class="container">
+        <div class="day-header">
+          <div class="day-badge">
+            <span class="day-num">10</span>
+            <span class="day-label">DAY</span>
+          </div>
+          <div class="day-info">
+            <h2>Day 10｜1月16日（六）</h2>
+            <p class="date-str">大阪吃逛</p>
+          </div>
+        </div>
+        <div class="kind-legend"><span><b style="color:var(--primary)">▌</b>主行程＝已訂或非去不可</span><span><b style="color:var(--on-surface-muted)">┆</b>交通＝移動，不算在行程裡</span><span><b style="color:var(--secondary)">┊</b>彈性＝可左右滑動換方案</span></div>
+
+        <div class="timeline">
+
+          <div class="timeline-item is-main">
+            <div class="tl-header">
+              <span class="tl-time">08:00</span>
+              <span class="tl-icon">📱</span>
+              <span class="tl-title">上網領 LUCUA South 入場整理券（選下午的時段）</span>
+              <span class="tl-kind main">主行程</span>
+            </div>
+            <div class="tl-detail">
+              <p>2026/11/24 起進入 LUCUA South 10–13 樓需網路入場整理券；整理券當天早上 8:00 起上網領，不發紙本，整理券指定入場時段、原則上不能再入場<sup class="src-ref"><a href="#src-lucua" title="LUCUA：Characters World 入場說明">[75]</a></sup><sup class="src-ref"><a href="#src-pokecen_osaka" title="寶可夢中心大阪公告（2026/11/24 起需網路入場整理券）">[76]</a></sup>。<b>領券時選下午的時段</b>；1/16 是週六，熱門時段可能很快領完。寶可夢中心人多的日子還會另外發店內整理券；LUCUA 1 月份的實施日曆還沒公布，出發前再確認<sup class="src-ref"><a href="#src-lucua" title="LUCUA：Characters World 入場說明">[75]</a></sup>。</p>
+            </div>
+          </div>
+
+          <div class="timeline-item is-main">
+            <div class="tl-header">
+              <span class="tl-time">09:00</span>
+              <span class="tl-icon">🐟</span>
+              <span class="tl-title">木津卸売市場</span>
+              <span class="tl-kind main">主行程</span>
+            </div>
+            <div class="tl-detail">
+              <p>地鐵大國町站 1 號出口步行 3 分鐘；營業約 7:00–13:00，各店不同；週日、假日休市，部分週三休<sup class="src-ref"><a href="#src-kizu_info" title="OSAKA-INFO：大阪木津卸売市場（營業時間、休市日）">[77]</a></sup><sup class="src-ref"><a href="#src-kizu_spot" title="OSAKA-INFO：木津卸売市場（位置）">[78]</a></sup>。1/16 不是朝市日（朝市在每月第 2 個和最後一個週六 9:00–12:00）。場內有一般客人可用的食堂<sup class="src-ref"><a href="#src-kizu_info" title="OSAKA-INFO：大阪木津卸売市場（營業時間、休市日）">[77]</a></sup>；市場店家大多 13:00 收，要早點去。</p>
+            </div>
+            <a class="map-link" href="https://maps.google.com/maps?q=大阪木津卸売市場" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              木津卸売市場
+            </a>
+          </div>
+
+          <div class="timeline-item is-flex is-suggest">
+            <div class="tl-header">
+              <span class="tl-time">12:00</span>
+              <span class="tl-icon">🍤</span>
+              <span class="tl-title">午餐｜新世界串炸</span>
+              <span class="tl-kind flex">彈性</span><span class="tl-plan" aria-hidden="true">A</span>
+            </div>
+            <div class="plans" data-plans>
+              <div class="plans-nav"><span class="plans-hint">方案</span><button type="button" class="plan-arrow" data-dir="-1" aria-label="上一個方案">‹</button><div class="plan-dots"><button type="button" class="plan-dot active" data-i="0" aria-label="方案 A">A</button></div><button type="button" class="plan-arrow" data-dir="1" aria-label="下一個方案">›</button></div>
+              <div class="plans-viewport">
+                <div class="plans-track">
+                  <div class="plan is-active" data-i="0" data-icon="🍤" role="tabpanel" aria-label="首選"><span class="plan-title" hidden>午餐｜新世界串炸</span><div class="plan-head"><span class="plan-tag">A</span>炸蝦串、干貝串炸（估算）</div><div class="plan-body"><div class="tl-detail"><p>新世界炸蝦串、干貝串炸；住處步行約 15 分鐘（直線約 1.2 公里，沒有查證）；店名待補。木津市場的食堂可吃炸蝦天丼（food_guide，未查證店家）也是選擇。</p></div></div></div>
+                </div>
+              </div>
+            </div>
+            <a class="map-link" href="https://maps.google.com/maps?q=新世界 通天閣 大阪市浪速区" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              新世界・通天閣
+            </a>
+          </div>
+
+          <div class="timeline-item is-main">
+            <div class="tl-header">
+              <span class="tl-time">13:30</span>
+              <span class="tl-icon">🛍️</span>
+              <span class="tl-title">梅田 LUCUA South 13 樓：Nintendo OSAKA、寶可夢中心大阪</span>
+              <span class="tl-kind main">主行程</span>
+            </div>
+            <div class="tl-detail">
+              <p>原大丸梅田店 10–15 樓改為 LUCUA South，兩間店都在 13 樓<sup class="src-ref"><a href="#src-lucua_guide" title="LUCUA South 樓層指南">[79]</a></sup>。下午自由逛街：梅田、心齋橋、難波（逛街日不限制地點）。要在 16:00 前離開梅田，才趕得上黃昏的 HARUKAS。時間為估算。</p>
+            </div>
+            <a class="map-link" href="https://maps.google.com/maps?q=LUCUA South 大阪市北区" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              LUCUA South（梅田）
+            </a>
+          </div>
+
+          <div class="timeline-item is-main">
+            <div class="tl-header">
+              <span class="tl-time">16:30</span>
+              <span class="tl-icon">🌆</span>
+              <span class="tl-title">阿倍野 HARUKAS 300（夜景）</span>
+              <span class="tl-kind main">主行程</span>
+            </div>
+            <div class="tl-detail">
+              <p>使用者選的夜景。約 16:30 上去，日落約 17:11（核查者資料，參考）；梅田搭御堂筋線到天王寺單程約 15～20 分鐘（核查者估算）。可選擇事先買指定日期的入場券（選配，價格與營業時間待補）<sup class="src-ref"><a href="#src-fc27" title="Walkerplus：阿倍野 HARUKAS">[80]</a></sup>。</p>
+            </div>
+            <div class="tl-tips">
+              <div class="tip info"><span class="tip-ico">💡</span><span class="tip-body"><b>路線有折返</b><br>中午新世界、下午北上梅田、黃昏回天王寺（HARUKAS 在新世界附近）。想少折返可把梅田時段壓短，或改逛離住處近的心齋橋、難波。</span></div>
+            </div>
+            <a class="map-link" href="https://maps.google.com/maps?q=あべのハルカス 大阪市阿倍野区" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              阿倍野 HARUKAS 300
+            </a>
+          </div>
+
+        </div>
+
+        <div class="day-maps">
+          <h4>📍 今日相關地圖</h4>
+          <div class="map-list">
+            <a class="map-chip map-chip-primary" href="../map/index.html?day=10">🗺️ 在地圖上看這天</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== DAY 11 ====== -->
+    <section class="day-section" id="day-11" data-date="2027-01-17">
+      <div class="container">
+        <div class="day-header">
+          <div class="day-badge">
+            <span class="day-num">11</span>
+            <span class="day-label">DAY</span>
+          </div>
+          <div class="day-info">
+            <h2>Day 11｜1月17日（日）</h2>
+            <p class="date-str">Outlet，回台（台灣虎航 IT213，18:55 起飛）</p>
+          </div>
+        </div>
+        <div class="kind-legend"><span><b style="color:var(--primary)">▌</b>主行程＝已訂或非去不可</span><span><b style="color:var(--on-surface-muted)">┆</b>交通＝移動，不算在行程裡</span><span><b style="color:var(--secondary)">┊</b>彈性＝可左右滑動換方案</span></div>
+
+        <div class="timeline">
+
+          <div class="timeline-item is-move transport">
+            <div class="tl-header">
+              <span class="tl-time">10:00</span>
+              <span class="tl-icon">🧳</span>
+              <span class="tl-title">退房（10:00 前），搭南海電鐵到關西機場</span>
+              <span class="tl-kind move">交通</span>
+            </div>
+            <div class="tl-detail">
+              <p>導遊型交通指引：</p>
+              <ol>
+                <li>退房 10:00 前（使用者）。住處沒有櫃檯可寄放<sup class="src-ref"><a href="#src-apt_newt" title="NEWT：Apartment Hotel 11 Namba Minami 7">[67]</a></sup>，所以大行李帶去機場。</li>
+                <li>建議路線：御堂筋線大國町 → 動物園前（往南一站），步行到南海新今宮站，搭空港急行到關西空港，不用先北上難波再折返；全程約 65 分鐘、換車 1 次，合計 ¥1,160（御堂筋線 ¥190＋南海難波 → 關西空港 ¥970，IC）<sup class="src-ref"><a href="#src-fc28" title="Yahoo! 路線情報：大國町 → 關西空港 2027/1/17">[81]</a></sup>。</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="timeline-item is-main">
+            <div class="tl-header">
+              <span class="tl-time">11:05</span>
+              <span class="tl-icon">🧳</span>
+              <span class="tl-title">關西機場第一航廈寄放大行李</span>
+              <span class="tl-kind main">主行程</span>
+            </div>
+            <div class="tl-detail">
+              <p>約 11:05 到機場（估算）；第一航廈有行李寄放櫃檯與置物櫃，位置與費用未查（待補）<sup class="src-ref"><a href="#src-fc29" title="關西機場：行李暫時寄放">[82]</a></sup>。</p>
+            </div>
+            <a class="map-link" href="https://maps.google.com/maps?q=関西国際空港" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              關西國際機場
+            </a>
+          </div>
+
+          <div class="timeline-item is-main">
+            <div class="tl-header">
+              <span class="tl-time">11:30</span>
+              <span class="tl-icon">🛍️</span>
+              <span class="tl-title">臨空城 Outlet（空手搭一站）</span>
+              <span class="tl-kind main">主行程</span>
+            </div>
+            <div class="tl-detail">
+              <p><span class="cert-est" style="font-size:.74em;border:1px solid currentColor;border-radius:4px;padding:0 4px;margin-right:4px;color:var(--secondary,#4A6FA5)">估算</span>約 11:30 起逛；機場 ↔ 臨空城來回約每人 ¥740（核查者資料，參考）；臨空城到機場一站約 6 分鐘（估算）。Outlet 營業時間未查（待補）<sup class="src-ref"><a href="#src-fc30" title="臨空城 Premium Outlets">[83]</a></sup>。</p>
+            </div>
+            <a class="map-link" href="https://maps.google.com/maps?q=りんくうプレミアム・アウトレット" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              臨空城 Outlet
+            </a>
+          </div>
+
+          <div class="timeline-item is-main">
+            <div class="tl-header">
+              <span class="tl-time">16:25</span>
+              <span class="tl-icon">✈️</span>
+              <span class="tl-title">回機場取行李、報到（台灣虎航 IT213）</span>
+              <span class="tl-kind main">主行程</span>
+            </div>
+            <div class="tl-detail">
+              <p>IT213 關西第 1 航廈 18:55 起飛、桃園第 1 航廈 21:15 抵達（使用者機票）<sup class="src-ref"><a href="#src-it213" title="Trip.com：IT213 航班動態">[84]</a></sup>。約 16:00 離開臨空城，約 16:25 回到機場（起飛前約 2.5 小時），取行李、報到。</p>
+            </div>
+            <a class="map-link" href="https://maps.google.com/maps?q=関西国際空港" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              關西國際機場
+            </a>
+          </div>
+
+        </div>
+
+        <div class="day-maps">
+          <h4>📍 今日相關地圖</h4>
+          <div class="map-list">
+            <a class="map-chip map-chip-primary" href="../map/index.html?day=11">🗺️ 在地圖上看這天</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="container">
+    <section class="sources" id="sources" style="margin:24px 0">
+      <h3 style="margin-bottom:8px">📚 參考來源</h3>
+      <p style="font-size:.85em;margin-bottom:8px">卡片上的 [N] 對應下面的編號。時刻與票價是查詢當下的資料，出發前請再查一次；部落格與訂房網站的可信度不如官方公告。標「估算」的是一般知識或推算，沒有逐項查證。</p>
+      <ol style="font-size:.82em;padding-left:0;list-style:none;display:grid;gap:6px;overflow-wrap:anywhere">
+          <li id="src-it252">[1] Trip.com：IT252 航班動態<br><a href="https://tw.trip.com/flights/status-it252/" target="_blank" rel="noopener">https://tw.trip.com/flights/status-it252/</a></li>
+          <li id="src-fc1">[2] JR 西日本時刻表：小松站 2027/1/7<br><a href="https://timetable.jr-odekake.net/station-timetable/2656006001?date=20270107" target="_blank" rel="noopener">https://timetable.jr-odekake.net/station-timetable/2656006001?date=20270107</a></li>
+          <li id="src-fc2">[3] 北陸先端大學：小松機場 ↔ 小松站巴士時刻 2026<br><a href="https://www.jaist.ac.jp/top/data/shuttle_komatsu2026.pdf" target="_blank" rel="noopener">https://www.jaist.ac.jp/top/data/shuttle_komatsu2026.pdf</a></li>
+          <li id="src-pass_komatsu">[4] vivianexplore.tw：JR 北陸地區鐵路周遊券（小松機場到小松站）<br><a href="https://vivianexplore.tw/jr-hokuriku-area-pass/" target="_blank" rel="noopener">https://vivianexplore.tw/jr-hokuriku-area-pass/</a></li>
+          <li id="src-pass">[5] JR 西日本：北陸地區鐵路周遊券<br><a href="https://www.westjr.co.jp/global/tc/ticket/pass/hokuriku/" target="_blank" rel="noopener">https://www.westjr.co.jp/global/tc/ticket/pass/hokuriku/</a></li>
+          <li id="src-pass_pickup">[6] nicklee.tw：北陸地區鐵路周遊券（取票車站清單）<br><a href="https://nicklee.tw/1663/jwp-hokuriku-pass/" target="_blank" rel="noopener">https://nicklee.tw/1663/jwp-hokuriku-pass/</a></li>
+          <li id="src-fc3">[7] JR 西日本：周遊券取票站<br><a href="https://www.westjr.co.jp/global/en/ticket/receive/?railpass=6&online=1&area=17" target="_blank" rel="noopener">https://www.westjr.co.jp/global/en/ticket/receive/?railpass=6&online=1&area=17</a></li>
+          <li id="src-fc4">[8] Yahoo! 路線情報：小松 → 金澤 2027/1/7<br><a href="https://transit.yahoo.co.jp/search/result?from=%E5%B0%8F%E6%9D%BE&to=%E9%87%91%E6%B2%A2&y=2027&m=01&d=07&hh=17&m1=0&m2=0&type=1&ticket=ic&expkind=1&ws=3&s=0&al=1&shin=1&ex=1&hb=1&lb=1&sr=1" target="_blank" rel="noopener">https://transit.yahoo.co.jp/search/result?from=%E5%B0%8F%E6%9D%BE&to=%E9%87%91%E6%B2%A2&y=2027&m=01&d=07&hh=17&m1=0&m2=0&type=1&ticket=ic&expkind=1&ws=3&s=0&al=1&shin=1&ex=1&hb=1&lb=1&sr=1</a></li>
+          <li id="src-fare_kz_km">[9] のぞみ新幹線ナビ：金澤→小松 票價<br><a href="https://expnavi.jp/faresearch/%E9%87%91%E6%B2%A2-%E5%B0%8F%E6%9D%BE/" target="_blank" rel="noopener">https://expnavi.jp/faresearch/%E9%87%91%E6%B2%A2-%E5%B0%8F%E6%9D%BE/</a></li>
+          <li id="src-vista_knt">[10] 近畿日本旅遊：Hotel Vista 金澤<br><a href="https://yado.knt.co.jp/st/S170239/" target="_blank" rel="noopener">https://yado.knt.co.jp/st/S170239/</a></li>
+          <li id="src-vista_ltike">[11] L-tike：Hotel Vista 金澤（入住退房時間）<br><a href="https://tour.l-tike.com/hotels/domestic/hotel/3034268/" target="_blank" rel="noopener">https://tour.l-tike.com/hotels/domestic/hotel/3034268/</a></li>
+          <li id="src-vista_newt">[12] NEWT：Hotel Vista 金澤（早餐費用）<br><a href="https://newt.net/hotel/jpn/e146480" target="_blank" rel="noopener">https://newt.net/hotel/jpn/e146480</a></li>
+          <li id="src-vista_icotto">[13] icotto：Hotel Vista 金澤（設施）<br><a href="https://icotto.jp/hotels-4114/" target="_blank" rel="noopener">https://icotto.jp/hotels-4114/</a></li>
+          <li id="src-tt_kz_stk">[14] 駅探：金澤→新高岡 新幹線時刻<br><a href="https://ekitan.com/timetable/shinkansen/section/501/sf-6223/st-9681" target="_blank" rel="noopener">https://ekitan.com/timetable/shinkansen/section/501/sf-6223/st-9681</a></li>
+          <li id="src-fare_kz_stk">[15] のぞみ新幹線ナビ：金澤→新高岡 票價<br><a href="https://expnavi.jp/faresearch/%E9%87%91%E6%B2%A2-%E6%96%B0%E9%AB%98%E5%B2%A1/" target="_blank" rel="noopener">https://expnavi.jp/faresearch/%E9%87%91%E6%B2%A2-%E6%96%B0%E9%AB%98%E5%B2%A1/</a></li>
+          <li id="src-jbo_out">[16] Japan Bus Online：金澤→白川鄉 2027/1/8 班次<br><a href="https://japanbusonline.com/zh-tw/AreaSearch2/4172014/4216046/20270108" target="_blank" rel="noopener">https://japanbusonline.com/zh-tw/AreaSearch2/4172014/4216046/20270108</a></li>
+          <li id="src-fc5">[17] 濃飛巴士：白川鄉路線<br><a href="https://www.nouhibus.co.jp/route_bus/shirakawago/" target="_blank" rel="noopener">https://www.nouhibus.co.jp/route_bus/shirakawago/</a></li>
+          <li id="src-lightup">[18] 白川鄉點燈 2027 日期與預約<br><a href="https://kaibutsu-blog.com/shirakawago-lightup-2026-guide/" target="_blank" rel="noopener">https://kaibutsu-blog.com/shirakawago-lightup-2026-guide/</a></li>
+          <li id="src-lightup2">[19] GOOD LUCK TRIP：白川鄉點燈<br><a href="https://www.gltjp.com/ja/directory/item/15030" target="_blank" rel="noopener">https://www.gltjp.com/ja/directory/item/15030</a></li>
+          <li id="src-shira_shop">[20] 白川鄉觀光協會：吃與買<br><a href="https://shirakawa-go.gr.jp/shop/" target="_blank" rel="noopener">https://shirakawa-go.gr.jp/shop/</a></li>
+          <li id="src-fc6">[21] 白川鄉觀光協會：官方地圖（展望台接駁車）<br><a href="https://shirakawa-go.gr.jp/datas/files/2026/01/07/5b54a90bb49163509098e9e23ea56c78b164deb3.pdf" target="_blank" rel="noopener">https://shirakawa-go.gr.jp/datas/files/2026/01/07/5b54a90bb49163509098e9e23ea56c78b164deb3.pdf</a></li>
+          <li id="src-shira_food">[22] 白川鄉美食 15 選<br><a href="https://www.nap-camp.com/mag/24585" target="_blank" rel="noopener">https://www.nap-camp.com/mag/24585</a></li>
+          <li id="src-shira_cafe">[23] 岐阜縣觀光：白川鄉咖啡與邊走邊吃<br><a href="https://www.kankou-gifu.jp/blog/detail_338.html" target="_blank" rel="noopener">https://www.kankou-gifu.jp/blog/detail_338.html</a></li>
+          <li id="src-jbo_back">[24] Japan Bus Online：白川鄉→金澤／高岡／富山 2027/1/8 班次<br><a href="https://japanbusonline.com/zh-tw/AreaSearch2/4216046/4172014/20270108" target="_blank" rel="noopener">https://japanbusonline.com/zh-tw/AreaSearch2/4216046/4172014/20270108</a></li>
+          <li id="src-jbo_faq">[25] Japan Bus Online：FAQ（取消規則）<br><a href="https://japanbusonline.com/en/FAQ" target="_blank" rel="noopener">https://japanbusonline.com/en/FAQ</a></li>
+          <li id="src-fc7">[26] 加賀溫泉鄉：路線巴士時刻（溫泉山中線）<br><a href="https://www.tabimati.net/asset/rosen_bus_new/kaga.pdf" target="_blank" rel="noopener">https://www.tabimati.net/asset/rosen_bus_new/kaga.pdf</a></li>
+          <li id="src-ebisu">[27] 京都觀光 Navi：十日惠美須大祭 2027<br><a href="https://ja.kyoto.travel/event/single.php?event_id=3869" target="_blank" rel="noopener">https://ja.kyoto.travel/event/single.php?event_id=3869</a></li>
+          <li id="src-tt_stk_ama">[28] NAVITIME：新高岡→雨晴<br><a href="https://www.navitime.co.jp/transfer/searchlist?orvStationName=%E6%96%B0%E9%AB%98%E5%B2%A1&dnvStationName=%E9%9B%A8%E6%99%B4&orvStationCode=00009633&dnvStationCode=00000596" target="_blank" rel="noopener">https://www.navitime.co.jp/transfer/searchlist?orvStationName=%E6%96%B0%E9%AB%98%E5%B2%A1&dnvStationName=%E9%9B%A8%E6%99%B4&orvStationCode=00009633&dnvStationCode=00000596</a></li>
+          <li id="src-fare_stk_ama">[29] 駅探：新高岡→雨晴 票價<br><a href="https://ekitan.com/transit/fare/sf-9681/st-6175" target="_blank" rel="noopener">https://ekitan.com/transit/fare/sf-9681/st-6175</a></li>
+          <li id="src-amaharashi">[30] GOOD LUCK TRIP：雨晴海岸<br><a href="https://www.gltjp.com/ja/directory/item/15868/" target="_blank" rel="noopener">https://www.gltjp.com/ja/directory/item/15868/</a></li>
+          <li id="src-isohanabi">[31] 高岡觀光 Navi：雨晴溫泉 磯はなび<br><a href="https://www.takaoka.or.jp/viewpoint/detail_3554.html" target="_blank" rel="noopener">https://www.takaoka.or.jp/viewpoint/detail_3554.html</a></li>
+          <li id="src-isohanabi_r">[32] 樂天旅遊：磯はなび 日歸方案<br><a href="https://hotel.travel.rakuten.co.jp/hotelinfo/dayuse/108675" target="_blank" rel="noopener">https://hotel.travel.rakuten.co.jp/hotelinfo/dayuse/108675</a></li>
+          <li id="src-fc8">[33] Yahoo! 路線情報：雨晴 → 金澤 2027/1/9<br><a href="https://transit.yahoo.co.jp/search/result?from=%E9%9B%A8%E6%99%B4&to=%E9%87%91%E6%B2%A2&y=2027&m=01&d=09&hh=09&m1=1&m2=5&type=1&shin=1&ex=1" target="_blank" rel="noopener">https://transit.yahoo.co.jp/search/result?from=%E9%9B%A8%E6%99%B4&to=%E9%87%91%E6%B2%A2&y=2027&m=01&d=09&hh=09&m1=1&m2=5&type=1&shin=1&ex=1</a></li>
+          <li id="src-fc9">[34] Yahoo! 路線情報：金澤 → 加賀溫泉 2027/1/9<br><a href="https://transit.yahoo.co.jp/search/result?from=%E9%87%91%E6%B2%A2&to=%E5%8A%A0%E8%B3%80%E6%B8%A9%E6%B3%89&y=2027&m=01&d=09&hh=11&m1=0&m2=0&type=1&shin=1&ex=1" target="_blank" rel="noopener">https://transit.yahoo.co.jp/search/result?from=%E9%87%91%E6%B2%A2&to=%E5%8A%A0%E8%B3%80%E6%B8%A9%E6%B3%89&y=2027&m=01&d=09&hh=11&m1=0&m2=0&type=1&shin=1&ex=1</a></li>
+          <li id="src-fare_kz_kaga">[35] のぞみ新幹線ナビ：金澤→加賀溫泉 票價<br><a href="https://expnavi.jp/faresearch/%E9%87%91%E6%B2%A2-%E5%8A%A0%E8%B3%80%E6%B8%A9%E6%B3%89/" target="_blank" rel="noopener">https://expnavi.jp/faresearch/%E9%87%91%E6%B2%A2-%E5%8A%A0%E8%B3%80%E6%B8%A9%E6%B3%89/</a></li>
+          <li id="src-kaga_bus_nav">[36] NAVITIME：山中溫泉→加賀溫泉站 巴士<br><a href="https://www.navitime.co.jp/bustransit/search?orvStationCode=00257146&dnvStationCode=00042719" target="_blank" rel="noopener">https://www.navitime.co.jp/bustransit/search?orvStationCode=00257146&dnvStationCode=00042719</a></li>
+          <li id="src-kyubei">[37] お花見久兵衛 新聞稿（包場露天風呂日歸方案）<br><a href="https://san-tatsu.jp/pressrelease/469305/" target="_blank" rel="noopener">https://san-tatsu.jp/pressrelease/469305/</a></li>
+          <li id="src-fc10">[38] Yahoo! 路線情報：加賀溫泉 → 金澤 2027/1/9<br><a href="https://transit.yahoo.co.jp/search/result?from=%E5%8A%A0%E8%B3%80%E6%B8%A9%E6%B3%89&to=%E9%87%91%E6%B2%A2&y=2027&m=01&d=09&hh=17&m1=0&m2=0&type=1&shin=1&ex=1" target="_blank" rel="noopener">https://transit.yahoo.co.jp/search/result?from=%E5%8A%A0%E8%B3%80%E6%B8%A9%E6%B3%89&to=%E9%87%91%E6%B2%A2&y=2027&m=01&d=09&hh=17&m1=0&m2=0&type=1&shin=1&ex=1</a></li>
+          <li id="src-crab">[39] 星野集團：金澤螃蟹指南<br><a href="https://hoshinoresorts.com/guide/area/chubu/ishikawa/kanazawa/kani/" target="_blank" rel="noopener">https://hoshinoresorts.com/guide/area/chubu/ishikawa/kanazawa/kani/</a></li>
+          <li id="src-fc11">[40] 石川縣：兼六園資訊<br><a href="https://shiro-niwa.pref.ishikawa.lg.jp/kenrokuen-garden/info.html" target="_blank" rel="noopener">https://shiro-niwa.pref.ishikawa.lg.jp/kenrokuen-garden/info.html</a></li>
+          <li id="src-tt_kz_tsu">[41] 駅探：金澤→敦賀 新幹線時刻<br><a href="https://ekitan.com/timetable/shinkansen/section/501/sf-6223/st-5620" target="_blank" rel="noopener">https://ekitan.com/timetable/shinkansen/section/501/sf-6223/st-5620</a></li>
+          <li id="src-fare_kz_tsu">[42] 駅探：金澤→敦賀 票價<br><a href="https://ekitan.com/transit/fare/sf-6223/st-5620" target="_blank" rel="noopener">https://ekitan.com/transit/fare/sf-6223/st-5620</a></li>
+          <li id="src-fare_tsu_kyo">[43] のぞみ新幹線ナビ：京都－敦賀 票價<br><a href="https://expnavi.jp/faresearch/%E4%BA%AC%E9%83%BD-%E6%95%A6%E8%B3%80/" target="_blank" rel="noopener">https://expnavi.jp/faresearch/%E4%BA%AC%E9%83%BD-%E6%95%A6%E8%B3%80/</a></li>
+          <li id="src-tb_seat">[44] 雷鳥號 A 席／D 席說明<br><a href="https://banzokubiology.com/thunderbird-seat-a-d-recommend/" target="_blank" rel="noopener">https://banzokubiology.com/thunderbird-seat-a-d-recommend/</a></li>
+          <li id="src-tb_stops">[45] 交通&旅行情報局：雷鳥號停靠站與つるぎ接續<br><a href="https://tabiblo007.com/thunderbird-stops/" target="_blank" rel="noopener">https://tabiblo007.com/thunderbird-stops/</a></li>
+          <li id="src-tsu_kyo_yahoo">[46] Yahoo! 路線情報：敦賀→京都<br><a href="https://transit.yahoo.co.jp/search/result/%E6%95%A6%E8%B3%80-%E4%BA%AC%E9%83%BD" target="_blank" rel="noopener">https://transit.yahoo.co.jp/search/result/%E6%95%A6%E8%B3%80-%E4%BA%AC%E9%83%BD</a></li>
+          <li id="src-tb_standing">[47] 新幹線研究：雷鳥號時刻與立席特急券<br><a href="https://shinkansenkenkyu.com/time-thunderbird/" target="_blank" rel="noopener">https://shinkansenkenkyu.com/time-thunderbird/</a></li>
+          <li id="src-fc12">[48] Yahoo! 路線情報：敦賀 → 京都 2027/1/10<br><a href="https://transit.yahoo.co.jp/search/result?from=%E6%95%A6%E8%B3%80&to=%E4%BA%AC%E9%83%BD&y=2027&m=01&d=10&hh=14&m1=1&m2=0&type=1" target="_blank" rel="noopener">https://transit.yahoo.co.jp/search/result?from=%E6%95%A6%E8%B3%80&to=%E4%BA%AC%E9%83%BD&y=2027&m=01&d=10&hh=14&m1=1&m2=0&type=1</a></li>
+          <li id="src-tsurugi">[49] 交通&旅行情報局：つるぎ停靠站與敦賀轉乘<br><a href="https://tabiblo007.com/tsurugistops/" target="_blank" rel="noopener">https://tabiblo007.com/tsurugistops/</a></li>
+          <li id="src-fc13">[50] Yahoo! 路線情報：京都 → 二條 2027/1/13<br><a href="https://transit.yahoo.co.jp/search/result?from=%E4%BA%AC%E9%83%BD&to=%E4%BA%8C%E6%9D%A1&y=2027&m=01&d=13&hh=10&m1=0&m2=0&type=1" target="_blank" rel="noopener">https://transit.yahoo.co.jp/search/result?from=%E4%BA%AC%E9%83%BD&to=%E4%BA%8C%E6%9D%A1&y=2027&m=01&d=13&hh=10&m1=0&m2=0&type=1</a></li>
+          <li id="src-ecc_jalan">[51] Jalan：HOTEL ECCLESIA<br><a href="https://www.jalan.net/yad344921/" target="_blank" rel="noopener">https://www.jalan.net/yad344921/</a></li>
+          <li id="src-ecc_tour">[52] Travelko：HOTEL ECCLESIA（入住退房時間）<br><a href="https://www.tour.ne.jp/j_hotel/66935/" target="_blank" rel="noopener">https://www.tour.ne.jp/j_hotel/66935/</a></li>
+          <li id="src-ecc_travelocity">[53] Travelocity：HOTEL ECCLESIA（設施）<br><a href="https://www.travelocity.com/Kyoto-Hotels-HOTEL-ECCLESIA.h100321969.Hotel-Information" target="_blank" rel="noopener">https://www.travelocity.com/Kyoto-Hotels-HOTEL-ECCLESIA.h100321969.Hotel-Information</a></li>
+          <li id="src-ecc_trip">[54] Trip.com：Hotel Ecclesia（洗衣標示付費、評論）<br><a href="https://jp.trip.com/hotels/kyoto-hotel-detail-114541296/hotel-ecclesia/" target="_blank" rel="noopener">https://jp.trip.com/hotels/kyoto-hotel-detail-114541296/hotel-ecclesia/</a></li>
+          <li id="src-ecc_klook">[55] Klook：HOTEL ECCLESIA（簡介寫免費洗衣）<br><a href="https://www.klook.com/en-US/hotels/detail/1309774-hotel-ecclesia/" target="_blank" rel="noopener">https://www.klook.com/en-US/hotels/detail/1309774-hotel-ecclesia/</a></li>
+          <li id="src-pokecen_kyoto">[56] Walkerplus：寶可夢中心京都<br><a href="https://summer.walkerplus.com/odekake/detail/ar0726s455397/data.html" target="_blank" rel="noopener">https://summer.walkerplus.com/odekake/detail/ar0726s455397/data.html</a></li>
+          <li id="src-nintendo">[57] 任天堂官方商店（營業時間、整理券）<br><a href="https://www.nintendo.com/jp/officialstore/index.html" target="_blank" rel="noopener">https://www.nintendo.com/jp/officialstore/index.html</a></li>
+          <li id="src-ebisu_blog">[58] 京都觀光旅行指南：十日惠美須（攤販、人潮）<br><a href="https://blog.kanko.jp/kyoto-sightseeing/event1/hatsuebisu-ebisushrine" target="_blank" rel="noopener">https://blog.kanko.jp/kyoto-sightseeing/event1/hatsuebisu-ebisushrine</a></li>
+          <li id="src-tozai_last">[59] 駅探：三條京阪→太秦天神川 末班車<br><a href="https://ekitan.com/transit/last/sf-5344/st-9559" target="_blank" rel="noopener">https://ekitan.com/transit/last/sf-5344/st-9559</a></li>
+          <li id="src-tozai_tt">[60] Yahoo! 路線情報：三條京阪站 東西線時刻<br><a href="https://transit.yahoo.co.jp/timetable/29204/5571" target="_blank" rel="noopener">https://transit.yahoo.co.jp/timetable/29204/5571</a></li>
+          <li id="src-fc14">[61] Yahoo! 路線情報：二條 → 嵯峨嵐山 2027/1/11<br><a href="https://transit.yahoo.co.jp/search/result?from=%E4%BA%8C%E6%9D%A1&to=%E5%B5%AF%E5%B3%A8%E5%B5%90%E5%B1%B1&y=2027&m=01&d=11&hh=07&m1=4&m2=0&type=1&ticket=ic" target="_blank" rel="noopener">https://transit.yahoo.co.jp/search/result?from=%E4%BA%8C%E6%9D%A1&to=%E5%B5%AF%E5%B3%A8%E5%B5%90%E5%B1%B1&y=2027&m=01&d=11&hh=07&m1=4&m2=0&type=1&ticket=ic</a></li>
+          <li id="src-fc15">[62] 金閣寺：常見問題<br><a href="https://www.shokoku-ji.jp/kinkakuji/faq/" target="_blank" rel="noopener">https://www.shokoku-ji.jp/kinkakuji/faq/</a></li>
+          <li id="src-fc16">[63] 清水寺：開門時間<br><a href="https://www.kiyomizudera.or.jp/news/open-hour.php" target="_blank" rel="noopener">https://www.kiyomizudera.or.jp/news/open-hour.php</a></li>
+          <li id="src-fc17">[64] Yahoo! 路線情報：二條 → 稻荷 2027/1/13<br><a href="https://transit.yahoo.co.jp/search/result?from=%E4%BA%8C%E6%9D%A1&to=%E7%A8%B2%E8%8D%B7&y=2027&m=01&d=13&hh=10&m1=1&m2=5&type=1" target="_blank" rel="noopener">https://transit.yahoo.co.jp/search/result?from=%E4%BA%8C%E6%9D%A1&to=%E7%A8%B2%E8%8D%B7&y=2027&m=01&d=13&hh=10&m1=1&m2=5&type=1</a></li>
+          <li id="src-fc18">[65] Yahoo! 路線情報：京都 → 近江高島 2027/1/13<br><a href="https://transit.yahoo.co.jp/search/result?from=%E4%BA%AC%E9%83%BD&to=%E8%BF%91%E6%B1%9F%E9%AB%98%E5%B3%B6&y=2027&m=01&d=13&hh=10&m1=0&m2=0&type=1" target="_blank" rel="noopener">https://transit.yahoo.co.jp/search/result?from=%E4%BA%AC%E9%83%BD&to=%E8%BF%91%E6%B1%9F%E9%AB%98%E5%B3%B6&y=2027&m=01&d=13&hh=10&m1=0&m2=0&type=1</a></li>
+          <li id="src-fc19">[66] Yahoo! 路線情報：二條 → 大國町 2027/1/13<br><a href="https://transit.yahoo.co.jp/search/result?from=%E4%BA%8C%E6%9D%A1&to=%E5%A4%A7%E5%9B%BD%E7%94%BA&y=2027&m=01&d=13&hh=14&m1=4&m2=5&type=1" target="_blank" rel="noopener">https://transit.yahoo.co.jp/search/result?from=%E4%BA%8C%E6%9D%A1&to=%E5%A4%A7%E5%9B%BD%E7%94%BA&y=2027&m=01&d=13&hh=14&m1=4&m2=5&type=1</a></li>
+          <li id="src-apt_newt">[67] NEWT：Apartment Hotel 11 Namba Minami 7<br><a href="https://newt.net/hotel/jpn/e793195" target="_blank" rel="noopener">https://newt.net/hotel/jpn/e793195</a></li>
+          <li id="src-fc20">[68] USJ：快速通關<br><a href="https://www.usj.co.jp/web/ja/jp/tickets/lineup/expresspass" target="_blank" rel="noopener">https://www.usj.co.jp/web/ja/jp/tickets/lineup/expresspass</a></li>
+          <li id="src-fc21">[69] Inside the Magic：USJ 2027 設施停駛<br><a href="https://insidethemagic.net/2026/11/universal-studios-japan-ride-closures-2027-emd1/" target="_blank" rel="noopener">https://insidethemagic.net/2026/11/universal-studios-japan-ride-closures-2027-emd1/</a></li>
+          <li id="src-fc22">[70] Yahoo! 路線情報：大國町 → 近鐵奈良 2027/1/15<br><a href="https://transit.yahoo.co.jp/search/result?from=%E5%A4%A7%E5%9B%BD%E7%94%BA&to=%E8%BF%91%E9%89%84%E5%A5%88%E8%89%AF&y=2027&m=01&d=15&hh=10&m1=0&m2=0&type=1" target="_blank" rel="noopener">https://transit.yahoo.co.jp/search/result?from=%E5%A4%A7%E5%9B%BD%E7%94%BA&to=%E8%BF%91%E9%89%84%E5%A5%88%E8%89%AF&y=2027&m=01&d=15&hh=10&m1=0&m2=0&type=1</a></li>
+          <li id="src-fc23">[71] 食べログ：志津香 公園店<br><a href="https://tabelog.com/en/nara/A2901/A290101/29000714/" target="_blank" rel="noopener">https://tabelog.com/en/nara/A2901/A290101/29000714/</a></li>
+          <li id="src-fc24">[72] GOOD LUCK TRIP：中谷堂<br><a href="https://www.gltjp.com/ja/directory/item/13285/" target="_blank" rel="noopener">https://www.gltjp.com/ja/directory/item/13285/</a></li>
+          <li id="src-fc25">[73] 東大寺：拝観案内<br><a href="https://www.todaiji.or.jp/information/haikan/" target="_blank" rel="noopener">https://www.todaiji.or.jp/information/haikan/</a></li>
+          <li id="src-fc26">[74] Yahoo! 路線情報：近鐵奈良 → 大國町 2027/1/15<br><a href="https://transit.yahoo.co.jp/search/result?from=%E8%BF%91%E9%89%84%E5%A5%88%E8%89%AF&to=%E5%A4%A7%E5%9B%BD%E7%94%BA&y=2027&m=01&d=15&hh=16&m1=3&m2=0&type=1" target="_blank" rel="noopener">https://transit.yahoo.co.jp/search/result?from=%E8%BF%91%E9%89%84%E5%A5%88%E8%89%AF&to=%E5%A4%A7%E5%9B%BD%E7%94%BA&y=2027&m=01&d=15&hh=16&m1=3&m2=0&type=1</a></li>
+          <li id="src-lucua">[75] LUCUA：Characters World 入場說明<br><a href="https://www.lucua.jp/south-entry/" target="_blank" rel="noopener">https://www.lucua.jp/south-entry/</a></li>
+          <li id="src-pokecen_osaka">[76] 寶可夢中心大阪公告（2026/11/24 起需網路入場整理券）<br><a href="https://shop.pokemon.co.jp/ja/shop/pokemoncenter-osaka/news/202611/000730.html" target="_blank" rel="noopener">https://shop.pokemon.co.jp/ja/shop/pokemoncenter-osaka/news/202611/000730.html</a></li>
+          <li id="src-kizu_info">[77] OSAKA-INFO：大阪木津卸売市場（營業時間、休市日）<br><a href="https://osaka-info.jp/special/coolosaka/cool-move/1265/" target="_blank" rel="noopener">https://osaka-info.jp/special/coolosaka/cool-move/1265/</a></li>
+          <li id="src-kizu_spot">[78] OSAKA-INFO：木津卸売市場（位置）<br><a href="https://osaka-info.jp/experience/ja/osaka/spot/598" target="_blank" rel="noopener">https://osaka-info.jp/experience/ja/osaka/spot/598</a></li>
+          <li id="src-lucua_guide">[79] LUCUA South 樓層指南<br><a href="https://www.travelphotolover.com/entry/lucua-south-complete-guide" target="_blank" rel="noopener">https://www.travelphotolover.com/entry/lucua-south-complete-guide</a></li>
+          <li id="src-fc27">[80] Walkerplus：阿倍野 HARUKAS<br><a href="https://www.walkerplus.com/spot/ar0727s53864/data.html" target="_blank" rel="noopener">https://www.walkerplus.com/spot/ar0727s53864/data.html</a></li>
+          <li id="src-fc28">[81] Yahoo! 路線情報：大國町 → 關西空港 2027/1/17<br><a href="https://transit.yahoo.co.jp/search/result?from=%E5%A4%A7%E5%9B%BD%E7%94%BA&to=%E9%96%A2%E8%A5%BF%E7%A9%BA%E6%B8%AF&y=2027&m=01&d=17&hh=10&m1=0&m2=0&type=1&ticket=ic" target="_blank" rel="noopener">https://transit.yahoo.co.jp/search/result?from=%E5%A4%A7%E5%9B%BD%E7%94%BA&to=%E9%96%A2%E8%A5%BF%E7%A9%BA%E6%B8%AF&y=2027&m=01&d=17&hh=10&m1=0&m2=0&type=1&ticket=ic</a></li>
+          <li id="src-fc29">[82] 關西機場：行李暫時寄放<br><a href="https://www.kansai-airport.or.jp/service/delivery/baggage-temporary-storage" target="_blank" rel="noopener">https://www.kansai-airport.or.jp/service/delivery/baggage-temporary-storage</a></li>
+          <li id="src-fc30">[83] 臨空城 Premium Outlets<br><a href="https://www.premiumoutlets.co.jp/rinku/" target="_blank" rel="noopener">https://www.premiumoutlets.co.jp/rinku/</a></li>
+          <li id="src-it213">[84] Trip.com：IT213 航班動態<br><a href="https://www.trip.com/flights/status-it213/" target="_blank" rel="noopener">https://www.trip.com/flights/status-it213/</a></li>
+          <li id="src-rakuten_bus">[85] 樂天旅遊：金澤－白川鄉・高山線（取消費）<br><a href="https://travel.rakuten.co.jp/bus/bin_page/119500010.html" target="_blank" rel="noopener">https://travel.rakuten.co.jp/bus/bin_page/119500010.html</a></li>
+      </ol>
+    </section>
+    <div class="more-links">
+      <a href="../budget/index.html">💴 預算追蹤<small>依每日記帳，換算台幣</small></a>
+      <a href="../checklist/index.html">✅ 行前 Check List<small>出發前逐項確認</small></a>
+      <a href="../map/index.html">🗺️ 行程地圖<small>看整趟移動路線</small></a>
+    </div>
+  </div>
+
+  <!-- ====== 離線提示 ====== -->
+  <div class="offline-badge" role="status">📴 目前離線 — 行程內容仍可正常閱讀</div>
+
+  <!-- ====== FOOTER ====== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>🇯🇵 北陸・京阪奈 冬季之旅 2027｜1/7 - 1/17</p>
+      <p><a href="https://www.google.com/maps" target="_blank" rel="noopener">Google Maps</a></p>
+    </div>
+  </footer>
+
+  <!-- ====== BACK TO TOP ====== -->
+  <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="回到頂部">↑</button>
+
+  <!-- ====== JAVASCRIPT ====== -->
+  <script src="../../assets/hero/hero.js"></script>
+  <script>
+    // 隨機挑一張風景照當頁首底圖
+    if (window.applyHero) window.applyHero('../../assets/hero/');
+  </script>
+  <script src="../trip.js"></script>
+  <script src="../../assets/itinerary.js?v=20261211a"></script>
+
+</body>
+</html>

@@ -39,6 +39,7 @@ html.v2-home body { margin: 0; line-height: 1.6; }
   transition: transform .25s var(--v2-bounce);
 }
 .count-go:active { transform: scale(.94); }
+.count-go[hidden] { display: none; }
 
 /* 航班卡片 */
 .flights { display: grid; gap: 12px; }

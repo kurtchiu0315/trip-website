@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="v2 v2-checklist" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>行前 Check List｜北陸・京阪奈 冬季之旅 2027</title>
+<meta name="description" content="北陸・京阪奈行前確認清單 — 已訂項目、要先訂、出發前再查">
+<meta name="theme-color" content="#FFFCF6">
+<link rel="stylesheet" href="../../assets/base.css">
+<link rel="stylesheet" href="../../assets/checklist.css">
+<link rel="manifest" href="../../manifest.json">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="北陸京阪奈 2027">
+<script src="../../assets/offline.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap"><link rel="stylesheet" href="../../assets/v2/core.css"><link rel="stylesheet" href="../../assets/v2/pages.css"><script src="../../assets/v2/v2.js" defer></script>
+</head>
+<body>
+<nav class="v2-menu" aria-label="主選單"><div class="v2-menu-in"><a href="../../index.html"><span aria-hidden="true">⛩️</span>首頁</a><a href="../final/index.html"><span aria-hidden="true">📅</span>行程</a><a href="../map/index.html"><span aria-hidden="true">🗺️</span>地圖</a><a href="../checklist/index.html" class="is-here" aria-current="page"><span aria-hidden="true">✅</span>清單</a><a href="../budget/index.html"><span aria-hidden="true">💴</span>預算</a><a href="../stay/index.html"><span aria-hidden="true">🏠</span>住宿</a></div></nav>
+
+<header class="site-header" data-hero>
+  <div class="container">
+    <h1>✅ 行前 Check List</h1>
+    <p class="sub">2027 年 1 月 7 日（四）～17 日（日）｜11 天 10 夜</p>
+    <div class="toolbar">
+      <a class="tb-link" href="../../index.html">← 回首頁</a>
+      <a class="tb-link" href="../final/index.html">📅 行程表</a>
+      <a class="tb-link" href="../budget/index.html">💴 預算</a>
+      <button type="button" onclick="window.print()">🖨️ 列印</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+
+    <div class="summary">
+      <div class="summary-row">
+        <strong>完成進度</strong>
+        <span><span class="pct" id="pct">0%</span> <span style="font-size:0.78rem;color:var(--muted)" id="count"></span></span>
+      </div>
+      <div class="progress"><span id="bar" style="width:0%"></span></div>
+      <p class="hint" style="margin:10px 0 0">
+        勾選狀態存在這台裝置的瀏覽器裡。已經做完的項目直接打勾就好。
+      </p>
+    </div>
+
+    <div id="groups"></div>
+
+    <div class="btn-row">
+      <button class="btn" type="button" onclick="uncheckAll()">↺ 全部取消勾選</button>
+    </div>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <p>共 5 組、38 項（查證日 2026-12-11）．時刻與營業時間出發前請再確認</p>
+</footer>
+
+<script src="../../assets/hero/hero.js"></script>
+<script>
+/* 這趟的 Check List 項目，畫面與勾選邏輯在 ../../assets/checklist.js */
+/* tag: need=必帶 / must=必辦 / rec=建議 / when=時程提醒 / info=須知 */
+window.CHECKLIST = [
+  {
+    "id": "booked",
+    "title": "📌 已訂項目確認",
+    "note": "已訂的項目；出發前逐項對訂單（不放訂位代號）",
+    "items": [
+      {
+        "id": "flight",
+        "t": "機票：IT252 去程 1/7、IT213 回程 1/17（台灣虎航）",
+        "tag": "info",
+        "d": "<b>IT252</b> 1/7 桃園第 1 航廈 11:50 起飛 → 小松 15:35 抵達；<b>IT213</b> 1/17 關西第 1 航廈 18:55 起飛 → 桃園第 1 航廈 21:15 抵達（使用者機票）<sup class=\"src-ref\"><a href=\"../final/index.html#src-it252\" title=\"Trip.com：IT252 航班動態\">[1]</a></sup><sup class=\"src-ref\"><a href=\"../final/index.html#src-it213\" title=\"Trip.com：IT213 航班動態\">[84]</a></sup>。近期實際起飛常晚 20～90 分鐘。"
+      },
+      {
+        "id": "stay1",
+        "t": "Hotel Vista 金澤（1/7～1/10）已訂：入住 15:00、退房 11:00",
+        "tag": "info",
+        "d": "金澤站金澤港口（西口）步行約 5 分鐘<sup class=\"src-ref\"><a href=\"../final/index.html#src-vista_knt\" title=\"近畿日本旅遊：Hotel Vista 金澤\">[10]</a></sup><sup class=\"src-ref\"><a href=\"../final/index.html#src-vista_ltike\" title=\"L-tike：Hotel Vista 金澤（入住退房時間）\">[11]</a></sup>。<b>訂單不含早餐</b>；退房後可寄放行李（使用者確認）。"
+      },
+      {
+        "id": "stay2",
+        "t": "Hotel Ecclesia 京都二條（1/10～1/13）已訂：入住 15:00–24:00、退房 10:00",
+        "tag": "info",
+        "d": "JR 二條站步行 5 分鐘；查到的訂房方案全部標示不含餐<sup class=\"src-ref\"><a href=\"../final/index.html#src-ecc_jalan\" title=\"Jalan：HOTEL ECCLESIA\">[51]</a></sup><sup class=\"src-ref\"><a href=\"../final/index.html#src-ecc_tour\" title=\"Travelko：HOTEL ECCLESIA（入住退房時間）\">[52]</a></sup>。入住前與退房後可寄放行李。"
+      },
+      {
+        "id": "stay3",
+        "t": "Apartment Hotel 11 Namba Minami 7（1/13～1/17）已訂：最早 16:00 入住",
+        "tag": "info",
+        "d": "沒有電梯、沒有櫃檯；入住說明會在入住前 72 小時內以電子郵件寄出，收到要看<sup class=\"src-ref\"><a href=\"../final/index.html#src-apt_newt\" title=\"NEWT：Apartment Hotel 11 Namba Minami 7\">[67]</a></sup>。"
+      },
+      {
+        "id": "apt-contact",
+        "t": "抵達大阪住處前至少 24 小時聯絡住處，安排入住",
+        "tag": "when",
+        "d": "使用者提供的入住規定；聯絡方式看訂房訊息（不放在公開網站）。"
+      },
+      {
+        "id": "apt-register",
+        "t": "線上登記、上傳有照片的身分證件（大阪住處）",
+        "tag": "must",
+        "d": "入住前先完成。證件影本、入住資料都不放在這個網站。"
+      },
+      {
+        "id": "bus",
+        "t": "1/8 白川鄉高速巴士已訂：去程新高岡站南口 08:30，回程 13:50 直達金澤站西口 15:05",
+        "tag": "info",
+        "d": "去程 ¥2,200、回程 ¥2,900<sup class=\"src-ref\"><a href=\"../final/index.html#src-jbo_out\" title=\"Japan Bus Online：金澤→白川鄉 2027/1/8 班次\">[16]</a></sup><sup class=\"src-ref\"><a href=\"../final/index.html#src-jbo_back\" title=\"Japan Bus Online：白川鄉→金澤／高岡／富山 2027/1/8 班次\">[24]</a></sup>。付款後不能改班次，只能取消重訂<sup class=\"src-ref\"><a href=\"../final/index.html#src-jbo_faq\" title=\"Japan Bus Online：FAQ（取消規則）\">[25]</a></sup>。"
+      },
+      {
+        "id": "usj",
+        "t": "USJ 1/14：入園門票與快速通關已買",
+        "tag": "info",
+        "d": "快速通關是「ユニバーサル・エクスプレス・パス 5 ～トロッコ＆レース～」。<b>指定時間</b>：10:30～ 進入超級任天堂世界（進入後不能再入場）；10:30–11:00 瑪利歐賽車；11:00–11:30 咚奇剛的瘋狂礦車。<b>沒有指定時間</b>：飛天翼龍、哈利波特禁忌之旅、名偵探柯南 4-D 現場秀（場次看當天 USJ App）。票號不放在網站。侏羅紀公園・乘船遊 1/9～1/22 停駛。"
+      }
+    ]
+  },
+  {
+    "id": "book",
+    "title": "🗓️ 要先訂、要先買的",
+    "note": "依急迫程度排序",
+    "items": [
+      {
+        "id": "kyubei",
+        "t": "1/9 山中溫泉 お花見久兵衛 包場露天風呂（湯屋，未訂，最優先）",
+        "tag": "when",
+        "d": "三連休的週六。在じゃらん「遊び・体験」訂，或直接打電話給旅館（0761-78-1301）。1 月是否販售、可訂時段、每次多久都待確認；樂天日歸頁目前沒有可預約方案<sup class=\"src-ref\"><a href=\"../final/index.html#src-kyubei\" title=\"お花見久兵衛 新聞稿（包場露天風呂日歸方案）\">[37]</a></sup>。如果沒有，下午要有備案（待補）。"
+      },
+      {
+        "id": "pass",
+        "t": "JR 北陸地區鐵路周遊券：官網線上預約（未訂），1/7 小松站取票",
+        "tag": "must",
+        "d": "4 天 ¥7,000，啟用日 1/7；訂票時自設 4 位認證號碼。取票帶護照、訂票用的信用卡、預訂編號、認證號碼；兌換後不能更改啟用日<sup class=\"src-ref\"><a href=\"../final/index.html#src-pass\" title=\"JR 西日本：北陸地區鐵路周遊券\">[5]</a></sup>。窗口營業到 20:00（金澤站；小松站營業時間要查）。"
+      },
+      {
+        "id": "crab-kz",
+        "t": "1/9 金澤加能蟹晚餐：訂位（約 19:00，未訂）",
+        "tag": "when",
+        "d": "公蟹（加能蟹）漁期 11/6–3/20<sup class=\"src-ref\"><a href=\"../final/index.html#src-crab\" title=\"星野集團：金澤螃蟹指南\">[39]</a></sup>。店名待補。"
+      },
+      {
+        "id": "crab-osaka",
+        "t": "蟹道樂 道頓堀 1/15 晚餐訂位（未訂）",
+        "tag": "when",
+        "d": "要訂位；訂位時間待補。店名是我提出的常見選擇，營業時間沒有查證。"
+      },
+      {
+        "id": "lucua",
+        "t": "1/16 早上 8:00 上網領 LUCUA South 入場整理券（選下午時段）",
+        "tag": "when",
+        "d": "不發紙本，整理券指定入場時段、原則上不能再入場；寶可夢中心大阪、Nintendo OSAKA 都在 LUCUA South 13 樓<sup class=\"src-ref\"><a href=\"../final/index.html#src-lucua\" title=\"LUCUA：Characters World 入場說明\">[75]</a></sup><sup class=\"src-ref\"><a href=\"../final/index.html#src-pokecen_osaka\" title=\"寶可夢中心大阪公告（2026/11/24 起需網路入場整理券）\">[76]</a></sup><sup class=\"src-ref\"><a href=\"../final/index.html#src-lucua_guide\" title=\"LUCUA South 樓層指南\">[79]</a></sup>。1/16 是週六，熱門時段可能很快領完。"
+      },
+      {
+        "id": "harukas",
+        "t": "阿倍野 HARUKAS 300：事先買指定日期入場券（選配）",
+        "tag": "rec",
+        "d": "約 16:30 上去，日落約 17:11（參考）；價格與營業時間待補。"
+      },
+      {
+        "id": "tb",
+        "t": "1/10 雷鳥號：當天買票（使用者決定）",
+        "tag": "info",
+        "d": "首選敦賀 14:14 雷鳥 24 號。買不到時依序：14:20 新快速（周遊券不能搭，乘車券約 ¥1,690）→ 15:14／15:44 雷鳥 → 全部客滿買立席特急券<sup class=\"src-ref\"><a href=\"../final/index.html#src-tb_stops\" title=\"交通&旅行情報局：雷鳥號停靠站與つるぎ接續\">[45]</a></sup><sup class=\"src-ref\"><a href=\"../final/index.html#src-tb_standing\" title=\"新幹線研究：雷鳥號時刻與立席特急券\">[47]</a></sup>。敦賀轉乘只有 12 分鐘，在金澤站上車前或用手機買。"
+      }
+    ]
+  },
+  {
+    "id": "verify",
+    "title": "🔎 出發前再查的",
+    "note": "還沒查到的項目，查到後補回行程表（待補）",
+    "items": [
+      {
+        "id": "v-ticket",
+        "t": "小松站取票窗口 1/7 的營業時間、小松機場巴士 IT252 對應班次",
+        "tag": "must",
+        "d": "傍晚要趕 17:25 つるぎ 30 號；巴士只查到國內線對應班次與「抵達後約 15 分鐘發車」的規則。"
+      },
+      {
+        "id": "v-usj",
+        "t": "USJ 1/14 官方開園時間",
+        "tag": "info",
+        "d": "官網是 JavaScript 頁，沒有讀到；第三方網站寫 9:00～20:00，沒有官方出處。"
+      },
+      {
+        "id": "v-kagabus",
+        "t": "1/9 山中溫泉 ↔ 加賀溫泉站巴士：出發前一週再看時刻",
+        "tag": "info",
+        "d": "時刻已依 1/9（週六）核對；付款方式：現金或信用卡觸碰（不收 Mastercard），ICa 可用，Suica／ICOCA 不確定。"
+      },
+      {
+        "id": "v-jr",
+        "t": "JR 每年 3 月改點；1 月班次是依目前班表推算，出發前一週再查",
+        "tag": "info",
+        "d": "新幹線、雷鳥號、嵯峨野線、近鐵、南海的班次。"
+      },
+      {
+        "id": "v-jbo",
+        "t": "Japan Bus Online 這張票的取消期限與手續費（Manage my Booking）",
+        "tag": "info",
+        "d": "期限前可自行取消，取消前會顯示金額<sup class=\"src-ref\"><a href=\"../final/index.html#src-jbo_faq\" title=\"Japan Bus Online：FAQ（取消規則）\">[25]</a></sup>。樂天同路線取消費每人 ¥640<sup class=\"src-ref\"><a href=\"../final/index.html#src-rakuten_bus\" title=\"樂天旅遊：金澤－白川鄉・高山線（取消費）\">[85]</a></sup>。"
+      },
+      {
+        "id": "v-ecc",
+        "t": "Hotel Ecclesia 洗衣是否收費（可能收費）",
+        "tag": "info",
+        "d": "Trip.com 標示付費、Klook 簡介寫免費，金額查不到<sup class=\"src-ref\"><a href=\"../final/index.html#src-ecc_trip\" title=\"Trip.com：Hotel Ecclesia（洗衣標示付費、評論）\">[54]</a></sup><sup class=\"src-ref\"><a href=\"../final/index.html#src-ecc_klook\" title=\"Klook：HOTEL ECCLESIA（簡介寫免費洗衣）\">[55]</a></sup>。洗衣在這間自助洗衣機洗。"
+      },
+      {
+        "id": "v-apt",
+        "t": "大阪住處有沒有洗衣機",
+        "tag": "info",
+        "d": "資料裡沒有；房內設備列有廚房、冰箱、微波爐、電熱水壺、電視、Wi-Fi，沒有列洗衣機。"
+      },
+      {
+        "id": "v-kix",
+        "t": "關西機場行李寄放的位置與費用",
+        "tag": "info",
+        "d": "第一航廈有行李寄放櫃檯與置物櫃，位置與費用未查。"
+      },
+      {
+        "id": "v-open",
+        "t": "兼六園、清水寺、金閣寺、東大寺的開放時間與門票",
+        "tag": "info",
+        "d": "兼六園 8:00 開園、清水寺 6:00 開門是估算；金閣寺 17:00 關門。"
+      },
+      {
+        "id": "v-bus",
+        "t": "新高岡站南口高速巴士站牌位置",
+        "tag": "info",
+        "d": "站牌確切位置未查；新高岡站南口 08:30 上車。"
+      },
+      {
+        "id": "v-outlet",
+        "t": "臨空城 Outlet 營業時間",
+        "tag": "info",
+        "d": "1/17 逛 11:30～16:00；營業時間未查。"
+      },
+      {
+        "id": "v-meals",
+        "t": "各餐店名（沒有指定店家的晚餐、午餐）",
+        "tag": "info",
+        "d": "行程表只寫料理種類，店名與營業時間都待補。"
+      }
+    ]
+  },
+  {
+    "id": "tips",
+    "title": "🧳 行李與買票提醒",
+    "note": "一般提醒，部分是估算",
+    "items": [
+      {
+        "id": "t-luggage1",
+        "t": "全程只有 1/10 要帶大行李上新幹線",
+        "tag": "info",
+        "d": "1/10 早上先退房、行李寄放 Hotel Vista，兼六園 → 近江町後回飯店取行李，12:45 前到金澤站月台排自由席。北陸新幹線頭頂行李架放不下 28 吋以上，可放最後一排座位後方，先到先用（估算）。"
+      },
+      {
+        "id": "t-luggage2",
+        "t": "1/13 行李寄在 Hotel Ecclesia，14:30 回來拿；大阪住處 16:00 才能進",
+        "tag": "info",
+        "d": "住處沒有櫃檯，不要太早到；14:45～15:00 再從二條出發。"
+      },
+      {
+        "id": "t-luggage3",
+        "t": "1/17 大阪住處沒有櫃檯，先把行李帶到關西機場寄放，再回臨空城",
+        "tag": "info",
+        "d": "住處沒有櫃檯可寄放<sup class=\"src-ref\"><a href=\"../final/index.html#src-apt_newt\" title=\"NEWT：Apartment Hotel 11 Namba Minami 7\">[67]</a></sup>。IT213 18:55 起飛：約 16:00 離開臨空城、約 16:25 回到機場。"
+      },
+      {
+        "id": "t-shira",
+        "t": "白川鄉：穿防水鞋加簡易冰爪；帶現金；13:30 就往巴士站走",
+        "tag": "need",
+        "d": "早餐、水、暖暖包在金澤站先買。展望台接駁車單程 ¥300、上車付款。"
+      },
+      {
+        "id": "t-yamanaka",
+        "t": "山中溫泉：路線巴士帶零錢；最晚搭 17:35 那班；暴風雪時改留在金澤",
+        "tag": "info",
+        "d": "1/9（週六）山中溫泉 → 加賀溫泉站：15:50、17:08、17:35（不要搭 16:27）。"
+      },
+      {
+        "id": "t-ebisu",
+        "t": "十日戎：18:30–21:00 攤販最熱鬧；23:30 前到三條京阪站",
+        "tag": "info",
+        "d": "東西線末班車 23:49<sup class=\"src-ref\"><a href=\"../final/index.html#src-tozai_last\" title=\"駅探：三條京阪→太秦天神川 末班車\">[59]</a></sup>。"
+      },
+      {
+        "id": "t-laundry",
+        "t": "洗衣：在京都 Hotel Ecclesia 自助洗衣，建議 1/11 或 1/12 晚上；自備旅行用洗衣精",
+        "tag": "rec",
+        "d": "洗衣費用可能收費，見「出發前再查」。"
+      },
+      {
+        "id": "t-breakfast",
+        "t": "早餐：Hotel Vista 這筆訂單沒有含早餐；京都、大阪兩間也沒有",
+        "tag": "info",
+        "d": "Hotel Vista 館內有自助早餐，加購約每位大人 ¥1,800<sup class=\"src-ref\"><a href=\"../final/index.html#src-vista_newt\" title=\"NEWT：Hotel Vista 金澤（早餐費用）\">[12]</a></sup>。"
+      }
+    ]
+  },
+  {
+    "id": "food",
+    "title": "🍽️ 飲食提醒",
+    "note": "使用者的偏好與點餐提醒",
+    "items": [
+      {
+        "id": "f-rule",
+        "t": "旅伴不吃生海鮮；五分熟牛肉可以；不吃抹茶",
+        "tag": "info",
+        "d": "全生的牛肉料理（生拌牛肉、韃靼牛肉）仍避開。因為不吃抹茶，不去宇治。蝦、螃蟹、干貝都喜歡。"
+      },
+      {
+        "id": "f-order",
+        "t": "金澤的甜蝦、白蝦預設是生食，要指定唐揚或天婦羅",
+        "tag": "info",
+        "d": "海鮮丼店幾乎都有天丼、烤魚定食，兩人可以進同一家（估算）。"
+      },
+      {
+        "id": "f-phrase",
+        "t": "給店員看：生ものが食べられません。火を通した料理はありますか？",
+        "tag": "need",
+        "d": "意思：我不能吃生食，有煮熟的料理嗎？"
+      }
+    ]
+  }
+];
+</script>
+<script src="../trip.js"></script>
+<script src="../../assets/checklist.js"></script>
+
+</body>
+</html>

@@ -17,7 +17,7 @@ const SRC_DIR = path.join(TRIP.data, 'spots');
 const OUT_DIR = path.join(TRIP.mapDir, 'spots');
 const CACHE_DIR = path.join(__dirname, '.cache');
 const REFRESH = process.argv.includes('--refresh');
-const UA = 'tokyo-trip/1.0 (personal travel itinerary map)';
+const UA = 'trip-website/1.0 (personal travel itinerary map)';
 const DETOUR_MAX = 3;
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

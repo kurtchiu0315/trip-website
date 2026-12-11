@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="v2 v2-map" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>行程地圖｜北陸・京阪奈 冬季之旅 2027</title>
+<meta name="description" content="2027 年 1 月 7 日～17 日行程地圖 — 每天的地點與實際移動路線">
+<meta name="theme-color" content="#FFFCF6">
+
+<!-- Leaflet：開源地圖元件，圖資來自 OpenStreetMap，不需 API key -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+<link rel="stylesheet" href="../../assets/map.css">
+<link rel="manifest" href="../../manifest.json">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="北陸京阪奈 2027">
+<script src="../../assets/offline.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap"><link rel="stylesheet" href="../../assets/v2/core.css"><link rel="stylesheet" href="../../assets/v2/map.css"><script src="../../assets/v2/v2.js" defer></script>
+</head>
+<body>
+<nav class="v2-menu" aria-label="主選單"><div class="v2-menu-in"><a href="../../index.html"><span aria-hidden="true">⛩️</span>首頁</a><a href="../final/index.html"><span aria-hidden="true">📅</span>行程</a><a href="../map/index.html" class="is-here" aria-current="page"><span aria-hidden="true">🗺️</span>地圖</a><a href="../checklist/index.html"><span aria-hidden="true">✅</span>清單</a><a href="../budget/index.html"><span aria-hidden="true">💴</span>預算</a><a href="../stay/index.html"><span aria-hidden="true">🏠</span>住宿</a></div></nav>
+
+<header class="topbar">
+  <div class="topbar-row">
+    <h1>🗺️ 行程地圖</h1>
+    <a class="tb-link" href="../../index.html">← 回首頁</a>
+    <a class="tb-link" href="../final/index.html">📅 行程表</a>
+  </div>
+</header>
+
+<div class="filters">
+  <div class="filter-scroll" id="dayChips"></div>
+  <div class="cat-row" id="catChips"></div>
+</div>
+
+<div id="map"><p class="loading">地圖載入中…</p></div>
+
+<div class="statusbar">
+  <span id="status">—</span>
+  <button class="locate-btn" id="locateBtn" type="button">📍 我的位置</button>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="../trip.js"></script>
+<script src="../../assets/map.js"></script>
+</body>
+</html>

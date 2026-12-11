@@ -1,0 +1,655 @@
+{
+ "_說明": [
+  "2027-01 這趟的移動路線定義，由 scripts/build-routes.js 轉成 docs/2027-01/map/routes.json。",
+  "每一天是一串「區段」：from／to 是行程表卡片的時間（有 map-link 的卡片），當天從住宿出發是 \"start\"。站名用 OSM 的寫法（不加「駅」）。",
+  "鐵路／地鐵的 relation：つるぎ 9812241、サンダーバード 9827260、城端線 1871689、氷見線 19228581、嵯峨野線 10154357／10154358、JR 奈良線 11370090、JR 東海道本線快速（京都 → 大阪）11830271、京都市営地下鉄 東西線 536803・烏丸線 536800、Osaka Metro 御堂筋線 8028808、JR 大阪環状線 10073682、JR 桜島線 6088924、近鉄 快速急行 18665645、南海 空港急行 18668904、關空快速 18630327（查詢日 2026-12-11，OSM）。",
+  "高速巴士、路線巴士、計程車在 OSM 查不到 relation，用 { \"mode\": \"car\" }（OSRM 開車路徑，不含塞車）畫「示意」的道路路徑；label 有寫「示意」的是資料沒有查證實際交通方式。",
+  "高速巴士、路線巴士、計程車在 OSM 查不到 relation，用 { \"mode\": \"car\" }（OSRM 開車路徑，不含塞車）畫「示意」的道路路徑；label 有寫「示意」的是資料沒有查證實際交通方式。"
+ ],
+ "days": {
+  "1": [
+   {
+    "from": "15:35",
+    "to": "16:55",
+    "legs": [
+     {
+      "mode": "car",
+      "label": "路線巴士（小松機場 → 小松站，示意道路路徑）"
+     }
+    ]
+   },
+   {
+    "from": "16:55",
+    "to": "17:50",
+    "legs": [
+     {
+      "mode": "rail",
+      "relation": 9812241,
+      "label": "北陸新幹線 つるぎ",
+      "board": "小松",
+      "alight": "金沢"
+     }
+    ]
+   }
+  ],
+  "2": [
+   {
+    "from": "start",
+    "to": "07:25",
+    "legs": [
+     {
+      "mode": "walk"
+     }
+    ]
+   },
+   {
+    "from": "07:25",
+    "to": "08:30",
+    "legs": [
+     {
+      "mode": "rail",
+      "relation": 9812241,
+      "label": "北陸新幹線 つるぎ",
+      "board": "金沢",
+      "alight": "新高岡"
+     }
+    ]
+   },
+   {
+    "from": "08:30",
+    "to": "09:55",
+    "legs": [
+     {
+      "mode": "car",
+      "label": "高速巴士 新高岡 → 白川郷"
+     }
+    ]
+   },
+   {
+    "from": "09:55",
+    "to": "15:05",
+    "legs": [
+     {
+      "mode": "car",
+      "label": "高速巴士 白川郷 → 金沢"
+     }
+    ]
+   },
+   {
+    "from": "15:05",
+    "to": "15:40",
+    "legs": [
+     {
+      "mode": "car",
+      "label": "金澤站 → 東茶屋街（示意，交通方式未查）"
+     }
+    ]
+   }
+  ],
+  "3": [
+   {
+    "from": "start",
+    "to": "08:30",
+    "legs": [
+     {
+      "mode": "rail",
+      "relation": 9812241,
+      "label": "北陸新幹線 はくたか",
+      "board": "金沢",
+      "alight": "新高岡"
+     },
+     {
+      "mode": "rail",
+      "relation": 1871689,
+      "label": "JR 城端線",
+      "board": "新高岡",
+      "alight": "高岡"
+     },
+     {
+      "mode": "rail",
+      "relation": 19228581,
+      "label": "JR 氷見線",
+      "board": "高岡",
+      "alight": "雨晴"
+     }
+    ]
+   },
+   {
+    "from": "08:30",
+    "to": "12:05",
+    "legs": [
+     {
+      "mode": "rail",
+      "relation": 19228581,
+      "label": "JR 氷見線",
+      "board": "雨晴",
+      "alight": "高岡"
+     },
+     {
+      "mode": "rail",
+      "relation": 1871689,
+      "label": "JR 城端線",
+      "board": "高岡",
+      "alight": "新高岡"
+     },
+     {
+      "mode": "rail",
+      "relation": 9812241,
+      "label": "北陸新幹線 はくたか",
+      "board": "新高岡",
+      "alight": "金沢"
+     }
+    ]
+   },
+   {
+    "from": "12:05",
+    "to": "12:30",
+    "legs": [
+     {
+      "mode": "rail",
+      "relation": 9812241,
+      "label": "北陸新幹線 つるぎ",
+      "board": "金沢",
+      "alight": "加賀温泉"
+     }
+    ]
+   },
+   {
+    "from": "12:30",
+    "to": "13:00",
+    "legs": [
+     {
+      "mode": "car",
+      "label": "路線巴士 加賀温泉駅 → 山中温泉"
+     }
+    ]
+   },
+   {
+    "from": "13:00",
+    "to": "14:30",
+    "legs": [
+     {
+      "mode": "car",
+      "label": "山中溫泉 → お花見久兵衛（示意）"
+     }
+    ]
+   },
+   {
+    "from": "14:30",
+    "to": "17:08",
+    "legs": [
+     {
+      "mode": "car",
+      "label": "路線巴士 山中温泉 → 加賀温泉駅（示意道路路徑）"
+     }
+    ]
+   },
+   {
+    "from": "17:08",
+    "to": "18:17",
+    "legs": [
+     {
+      "mode": "rail",
+      "relation": 9812241,
+      "label": "北陸新幹線 つるぎ",
+      "board": "加賀温泉",
+      "alight": "金沢"
+     }
+    ]
+   }
+  ],
+  "4": [
+   {
+    "from": "start",
+    "to": "08:00",
+    "legs": [
+     {
+      "mode": "car",
+      "label": "飯店 → 兼六園（示意，交通方式未查）"
+     }
+    ]
+   },
+   {
+    "from": "08:00",
+    "to": "10:30",
+    "legs": [
+     {
+      "mode": "walk"
+     }
+    ]
+   },
+   {
+    "from": "10:30",
+    "to": "12:00",
+    "legs": [
+     {
+      "mode": "walk"
+     }
+    ]
+   },
+   {
+    "from": "12:00",
+    "to": "12:40",
+    "legs": [
+     {
+      "mode": "walk"
+     }
+    ]
+   },
+   {
+    "from": "12:40",
+    "to": "14:14",
+    "legs": [
+     {
+      "mode": "rail",
+      "relation": 9812241,
+      "label": "北陸新幹線 つるぎ",
+      "board": "金沢",
+      "alight": "敦賀"
+     }
+    ]
+   },
+   {
+    "from": "14:14",
+    "to": "15:40",
+    "legs": [
+     {
+      "mode": "rail",
+      "relation": 9827260,
+      "label": "特急 サンダーバード",
+      "board": "敦賀",
+      "alight": "京都"
+     },
+     {
+      "mode": "rail",
+      "relation": 10154358,
+      "label": "JR 嵯峨野線",
+      "board": "京都",
+      "alight": "二条"
+     }
+    ]
+   },
+   {
+    "from": "15:40",
+    "to": "16:30",
+    "legs": [
+     {
+      "mode": "subway",
+      "relation": 536803,
+      "label": "京都市営地下鉄 東西線",
+      "board": "二条",
+      "alight": "烏丸御池"
+     },
+     {
+      "mode": "subway",
+      "relation": 536800,
+      "label": "京都市営地下鉄 烏丸線",
+      "board": "烏丸御池",
+      "alight": "四条"
+     }
+    ]
+   },
+   {
+    "from": "16:30",
+    "to": "17:30",
+    "legs": [
+     {
+      "mode": "walk"
+     }
+    ]
+   },
+   {
+    "from": "17:30",
+    "to": "18:30",
+    "legs": [
+     {
+      "mode": "walk"
+     }
+    ]
+   },
+   {
+    "from": "18:30",
+    "to": "23:30",
+    "legs": [
+     {
+      "mode": "walk"
+     }
+    ]
+   }
+  ],
+  "5": [
+   {
+    "from": "start",
+    "to": "07:40",
+    "legs": [
+     {
+      "mode": "walk"
+     }
+    ]
+   },
+   {
+    "from": "07:40",
+    "to": "08:05",
+    "legs": [
+     {
+      "mode": "rail",
+      "relation": 10154358,
+      "label": "JR 嵯峨野線",
+      "board": "二条",
+      "alight": "嵯峨嵐山"
+     }
+    ]
+   },
+   {
+    "from": "08:05",
+    "to": "14:00",
+    "legs": [
+     {
+      "mode": "car",
+      "label": "計程車（嵐山 → 金閣寺，示意）"
+     }
+    ]
+   },
+   {
+    "from": "14:00",
+    "to": "18:00",
+    "legs": [
+     {
+      "mode": "car",
+      "label": "計程車或巴士（金閣寺 → 四條河原町，示意）"
+     }
+    ]
+   }
+  ],
+  "6": [
+   {
+    "from": "start",
+    "to": "08:00",
+    "legs": [
+     {
+      "mode": "car",
+      "label": "計程車（飯店 → 清水寺）"
+     }
+    ]
+   },
+   {
+    "from": "08:00",
+    "to": "09:30",
+    "legs": [
+     {
+      "mode": "walk"
+     }
+    ]
+   },
+   {
+    "from": "09:30",
+    "to": "12:00",
+    "legs": [
+     {
+      "mode": "walk"
+     }
+    ]
+   },
+   {
+    "from": "12:00",
+    "to": "14:00",
+    "legs": [
+     {
+      "mode": "walk"
+     }
+    ]
+   },
+   {
+    "from": "14:00",
+    "to": "18:00",
+    "legs": [
+     {
+      "mode": "walk"
+     }
+    ]
+   }
+  ],
+  "7": [
+   {
+    "from": "start",
+    "to": "10:00",
+    "legs": [
+     {
+      "mode": "walk"
+     }
+    ]
+   },
+   {
+    "from": "10:00",
+    "to": "10:50",
+    "legs": [
+     {
+      "mode": "rail",
+      "relation": 10154357,
+      "label": "JR 嵯峨野線",
+      "board": "二条",
+      "alight": "京都"
+     },
+     {
+      "mode": "rail",
+      "relation": 11370090,
+      "label": "JR 奈良線",
+      "board": "京都",
+      "alight": "稲荷"
+     }
+    ]
+   },
+   {
+    "from": "10:50",
+    "to": "14:30",
+    "legs": [
+     {
+      "mode": "rail",
+      "relation": 11370090,
+      "label": "JR 奈良線",
+      "board": "稲荷",
+      "alight": "京都"
+     },
+     {
+      "mode": "rail",
+      "relation": 10154358,
+      "label": "JR 嵯峨野線",
+      "board": "京都",
+      "alight": "二条"
+     }
+    ]
+   },
+   {
+    "from": "14:30",
+    "to": "16:00",
+    "legs": [
+     {
+      "mode": "rail",
+      "relation": 10154357,
+      "label": "JR 嵯峨野線",
+      "board": "二条",
+      "alight": "京都"
+     },
+     {
+      "mode": "rail",
+      "relation": 11830271,
+      "label": "JR 京都線（新快速と同じ線路）",
+      "board": "京都",
+      "alight": "新大阪"
+     },
+     {
+      "mode": "subway",
+      "relation": 8028808,
+      "label": "Osaka Metro 御堂筋線",
+      "board": "新大阪",
+      "alight": "大国町"
+     }
+    ]
+   },
+   {
+    "from": "16:00",
+    "to": "18:30",
+    "legs": [
+     {
+      "mode": "subway",
+      "relation": 8028808,
+      "label": "Osaka Metro 御堂筋線",
+      "board": "大国町",
+      "alight": "なんば"
+     }
+    ]
+   }
+  ],
+  "8": [
+   {
+    "from": "start",
+    "to": "10:30",
+    "legs": [
+     {
+      "mode": "rail",
+      "relation": 10073682,
+      "label": "JR 大阪環状線",
+      "board": "今宮",
+      "alight": "西九条"
+     },
+     {
+      "mode": "rail",
+      "relation": 6088924,
+      "label": "JR 夢咲線（桜島線）",
+      "board": "西九条",
+      "alight": "ユニバーサルシティ"
+     }
+    ]
+   }
+  ],
+  "9": [
+   {
+    "from": "start",
+    "to": "12:30",
+    "legs": [
+     {
+      "mode": "subway",
+      "relation": 8028808,
+      "label": "Osaka Metro 御堂筋線",
+      "board": "大国町",
+      "alight": "なんば"
+     },
+     {
+      "mode": "rail",
+      "relation": 18665645,
+      "label": "近鉄奈良線",
+      "board": "大阪難波",
+      "alight": "近鉄奈良"
+     }
+    ]
+   },
+   {
+    "from": "12:30",
+    "to": "18:00",
+    "legs": [
+     {
+      "mode": "rail",
+      "relation": 18665645,
+      "label": "近鉄奈良線",
+      "board": "近鉄奈良",
+      "alight": "大阪難波"
+     }
+    ]
+   }
+  ],
+  "10": [
+   {
+    "from": "start",
+    "to": "09:00",
+    "legs": [
+     {
+      "mode": "walk"
+     }
+    ]
+   },
+   {
+    "from": "09:00",
+    "to": "12:00",
+    "legs": [
+     {
+      "mode": "walk"
+     }
+    ]
+   },
+   {
+    "from": "12:00",
+    "to": "13:30",
+    "legs": [
+     {
+      "mode": "subway",
+      "relation": 8028808,
+      "label": "Osaka Metro 御堂筋線",
+      "board": "動物園前",
+      "alight": "梅田"
+     }
+    ]
+   },
+   {
+    "from": "13:30",
+    "to": "16:30",
+    "legs": [
+     {
+      "mode": "subway",
+      "relation": 8028808,
+      "label": "Osaka Metro 御堂筋線",
+      "board": "梅田",
+      "alight": "天王寺"
+     }
+    ]
+   }
+  ],
+  "11": [
+   {
+    "from": "start",
+    "to": "11:05",
+    "legs": [
+     {
+      "mode": "subway",
+      "relation": 8028808,
+      "label": "Osaka Metro 御堂筋線",
+      "board": "大国町",
+      "alight": "動物園前"
+     },
+     {
+      "mode": "rail",
+      "relation": 18668904,
+      "label": "南海 空港急行",
+      "board": "新今宮",
+      "alight": "関西空港"
+     }
+    ]
+   },
+   {
+    "from": "11:05",
+    "to": "11:30",
+    "legs": [
+     {
+      "mode": "rail",
+      "relation": 18630327,
+      "label": "JR 関空快速",
+      "board": "関西空港",
+      "alight": "りんくうタウン"
+     }
+    ]
+   },
+   {
+    "from": "11:30",
+    "to": "16:25",
+    "legs": [
+     {
+      "mode": "rail",
+      "relation": 18630327,
+      "label": "JR 関空快速",
+      "board": "りんくうタウン",
+      "alight": "関西空港"
+     }
+    ]
+   }
+  ]
+ }
+}

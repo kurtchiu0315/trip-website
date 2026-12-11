@@ -5,172 +5,81 @@
 
   var PHOTOS = [
     {
-      "file": "tokyo-station.jpg",
-      "caption": "東京駅 丸の内",
-      "author": "Dick Thomas Johnson",
+      "file": "kenrokuen.jpg",
+      "caption": "兼六園 雪吊",
+      "author": "Winniepix",
       "license": "CC BY 2.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:KITTE_Garden,_Tokyo;_September_2022_(09).jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kenrokuen_Garden,_Kanazawa_(53621201294).jpg"
     },
     {
-      "file": "ikebukuro.jpg",
-      "caption": "池袋站 西武百貨",
-      "author": "MaedaAkihiko",
-      "license": "CC BY-SA 4.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ikebukuro-STA_East.jpg"
+      "file": "higashi-chaya.jpg",
+      "caption": "東茶屋街",
+      "author": "lumoplank",
+      "license": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kanazawa_-_Kanazawa769.jpg"
     },
     {
-      "file": "meiji-jingu.jpg",
-      "caption": "明治神宮 大鳥居",
-      "author": "江戸村のとくぞう",
-      "license": "CC BY-SA 4.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Courtyard_of_Meiji_Shrine_20220814a.jpg"
-    },
-    {
-      "file": "gaien-ginkgo.jpg",
-      "caption": "神宮外苑 銀杏並木",
-      "author": "Dick Thomas Johnson from Tokyo, Japan",
+      "file": "shirakawago.jpg",
+      "caption": "白川鄉 合掌村 冬",
+      "author": "Raita Futo from Tokyo, Japan",
       "license": "CC BY 2.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Meiji_Jingu_Gaien_Ginkgo_Festival_(53442107390).jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shirakawa_Village_observation_point_(51815556258).jpg"
     },
     {
-      "file": "shinjuku-gyoen.jpg",
-      "caption": "新宿御苑",
+      "file": "amaharashi.jpg",
+      "caption": "雨晴海岸",
+      "author": "Smiley.toerist",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Amaharashi_coast_2024_3.jpg"
+    },
+    {
+      "file": "kinkakuji.jpg",
+      "caption": "金閣寺",
+      "author": "Nacaru",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Golden_Pavilion_Kinkaku-ji_2024.jpg"
+    },
+    {
+      "file": "arashiyama.jpg",
+      "caption": "嵐山 竹林小徑",
       "author": "Jakub Hałun",
       "license": "CC BY 4.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Upper_Pond,_Shinjuku_Gyoen_National_Garden,_Tokyo,_20240822_1512_5467.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sagano_Bamboo_forest,_Kyoto,_20240818_1730_4584.jpg"
     },
     {
-      "file": "gotokuji.jpg",
-      "caption": "豪德寺 招財貓",
-      "author": "LeLaisserPasserA38",
-      "license": "CC0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:ManekiNekoGotokuji2.jpg"
-    },
-    {
-      "file": "komachi-dori.jpg",
-      "caption": "鎌倉 小町通",
-      "author": "Nesnad",
-      "license": "CC BY 4.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Komachi-dori_Street_-_Kamakura_-_2026_Oct_1_various_1.jpg"
-    },
-    {
-      "file": "tsurugaoka.jpg",
-      "caption": "鶴岡八幡宮 太鼓橋",
-      "author": "VZP10224",
+      "file": "kiyomizudera.jpg",
+      "caption": "清水寺",
+      "author": "掬茶",
       "license": "CC BY-SA 4.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tsurugaoka-Hachimangu_Taiko-bashi-East-side_20261018.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kiyomizu-dera_at_sunset_20260922.jpg"
     },
     {
-      "file": "kamakura-daibutsu.jpg",
-      "caption": "鎌倉大佛（高德院）",
-      "author": "Anagoria",
-      "license": "CC BY-SA 4.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:20260420_Gro%C3%9Fer_Buddha_von_Kamakura_03,_Kanagawa,_Japan_anagoria.jpg"
-    },
-    {
-      "file": "enoden.jpg",
-      "caption": "鎌倉駅 江之電",
-      "author": "ProtoplasmaKid",
-      "license": "CC BY 4.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Estaci%C3%B3n_Kamakura_JR_East_-_2026_-_03.jpg"
-    },
-    {
-      "file": "enoshima.jpg",
-      "caption": "江之島 海之燈塔眺望",
-      "author": "SuFlyer",
-      "license": "CC0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Enoshima_Samuel_Cocking_Garden_from_the_Enoshima_Sea_Candle_(Feb_2022).jpg"
-    },
-    {
-      "file": "shonan-fuji.jpg",
-      "caption": "七里濱 遠眺江之島",
-      "author": "663highland",
-      "license": "CC BY-SA 4.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:230128_At_Shichirigahama_Kamakura_Kanagawa_pref_Japan04s3.jpg"
-    },
-    {
-      "file": "takao-yakuoin.jpg",
-      "caption": "高尾山 藥王院一帶",
-      "author": "Syced",
-      "license": "CC0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Takao-san_hike_during_winter_6.jpg"
-    },
-    {
-      "file": "takao-cablecar.jpg",
-      "caption": "高尾山纜車",
-      "author": "Syced",
-      "license": "CC0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Around_Takaosanguchi_(11236).jpg"
-    },
-    {
-      "file": "kawaguchiko.jpg",
-      "caption": "河口湖 富士山",
+      "file": "fushimi-inari.jpg",
+      "caption": "伏見稻荷大社 千本鳥居",
       "author": "lumoplank",
       "license": "CC0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawaguchiko,_Part_II_-_Kawaguchiko6805.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fushimi_Inari_Taisha-_Part_II_-_FushimiInari243.jpg"
     },
     {
-      "file": "arakura.jpg",
-      "caption": "新倉山淺間公園 忠靈塔",
-      "author": "Supanut Arunoprayote",
-      "license": "CC BY 4.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chureito_Pagoda_and_Mount_Fuji_20241022.jpg"
-    },
-    {
-      "file": "kawaguchiko-momiji.jpg",
-      "caption": "河口湖 湖畔楓葉",
-      "author": "lumoplank",
+      "file": "dotonbori.jpg",
+      "caption": "道頓堀",
+      "author": "Sakai Yayoi",
       "license": "CC0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawaguchiko,_Part_I_-_Kawaguchiko6815.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Osaka_Dotonbori_yoru_01.jpg"
     },
     {
-      "file": "kaminarimon.jpg",
-      "caption": "淺草寺 雷門",
-      "author": "Nesnad",
-      "license": "CC0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kaminarimon-_Asakusa_-_Nov_8_2021_various_18_23_04_718000.jpeg"
-    },
-    {
-      "file": "nakamise.jpg",
-      "caption": "仲見世通",
-      "author": "Olaf2",
-      "license": "CC BY-SA 4.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nakamise-Stra%C3%9Fe.jpg"
-    },
-    {
-      "file": "skytree.jpg",
-      "caption": "東京晴空塔",
-      "author": "Ian G Shingler",
-      "license": "CC BY-SA 4.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_tokyo_skytree.jpg"
-    },
-    {
-      "file": "rikugien.jpg",
-      "caption": "六義園 紅葉",
-      "author": "Charlie fong",
-      "license": "CC BY 4.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bunkyo_Rikugien_Panoramic_View_In_Early_Autumn.jpg"
-    },
-    {
-      "file": "ueno-park.jpg",
-      "caption": "上野公園 不忍池",
-      "author": "先従隗始",
-      "license": "CC0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shinobazu_Pond_(Hasu_Pond_Area)_20211126_02.jpg"
-    },
-    {
-      "file": "ameyoko.jpg",
-      "caption": "阿美橫町",
-      "author": "Dick Thomas Johnson from Tokyo, Japan",
+      "file": "todaiji.jpg",
+      "caption": "東大寺",
+      "author": "Dick Thomas Johnson",
       "license": "CC BY 2.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ameya_Yokocho_Shopping_Street_(53150237663).jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:In_front_of_T%C5%8Ddaiji_Great_Buddha_Hall,_Nara_-_Apr_24,_2022.jpg"
     },
     {
-      "file": "sumida-river.jpg",
-      "caption": "隅田川",
-      "author": "Stephen Kelly from San Francisco, CA, USA",
-      "license": "CC BY 2.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sumida_River_and_Asakusa_Architecture_(53417021554).jpg"
+      "file": "harukas.jpg",
+      "caption": "阿倍野 HARUKAS",
+      "author": "Laitche",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_of_Abeno_Harukas_and_Shitenn%C5%8D-ji_five-storied_pagoda_at_dusk,_January_2024_(clone_version)_-_9978.jpg"
     }
   ];
 

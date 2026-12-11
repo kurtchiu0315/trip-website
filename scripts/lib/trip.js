@@ -13,7 +13,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..', '..');
-const DEFAULT = '2026-11';
+const DEFAULT = '2027-01';
 
 /* data/trips/ 底下有資料夾的就是一趟旅行 */
 function list() {

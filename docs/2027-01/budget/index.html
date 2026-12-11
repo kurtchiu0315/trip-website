@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="v2 v2-budget" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>預算追蹤｜北陸・京阪奈 冬季之旅 2027</title>
+<meta name="description" content="2027 年 1 月北陸・京阪奈之旅每日花費記帳與總預算換算">
+<meta name="theme-color" content="#FFFCF6">
+<link rel="stylesheet" href="../../assets/base.css">
+<link rel="stylesheet" href="../../assets/budget.css">
+<link rel="manifest" href="../../manifest.json">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="北陸京阪奈 2027">
+<script src="../../assets/offline.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap"><link rel="stylesheet" href="../../assets/v2/core.css"><link rel="stylesheet" href="../../assets/v2/pages.css"><script src="../../assets/v2/v2.js" defer></script>
+</head>
+<body>
+<nav class="v2-menu" aria-label="主選單"><div class="v2-menu-in"><a href="../../index.html"><span aria-hidden="true">⛩️</span>首頁</a><a href="../final/index.html"><span aria-hidden="true">📅</span>行程</a><a href="../map/index.html"><span aria-hidden="true">🗺️</span>地圖</a><a href="../checklist/index.html"><span aria-hidden="true">✅</span>清單</a><a href="../budget/index.html" class="is-here" aria-current="page"><span aria-hidden="true">💴</span>預算</a><a href="../stay/index.html"><span aria-hidden="true">🏠</span>住宿</a></div></nav>
+
+<header class="site-header" data-hero>
+  <div class="container">
+    <h1>💴 預算追蹤</h1>
+    <p class="sub">2027 年 1 月 7 日～17 日｜11 天 10 夜｜每人</p>
+    <div class="toolbar">
+      <a class="tb-link" href="../../index.html">← 回首頁</a>
+      <a class="tb-link" href="../final/index.html">📅 行程表</a>
+      <a class="tb-link" href="../map/index.html">🗺️ 地圖</a>
+      <button type="button" id="expandBtn" onclick="toggleAll()">展開全部</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+
+    <p class="hint">
+      填入實際花費，資料只存在這台裝置的瀏覽器裡，重開頁面不會消失。
+      標示「已確認」的門票金額取自行程表中已查證的票價，會自動計入。
+    </p>
+
+    <h3 class="section-title">共同支出（不分日）</h3>
+    <div class="panel">
+      <div class="panel-body" id="sharedBody"></div>
+    </div>
+
+    <h3 class="section-title">每日花費</h3>
+    <div id="days"></div>
+
+    <div class="total-card">
+      <div class="total-row">
+        <span class="t-label">整趟總計</span>
+        <span>
+          <span class="t-jpy" id="grandJpy">¥0</span>
+          <span class="t-twd" id="grandTwd"></span>
+        </span>
+      </div>
+      <div class="breakdown" id="breakdown"></div>
+      <div class="rate-row">
+        <span>匯率 1 JPY =</span>
+        <input type="number" id="rate" min="0" step="0.001" placeholder="0.21">
+        <span>TWD</span>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn" type="button" onclick="copySummary()" id="copyBtn">📋 複製明細</button>
+      <button class="btn" type="button" onclick="resetAll()">🗑️ 清空重填</button>
+    </div>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <p>2026 年 11 月 14 日～22 日｜9 天 8 夜｜每人｜門票金額待行程排定後查證</p>
+</footer>
+
+<script src="../../assets/hero/hero.js"></script>
+<script>
+/* 這趟的預算設定，畫面與計算在 ../../assets/budget.js */
+window.BUDGET = {
+  title: '北陸・京阪奈 2027 年 1 月',
+  shared: [
+    { key: 'flight',   label: '✈️ 機票（台灣虎航 IT252 去、IT213 回，2 人）' },
+    { key: 'hotel',    label: '🏨 住宿①Hotel Vista 金澤（1/7～1/10，3 晚）' },
+    { key: 'hotel2',   label: '🏨 住宿②Hotel Ecclesia 京都二條（1/10～1/13，3 晚）' },
+    { key: 'hotel3',   label: '🏡 住宿③Apartment Hotel 11 Namba Minami 7 大國町（1/13～1/17，4 晚）' },
+    { key: 'insure',   label: '🛡️ 旅遊平安險' },
+    { key: 'esim',     label: '📶 網路（eSIM／WiFi 機）' },
+  ],
+  /* fixed 只放有查證票價的項目（每人・日圓）。每日合計：Day1 ¥7,310、Day2 ¥5,400、Day3 ¥940、Day4 ¥3,420、Day7 ¥180、Day9 ¥1,550、Day11 ¥1,160。
+     沒查到票價的交通（京都市內地鐵、機場 ↔ 臨空城約每人往返 ¥740 等）不計入；二條 → 大國町約 ¥1,040～1,080 是區間不計入。
+     周遊券抵用試算（fares.json）：1/7～1/10 共約 ¥16,780，每人省 ¥9,780；不去雨晴約 ¥13,180、省 ¥6,180。 */
+  days: [
+    {n:1,date:'1/7（四）',title:'抵達小松・進金澤',fixed:[{name:'JR 北陸地區鐵路周遊券 4 日（1/7～1/10，一次買，記在這天）',amount:7000},{name:'小松機場 → JR 小松站 路線巴士（周遊券不能搭）',amount:310}]},
+    {n:2,date:'1/8（五）',title:'白川鄉合掌村',fixed:[{name:'高速巴士 新高岡站南口 → 白川鄉（已訂）',amount:2200},{name:'高速巴士 白川鄉 13:50 → 金澤站西口（已訂）',amount:2900},{name:'展望台接駁車（單程，上車付款；官方地圖 2025 年 11 月版，冬季才需要）',amount:300}]},
+    {n:3,date:'1/9（六）',title:'雨晴海岸・山中溫泉（湯屋待確認）',fixed:[{name:'路線巴士 加賀溫泉站 ↔ 山中溫泉（單程約 ¥470 × 往返）',amount:940}]},
+    {n:4,date:'1/10（日）',title:'兼六園・金澤 → 京都・十日戎',fixed:[{name:'特急雷鳥 24 號 敦賀 → 京都（乘車券 ¥1,690＋特急券 ¥1,730）',amount:3420}]},
+    {n:5,date:'1/11（一）',title:'嵐山・金閣寺',fixed:[]},
+    {n:6,date:'1/12（二）',title:'清水寺・祇園・錦市場',fixed:[]},
+    {n:7,date:'1/13（三）',title:'伏見稻荷・進大阪',fixed:[{name:'JR 二條 → 京都 → 稻荷（二條 → 京都 ¥180；京都 → 稻荷未查）',amount:180}]},
+    {n:8,date:'1/14（四）',title:'USJ（入園門票與快速通關已買）',fixed:[]},
+    {n:9,date:'1/15（五）',title:'奈良',fixed:[{name:'大國町 → 近鐵奈良（御堂筋線 ¥190＋近鐵 ¥680）',amount:870},{name:'近鐵奈良 → 大阪難波',amount:680}]},
+    {n:10,date:'1/16（六）',title:'大阪吃逛',fixed:[]},
+    {n:11,date:'1/17（日）',title:'Outlet・回台',fixed:[{name:'大國町 → 關西空港（御堂筋線 ¥190＋南海 ¥970）',amount:1160}]},
+  ],
+};
+</script>
+<script src="../trip.js"></script>
+<script src="../../assets/budget.js"></script>
+
+</body>
+</html>

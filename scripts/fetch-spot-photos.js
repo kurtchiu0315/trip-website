@@ -21,7 +21,7 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const CACHE_DIR = path.join(__dirname, '.cache');
 const TRIP = require('./lib/trip').resolve();
-const UA = 'tokyo-trip/1.0 (personal travel itinerary)';
+const UA = 'trip-website/1.0 (personal travel itinerary)';
 
 /* Wikimedia 只對一組標準寬度產生縮圖（非標準寬度會被限流），960 是其中之一 */
 const WIDTH = 960;

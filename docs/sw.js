@@ -1,4 +1,4 @@
-/* Service Worker：整個網站（首頁、行程表、簡化表、地圖資料、Check List、預算）沒網路時也能開啟
+/* Service Worker：整個網站（首頁、行程表、地圖資料、Check List、預算、住宿）沒網路時也能開啟
  *
  * 策略
  *   - install：預先快取下面 PRECACHE 的所有頁面、樣式、程式、資料
@@ -9,7 +9,7 @@
  * 改版時把 CACHE 的版本號 +1，舊快取會在 activate 時清掉。
  * hero 照片（約 11 MB）不預先快取，看過的才存。
  */
-const CACHE = 'site-v7';
+const CACHE = 'site-v8';
 
 const PRECACHE = [
   './',
@@ -32,18 +32,6 @@ const PRECACHE = [
   './assets/budget.css',
   './assets/budget.js',
   './assets/hero/hero.js',
-  './2026-11/trip.js',
-  './2026-11/simple/index.html',
-  './2026-11/final/index.html',
-  './2026-11/map/index.html',
-  './2026-11/map/spot.html',
-  './2026-11/map/places.json',
-  './2026-11/map/routes.json',
-  './2026-11/checklist/index.html',
-  './2026-11/budget/index.html',
-  './2026-11/stay/index.html',
-  // 新版介面（scripts/build-v2.js 產生）
-  './v2/index.html',
   './assets/v2/core.css',
   './assets/v2/home.css',
   './assets/v2/itinerary.css',
@@ -51,18 +39,15 @@ const PRECACHE = [
   './assets/v2/pages.css',
   './assets/v2/map.css',
   './assets/v2/v2.js',
-  './v2/2026-11/simple/index.html',
-  './v2/2026-11/final/index.html',
-  './v2/2026-11/map/index.html',
-  './v2/2026-11/map/places.json',
-  './v2/2026-11/map/routes.json',
-  './v2/2026-11/checklist/index.html',
-  './v2/2026-11/budget/index.html',
-  './v2/2026-11/stay/index.html',
-  './2026-11/rain/index.html',
-  './2026-11/simple-rain/index.html',
-  './v2/2026-11/rain/index.html',
-  './v2/2026-11/simple-rain/index.html',
+  './2027-01/trip.js',
+  './2027-01/final/index.html',
+  './2027-01/map/index.html',
+  './2027-01/map/spot.html',
+  './2027-01/map/places.json',
+  './2027-01/map/routes.json',
+  './2027-01/checklist/index.html',
+  './2027-01/budget/index.html',
+  './2027-01/stay/index.html',
 ];
 
 self.addEventListener('install', (event) => {

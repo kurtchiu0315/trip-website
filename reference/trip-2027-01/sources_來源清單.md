@@ -1,0 +1,68 @@
+# 來源清單
+
+- 資料截至：2026-12-11（資料包 as_of）。時刻與票價是查詢當下的資料，出發前再查一次。
+- 標記：【查證】有來源網址；【使用者提供】使用者說的條件或決定；【估算・未查證】一般知識或推算，沒有逐項查證（網頁上要寫「約」「估算」）。
+- 內容照資料整理，沒有另外補事實。
+
+- `user`｜使用者在對話中提供（文字或截圖）
+- `it252`｜Trip.com：IT252 航班動態｜https://tw.trip.com/flights/status-it252/
+- `it213`｜Trip.com：IT213 航班動態｜https://www.trip.com/flights/status-it213/
+- `lightup`｜白川鄉點燈 2027 日期與預約｜https://kaibutsu-blog.com/shirakawago-lightup-2026-guide/
+- `lightup2`｜GOOD LUCK TRIP：白川鄉點燈｜https://www.gltjp.com/ja/directory/item/15030
+- `pass`｜JR 西日本：北陸地區鐵路周遊券｜https://www.westjr.co.jp/global/tc/ticket/pass/hokuriku/
+- `pass_pickup`｜nicklee.tw：北陸地區鐵路周遊券（取票車站清單）｜https://nicklee.tw/1663/jwp-hokuriku-pass/
+- `pass_komatsu`｜vivianexplore.tw：JR 北陸地區鐵路周遊券（小松機場到小松站）｜https://vivianexplore.tw/jr-hokuriku-area-pass/
+- `crab`｜星野集團：金澤螃蟹指南｜https://hoshinoresorts.com/guide/area/chubu/ishikawa/kanazawa/kani/
+- `vista_knt`｜近畿日本旅遊：Hotel Vista 金澤｜https://yado.knt.co.jp/st/S170239/
+- `vista_newt`｜NEWT：Hotel Vista 金澤（早餐費用）｜https://newt.net/hotel/jpn/e146480
+- `vista_icotto`｜icotto：Hotel Vista 金澤（設施）｜https://icotto.jp/hotels-4114/
+- `vista_ltike`｜L-tike：Hotel Vista 金澤（入住退房時間）｜https://tour.l-tike.com/hotels/domestic/hotel/3034268/
+- `ecc_jalan`｜Jalan：HOTEL ECCLESIA｜https://www.jalan.net/yad344921/
+- `ecc_tour`｜Travelko：HOTEL ECCLESIA（入住退房時間）｜https://www.tour.ne.jp/j_hotel/66935/
+- `ecc_travelocity`｜Travelocity：HOTEL ECCLESIA（設施）｜https://www.travelocity.com/Kyoto-Hotels-HOTEL-ECCLESIA.h100321969.Hotel-Information
+- `ecc_trip`｜Trip.com：Hotel Ecclesia（洗衣標示付費、評論）｜https://jp.trip.com/hotels/kyoto-hotel-detail-114541296/hotel-ecclesia/
+- `ecc_klook`｜Klook：HOTEL ECCLESIA（簡介寫免費洗衣）｜https://www.klook.com/en-US/hotels/detail/1309774-hotel-ecclesia/
+- `apt_newt`｜NEWT：Apartment Hotel 11 Namba Minami 7｜https://newt.net/hotel/jpn/e793195
+- `kizu_info`｜OSAKA-INFO：大阪木津卸売市場（營業時間、休市日）｜https://osaka-info.jp/special/coolosaka/cool-move/1265/
+- `kizu_spot`｜OSAKA-INFO：木津卸売市場（位置）｜https://osaka-info.jp/experience/ja/osaka/spot/598
+- `jbo_faq`｜Japan Bus Online：FAQ（取消規則）｜https://japanbusonline.com/en/FAQ
+- `jbo_out`｜Japan Bus Online：金澤→白川鄉 2027/1/8 班次｜https://japanbusonline.com/zh-tw/AreaSearch2/4172014/4216046/20270108
+- `jbo_back`｜Japan Bus Online：白川鄉→金澤／高岡／富山 2027/1/8 班次｜https://japanbusonline.com/zh-tw/AreaSearch2/4216046/4172014/20270108
+- `jbo_list`｜Japan Bus Online：全部路線｜https://japanbusonline.com/zh-tw/AllRouteList
+- `rakuten_bus`｜樂天旅遊：金澤－白川鄉・高山線（取消費）｜https://travel.rakuten.co.jp/bus/bin_page/119500010.html
+- `hokutetsu`｜北陸鐵道：高速巴士利用指南｜https://www.hokutetsu.co.jp/highway-bus/guide/
+- `tt_kz_stk`｜駅探：金澤→新高岡 新幹線時刻｜https://ekitan.com/timetable/shinkansen/section/501/sf-6223/st-9681
+- `tt_stk_kz`｜駅探：新高岡站 金澤・敦賀方向時刻（2026/11/20 資料）｜https://ekitan.com/timetable/railway/line-station/92-16/d2
+- `tt_stk_ama`｜NAVITIME：新高岡→雨晴｜https://www.navitime.co.jp/transfer/searchlist?orvStationName=%E6%96%B0%E9%AB%98%E5%B2%A1&dnvStationName=%E9%9B%A8%E6%99%B4&orvStationCode=00009633&dnvStationCode=00000596
+- `tt_kz_tsu`｜駅探：金澤→敦賀 新幹線時刻｜https://ekitan.com/timetable/shinkansen/section/501/sf-6223/st-5620
+- `tb_stops`｜交通&旅行情報局：雷鳥號停靠站與つるぎ接續｜https://tabiblo007.com/thunderbird-stops/
+- `tsurugi`｜交通&旅行情報局：つるぎ停靠站與敦賀轉乘｜https://tabiblo007.com/tsurugistops/
+- `jrw_press`｜JR 西日本新聞稿：2024/3/16 時刻修正（つるぎ與特急接續）｜https://www.westjr.co.jp/press/article/items/231215_00_press_daiyakaisei_hokuriku.pdf
+- `fare_kz_stk`｜のぞみ新幹線ナビ：金澤→新高岡 票價｜https://expnavi.jp/faresearch/%E9%87%91%E6%B2%A2-%E6%96%B0%E9%AB%98%E5%B2%A1/
+- `fare_kz_km`｜のぞみ新幹線ナビ：金澤→小松 票價｜https://expnavi.jp/faresearch/%E9%87%91%E6%B2%A2-%E5%B0%8F%E6%9D%BE/
+- `fare_kz_kaga`｜のぞみ新幹線ナビ：金澤→加賀溫泉 票價｜https://expnavi.jp/faresearch/%E9%87%91%E6%B2%A2-%E5%8A%A0%E8%B3%80%E6%B8%A9%E6%B3%89/
+- `fare_kz_tsu`｜駅探：金澤→敦賀 票價｜https://ekitan.com/transit/fare/sf-6223/st-5620
+- `fare_stk_ama`｜駅探：新高岡→雨晴 票價｜https://ekitan.com/transit/fare/sf-9681/st-6175
+- `fare_tsu_kyo`｜のぞみ新幹線ナビ：京都－敦賀 票價｜https://expnavi.jp/faresearch/%E4%BA%AC%E9%83%BD-%E6%95%A6%E8%B3%80/
+- `tsu_kyo_yahoo`｜Yahoo! 路線情報：敦賀→京都｜https://transit.yahoo.co.jp/search/result/%E6%95%A6%E8%B3%80-%E4%BA%AC%E9%83%BD
+- `tb_seat`｜雷鳥號 A 席／D 席說明｜https://banzokubiology.com/thunderbird-seat-a-d-recommend/
+- `tb_standing`｜新幹線研究：雷鳥號時刻與立席特急券｜https://shinkansenkenkyu.com/time-thunderbird/
+- `kaga_bus`｜加賀溫泉鄉官方：路線巴士｜https://www.tabimati.net/rosen_bus_new/
+- `kaga_bus_tt`｜駅探：山中溫泉站 往加賀溫泉站 巴士時刻（平日）｜https://ekitan.com/timetable/route-bus/company/5423/1130234/1022206/d2
+- `kaga_bus_nav`｜NAVITIME：山中溫泉→加賀溫泉站 巴士｜https://www.navitime.co.jp/bustransit/search?orvStationCode=00257146&dnvStationCode=00042719
+- `kyubei`｜お花見久兵衛 新聞稿（包場露天風呂日歸方案）｜https://san-tatsu.jp/pressrelease/469305/
+- `isohanabi`｜高岡觀光 Navi：雨晴溫泉 磯はなび｜https://www.takaoka.or.jp/viewpoint/detail_3554.html
+- `isohanabi_r`｜樂天旅遊：磯はなび 日歸方案｜https://hotel.travel.rakuten.co.jp/hotelinfo/dayuse/108675
+- `amaharashi`｜GOOD LUCK TRIP：雨晴海岸｜https://www.gltjp.com/ja/directory/item/15868/
+- `shira_shop`｜白川鄉觀光協會：吃與買｜https://shirakawa-go.gr.jp/shop/
+- `shira_food`｜白川鄉美食 15 選｜https://www.nap-camp.com/mag/24585
+- `shira_cafe`｜岐阜縣觀光：白川鄉咖啡與邊走邊吃｜https://www.kankou-gifu.jp/blog/detail_338.html
+- `nintendo`｜任天堂官方商店（營業時間、整理券）｜https://www.nintendo.com/jp/officialstore/index.html
+- `pokecen_kyoto`｜Walkerplus：寶可夢中心京都｜https://summer.walkerplus.com/odekake/detail/ar0726s455397/data.html
+- `ebisu`｜京都觀光 Navi：十日惠美須大祭 2027｜https://ja.kyoto.travel/event/single.php?event_id=3869
+- `ebisu_blog`｜京都觀光旅行指南：十日惠美須（攤販、人潮）｜https://blog.kanko.jp/kyoto-sightseeing/event1/hatsuebisu-ebisushrine
+- `tozai_last`｜駅探：三條京阪→太秦天神川 末班車｜https://ekitan.com/transit/last/sf-5344/st-9559
+- `tozai_tt`｜Yahoo! 路線情報：三條京阪站 東西線時刻｜https://transit.yahoo.co.jp/timetable/29204/5571
+- `lucua`｜LUCUA：Characters World 入場說明｜https://www.lucua.jp/south-entry/
+- `pokecen_osaka`｜寶可夢中心大阪公告（2026/11/24 起需網路入場整理券）｜https://shop.pokemon.co.jp/ja/shop/pokemoncenter-osaka/news/202611/000730.html
+- `lucua_guide`｜LUCUA South 樓層指南｜https://www.travelphotolover.com/entry/lucua-south-complete-guide

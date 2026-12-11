@@ -24,51 +24,58 @@ const RECO_SRC = path.join(TRIP.root, 'data', 'attractions.json');
 const OUT = path.join(TRIP.mapDir, 'places.json');
 const rel = (p) => path.relative(TRIP.root, p).replace(/\\/g, '/');
 const REFRESH = process.argv.includes('--refresh');
-const UA = 'tokyo-trip/1.0 (personal travel itinerary map)';
+const UA = 'trip-website/1.0 (personal travel itinerary map)';
 
 /* Nominatim 對少數地點解析不佳，這裡指定更精確的查法 */
 /* 門牌級座標：Nominatim 對日本地址只查得到「丁目」的中心，步行路線會差一兩百公尺。
  * 這裡的座標來自國土地理院「地址檢索」（https://msearch.gsi.go.jp/address-search/AddressSearch?q=地址），
  * 優先於 QUERY_OVERRIDE 與快取 */
-// 2026-11-07 東京這趟的門牌座標（來源：國土地理院地址檢索，key 是 map-link ?q= 的內容）
+// 2027-01 這趟的門牌座標（來源：國土地理院地址檢索，key 是 map-link ?q= 的內容）
 const FIXED_COORDS = {
-  // 豪徳寺（寺）：Nominatim 查「豪徳寺」會落到小田急豪徳寺駅旁的「豪徳寺一丁目」，離寺 15 分；寺的地址 世田谷区豪徳寺2-24-7，用國土地理院門牌座標（2026-11-09）
-  '豪徳寺': {
-    lat: 35.647671, lon: 139.647202,
-    osm: '東京都世田谷区豪徳寺二丁目２４番７号（國土地理院 地址檢索）',
-    geocodedQuery: 'GSI 東京都世田谷区豪徳寺2-24-7',
+  '石川県金沢市広岡2-13-27': {
+    lat: 36.58033, lon: 136.643372,
+    osm: '石川県金沢市広岡二丁目１３番２７号（國土地理院 地址檢索）',
+    geocodedQuery: 'GSI 石川県金沢市広岡2-13-27',
   },
-  // 小田急 豪徳寺駅：用小田急線 relation 9483158 的停靠點 node 6793703209
-  '豪徳寺駅': {
-    lat: 35.6534875, lon: 139.6468687,
-    osm: '小田急小田原線 豪徳寺（OpenStreetMap node 6793703209）',
-    geocodedQuery: 'OSM 小田急線 豪徳寺',
+  '京都府京都市中京区西ノ京永本町23': {
+    lat: 35.011074, lon: 135.737976,
+    osm: '京都府京都市中京区西ノ京永本町２３番地（國土地理院 地址檢索）',
+    geocodedQuery: 'GSI 京都府京都市中京区西ノ京永本町23',
   },
-  // 東池袋民宿（使用者 2026-11-09 提供地址），國土地理院地址檢索
-  '東京都豊島区東池袋3-11-3': {
-    lat: 35.731876, lon: 139.718689,
-    osm: '東京都豊島区東池袋三丁目１１番３号（國土地理院 地址檢索）',
-    geocodedQuery: 'GSI 東京都豊島区東池袋3-11-3',
+  '大阪府大阪市浪速区大国1-4-10': {
+    lat: 34.654282, lon: 135.496307,
+    osm: '大阪府大阪市浪速区大国一丁目４番１０号（國土地理院 地址檢索）',
+    geocodedQuery: 'GSI 大阪府大阪市浪速区大国1-4-10',
   },
-  '東横INN富士河口湖大橋': { lat: 35.504341, lon: 138.760208, osm: '國土地理院地址檢索 船津294（2026-11-07）', geocodedQuery: 'GSI 山梨県南都留郡富士河口湖町船津294' },
-  '富士五湖汽船 船津浜乗り場': { lat: 35.503071, lon: 138.767746, osm: '國土地理院地址檢索 船津4034（2026-11-07）', geocodedQuery: 'GSI 山梨県南都留郡富士河口湖町船津4034' },
-  '河口湖 音楽と森の美術館': { lat: 35.522194, lon: 138.768906, osm: '國土地理院地址檢索（2026-11-13）河口 3077 番地（官方地址 河口 3077-20，山梨縣觀光網）', geocodedQuery: 'GSI 山梨県南都留郡富士河口湖町河口3077-20' },
-  '富士吉田市下吉田3-6-12': { lat: 35.492943, lon: 138.804031, osm: '國土地理院地址檢索（2026-11-13），本町通 本町 2 丁目拍照點', geocodedQuery: 'GSI 山梨県富士吉田市下吉田3-6-12' },
-  '東京都豊島区南池袋1-26-9': { lat: 35.729088, lon: 139.713593, osm: '國土地理院地址檢索（2026-11-13），Radical Storage 池袋（預約確認信：第 2 MYT ビル 8 樓）', geocodedQuery: 'GSI 東京都豊島区南池袋1-26-9' },
-  '東京都台東区千束3-17-4': { lat: 35.721958, lon: 139.791306, osm: '國土地理院地址檢索（2026-11-07）', geocodedQuery: 'GSI 東京都台東区千束3-17-4' },
-  '牛たんの檸檬 新宿総本店': { lat: 35.696178, lon: 139.697968, osm: '國土地理院地址檢索 西新宿7-16-12（2026-11-07）', geocodedQuery: 'GSI 東京都新宿区西新宿7-16-12' },
-  '浅草 牛かつ': { lat: 35.710827, lon: 139.795898, osm: '國土地理院地址檢索 雷門2-17-10（2026-11-07）', geocodedQuery: 'GSI 東京都台東区雷門2-17-10' },
-  '浅草牛かつ 分店': { lat: 35.710716, lon: 139.796432, osm: '國土地理院地址檢索 雷門2-18-9 ザ・シティ浅草雷門（2026-11-07）', geocodedQuery: 'GSI 東京都台東区雷門2-18-9' },
+  // 以下是 Nominatim 查名稱會落到別處（例如查「二条駅」落到靜岡縣），改用已核對的座標。
+  // 來源：Nominatim（指定京都市／大阪市範圍）、國土地理院地址檢索、或 OSM route relation 的車站 node（備註有寫）
+  '白川郷 荻町合掌造り集落': { lat: 36.2620171, lon: 136.9068702, osm: 'Nominatim：白川郷（荻町）', geocodedQuery: '白川郷 荻町' },
+  'ポケモンセンターキョウト 京都市': { lat: 35.0025193, lon: 135.7597267, osm: '近似：京都市営地下鉄烏丸線 四条站（店在 SUINA 室町，與四條站直通）的 OSM 車站 node', geocodedQuery: 'OSM relation 536800 四条' },
+  '京都髙島屋 京都市下京区': { lat: 35.003074, lon: 135.768425, osm: 'Nominatim（京都市範圍）髙島屋, 真町, 下京区', geocodedQuery: '髙島屋 京都市下京区' },
+  '三条京阪駅 京都市': { lat: 35.0091943, lon: 135.7734416, osm: 'OSM route relation 536803 的 三条京阪 車站 node', geocodedQuery: 'OSM relation 536803 三条京阪' },
+  '二条駅 京都市中京区': { lat: 35.0116917, lon: 135.7411165, osm: 'OSM route relation 536803 的 二条 車站 node', geocodedQuery: 'OSM relation 536803 二条' },
+  '嵐山 竹林の小径 京都市右京区': { lat: 35.016795, lon: 135.671265, osm: 'Nominatim（京都市範圍）竹林の道, 嵯峨小倉山田淵山町', geocodedQuery: '竹林の小径' },
+  '金閣寺 京都市北区': { lat: 35.0395242, lon: 135.7295334, osm: '國土地理院地址檢索：金閣寺町（寺所在的町，近似）', geocodedQuery: 'GSI 金閣寺' },
+  '四条河原町 京都市': { lat: 35.005592, lon: 135.769099, osm: '近似：河原町通 近江屋跡（四條河原町北側約 300 m，Nominatim）', geocodedQuery: '阪急京都河原町' },
+  '清水寺 京都市東山区': { lat: 34.994666, lon: 135.784938, osm: 'Nominatim（京都市範圍）本堂舞台, 清水一丁目', geocodedQuery: '清水寺 本堂' },
+  '伏見稲荷大社 京都市伏見区': { lat: 34.967519, lon: 135.77971, osm: 'Nominatim 伏見稲荷大社, 伏見区', geocodedQuery: '伏見稲荷大社 京都市伏見区' },
+  '道頓堀 大阪市中央区': { lat: 34.668533, lon: 135.503204, osm: '國土地理院地址檢索：大阪市中央区道頓堀', geocodedQuery: 'GSI 道頓堀' },
+  'かに道楽 道頓堀本店 大阪市中央区': { lat: 34.668863, lon: 135.501501, osm: 'Nominatim（大阪市範圍）かに道楽, とんぼりリバーウォーク, 道頓堀一丁目', geocodedQuery: 'かに道楽' },
+  '新世界 通天閣 大阪市浪速区': { lat: 34.652539, lon: 135.506309, osm: 'Nominatim（大阪市範圍）通天閣', geocodedQuery: '通天閣' },
+  '京都ゑびす神社': { lat: 34.9998536, lon: 135.7719055, osm: 'Nominatim 京都ゑびす神社, 東山区', geocodedQuery: '京都ゑびす神社' },
+  '大阪木津卸売市場': { lat: 34.657272, lon: 135.500013, osm: 'Nominatim（大阪市範圍）大阪木津卸売市場, 敷津東二丁目', geocodedQuery: '木津卸売市場' },
+  '関西国際空港': { lat: 34.4358178, lon: 135.2436868, osm: 'OSM 南海 空港急行 relation 18668904 的 関西空港 車站 node（第 1 航廈前）', geocodedQuery: 'OSM relation 18668904 関西空港' },
+  'LUCUA South 大阪市北区': { lat: 34.7034091, lon: 135.4975597, osm: '近似：Osaka Metro 御堂筋線 梅田站的 OSM 車站 node（LUCUA South 在大阪站南側，步行數分鐘）', geocodedQuery: 'OSM relation 8028808 梅田' },
+  'あべのハルカス 大阪市阿倍野区': { lat: 34.6457685, lon: 135.5140068, osm: 'Nominatim あべのハルカス', geocodedQuery: 'あべのハルカス 大阪市阿倍野区' },
+  'ユニバーサル・スタジオ・ジャパン 大阪市此花区': { lat: 34.666585, lon: 135.428015, osm: '國土地理院地址檢索：ユニバーサル・スタジオ・ジャパン', geocodedQuery: 'GSI ユニバーサル・スタジオ・ジャパン' },
 };
 
 /* 彈性行程各方案（B～E，以及沒有 map-link 的方案 A）的地點座標。
  * 店家座標取食べログ地圖頁，景點與車站用 Nominatim 查過再逐一核對；見 data/plan-coords.json */
 const PLAN_COORDS = path.join(TRIP.root, 'data', 'plan-coords.json');
 
-/* 2026-11-07 東京這趟：Nominatim 查名稱會落到別處的地點 */
+/* Nominatim 查名稱會落到別處的地點（2027-01 這趟目前沒有；有就寫在這裡） */
 const QUERY_OVERRIDE = {
-  '今戸神社': '今戸神社 台東区', // 不加台東区會落到群馬
-  '高尾山 山頂': '高尾山',
 };
 
 const strip = (s) => s.replace(/<[^>]*>/g, '').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
