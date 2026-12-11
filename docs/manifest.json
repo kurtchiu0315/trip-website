@@ -3,7 +3,7 @@
   "short_name": "北陸京阪奈 2027",
   "description": "2027年1月7日至17日 金澤・白川鄉・京都・大阪・奈良 行程表",
   "lang": "zh-TW",
-  "start_url": "./index.html",
+  "start_url": "./2027-01/",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",

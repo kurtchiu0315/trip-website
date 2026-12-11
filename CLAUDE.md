@@ -59,7 +59,8 @@
 
 | | 位置 | 內容 |
 |---|---|---|
-| 入口 | `docs/index.html` | v2 首頁（倒數、航班、行程表／地圖／Check List／預算入口、三間住宿卡片） |
+| 網站根目錄 | `docs/index.html` | 只負責轉址到目前這一趟（`2027-01/`，保留 `?` 與 `#`）；使用者 2026-12-11 要求首頁網址直接帶到這趟 |
+| 這趟的首頁 | `docs/2027-01/index.html` | v2 首頁（倒數、航班、行程表／地圖／Check List／預算入口、三間住宿卡片） |
 | 2027-01 | `docs/2027-01/` | 1/7～1/17 的行程表、地圖、預算、Check List、住宿（Visit Japan Web） |
 | 共用程式與樣式 | `docs/assets/` | `itinerary.js/.css`（行程表）、`map.js/.css`、`spot.js/.css`、`budget.js/.css`、`checklist.js/.css`、`base.css`、`v2/`（可愛版外觀）、頁首照片 |
 | 共用資料 | `data/attractions.json`、`data/plan-coords.json` | 推薦景點（空陣列）、彈性方案的座標（這趟是空的） |
@@ -78,19 +79,19 @@ docs/<trip>/
 ```
 
 - **頁面只放這趟的內容與設定，程式一律放 `docs/assets/`**：不要把 `<script>`／`<style>` 寫回頁面裡
-- 相對路徑：每一頁都在 `docs/<trip>/<頁>/`，共用檔是 `../../assets/`、首頁 `../../index.html`；同一趟的其他頁是 `../map/`、`../final/`
+- 相對路徑：每一頁都在 `docs/<trip>/<頁>/`，共用檔是 `../../assets/`、這趟的首頁 `../index.html`（這趟首頁本身在 `docs/<trip>/index.html`，共用檔是 `../assets/`）；同一趟的其他頁是 `../map/`、`../final/`
 - **localStorage 分趟存**：共用程式的 key 一律經過 `TRIP.key()`，這趟是 `2027-01:budget2.…`、`2027-01:chk.…`、
   `2027-01:mapPlanSel`、`2027-01:mapViews`、`2027-01:lastDay`。主題 `theme`、日文地名 `showJa` 是使用者偏好，不加前綴
 - **Service Worker 全站一支 `docs/sw.js`**：整個網站都要能離線、iOS 也要能加到桌面。範圍是整個網站，快取名稱 `site-v<N>`；
   `PRECACHE` 列出首頁、final、map（含 places.json、routes.json）、checklist、budget、stay 與 `assets/` 的樣式和程式；hero 照片不預先存，看過的才存。
   每一頁的 `<head>` 都載入 `assets/offline.js`（註冊 sw.js、新版接手後自動重新整理一次），並連到根目錄的 `manifest.json` 與 `apple-touch-icon.png`。
-  首頁「📲 存到手機桌面」按鈕：Android Chrome 跳安裝視窗，iOS 只能顯示「分享 → 加入主畫面」的步驟。地圖底圖、Leaflet、Google Maps 離線不能用。**改了頁面就把 `CACHE` +1（目前 `site-v8`）；新增頁面或共用檔要加進 `PRECACHE`**
+  首頁「📲 存到手機桌面」按鈕：Android Chrome 跳安裝視窗，iOS 只能顯示「分享 → 加入主畫面」的步驟。地圖底圖、Leaflet、Google Maps 離線不能用。**改了頁面就把 `CACHE` +1（目前 `site-v9`）；新增頁面或共用檔要加進 `PRECACHE`**
 - 腳本用 `--trip <id>` 指定哪一趟，沒寫就是 `scripts/lib/trip.js` 的 `DEFAULT`（目前 `2027-01`）；
   `data/trips/` 底下有資料夾的才算一趟。`build-places.js` 會把**其他趟的 `places.json` 當座標快取**，同一個地點不必再查
 
 ### 再加一趟時
 複製 `docs/2027-01/` 成 `docs/<新 id>/`，改 `trip.js`（id、名稱、key 前綴），把新頁面加進 `docs/sw.js` 的 `PRECACHE`；
-建立 `data/trips/<新 id>/routes.json`；首頁 `docs/index.html` 加一區；`scripts/lib/trip.js` 的 `DEFAULT` 改成新的那趟。
+建立 `data/trips/<新 id>/routes.json`；這趟的首頁放 `docs/<新 id>/index.html`，根目錄 `docs/index.html` 的轉址路徑與 `manifest.json` 的 `start_url` 改成新的那趟；`scripts/lib/trip.js` 的 `DEFAULT` 改成新的那趟。
 舊的一趟的 localStorage key 已經有 `2027-01:` 前綴，不用動。
 
 ## 2027-01 這趟
@@ -164,7 +165,8 @@ docs/<trip>/
 ## 主要檔案
 
 ### 網站入口 docs/
-- `docs/index.html` - **v2 首頁**（日系繪本風）：倒數、航班、四個入口、三間住宿卡片、存到手機桌面
+- `docs/index.html` - 轉址到 `2027-01/`
+- `docs/2027-01/index.html` - **v2 首頁**（日系繪本風）：倒數、航班、四個入口、三間住宿卡片、存到手機桌面
 - `docs/<trip>/final/index.html` - **正式行程表**（逐日時間軸）；樣式 `docs/assets/itinerary.css`＋`docs/assets/v2/itinerary.css`、程式 `docs/assets/itinerary.js`＋`docs/assets/v2/itinerary.js`
 - `docs/sw.js` / `docs/manifest.json` / `docs/icon.svg`、`icon-192.png`、`icon-512.png`、`apple-touch-icon.png` / `docs/assets/offline.js` - PWA，整個網站可離線閱讀、可加到手機桌面
 - **v2「可愛版」是這個網站唯一的介面**（使用者 2026-12-11 指定）。每一頁都直接是 v2 頁面：`<html class="v2 v2-<頁>" data-theme="light">`、載入 `docs/assets/v2/` 的 `core.css`（色票與固定頂端選單）、`<頁>` 的外觀檔（`itinerary.css/.js`、`map.css`、`pages.css`）、`v2.js`，`<body>` 開頭有 `<nav class="v2-menu">`（首頁、行程、地圖、清單、預算、住宿）。**直接編輯這些頁面，沒有產生器**（原本的 `scripts/build-v2.js` 與 `scripts/v2/home.html` 已移除；舊版介面在 branch `2026-Nov`）。新增頁面時，從現有頁複製 `<head>` 的 v2 連結與選單。新版只用淺色底；舊的共用程式（`itinerary.js`、`budget.js` 等）仍然載入，v2 外觀疊在上面。改了頁面就把 `docs/sw.js` 的 `CACHE` +1。
