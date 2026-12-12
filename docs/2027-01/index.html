@@ -25,43 +25,113 @@
 <main class="home">
 
   <header class="hero">
-    <svg class="hero-art" viewBox="0 0 360 220" role="img" aria-label="雪山、鳥居、電車與雪花的插圖">
-      <rect x="2" y="2" width="356" height="216" rx="24" fill="#E2F1F8"/>
-      <circle class="a-float" cx="298" cy="52" r="24" fill="#F6D27A" stroke="#3E3A39" stroke-width="3"/>
-      <g class="a-drift">
-        <path d="M34 62a12 12 0 0 1 22-6a14 14 0 0 1 26 4a10 10 0 0 1-2 20h-44a10 10 0 0 1-2-18z" fill="#fff" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/>
-      </g>
+    <svg class="hero-art" viewBox="0 0 360 220" role="img" aria-label="雪中的白川鄉合掌造屋、兼六園雪吊松、立山連峰與北陸新幹線的插圖">
+      <defs>
+        <clipPath id="hk-frame"><rect x="2" y="2" width="356" height="216" rx="24"/></clipPath>
+        <clipPath id="hk-range"><path d="M2 124L18 112L30 118L48 94L60 104L76 82L88 94L100 88L116 68L128 82L140 76L156 92L170 86L186 62L200 78L212 72L228 90L244 82L258 96L272 88L290 104L306 96L322 112L340 106L358 118V170H2Z"/></clipPath>
+        <clipPath id="hk-car"><path d="M118 184Q118 181 122 181H302Q330 182 348 200Q350 205 344 205H122Q118 205 118 201Z"/></clipPath>
+      </defs>
+      <g clip-path="url(#hk-frame)" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="2" y="2" width="356" height="216" fill="#E2F1F8" stroke="none"/>
       <g class="a-drift a-slow">
-        <path d="M196 40a9 9 0 0 1 16-4a10 10 0 0 1 19 3a7 7 0 0 1-1 14h-32a7 7 0 0 1-2-13z" fill="#fff" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M34 50a12 12 0 0 1 22-6a14 14 0 0 1 26 4a10 10 0 0 1-2 20h-44a10 10 0 0 1-2-18z" fill="#fff"/>
       </g>
-      <!-- 富士山 -->
-      <path d="M62 176L146 74Q163 60 180 74L264 176Z" fill="#A8D3E6" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/>
-      <path d="M126 98L146 74Q163 60 180 74L200 98L188 90L176 102L163 90L150 102L138 90Z" fill="#fff" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/>
-      <!-- 草地 -->
-      <path d="M2 172Q90 150 180 168T358 160V194Q358 218 334 218H26Q2 218 2 194Z" fill="#B9DAA5" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/>
-      <!-- 鳥居 -->
-      <g fill="#F2A497" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round">
-        <rect x="277" y="124" width="9" height="52" rx="2"/>
-        <rect x="303" y="124" width="9" height="52" rx="2"/>
-        <rect x="270" y="134" width="49" height="8" rx="2"/>
-        <path d="M262 114Q294 106 326 114L323 125Q294 118 265 125Z"/>
+      <g class="a-drift">
+        <path d="M206 30a9 9 0 0 1 16-4a10 10 0 0 1 19 3a7 7 0 0 1-1 14h-32a7 7 0 0 1-2-13z" fill="#fff"/>
       </g>
-      <!-- 雪花 -->
-      <g fill="#fff" stroke="#3E3A39" stroke-width="2.5">
-        <circle class="a-sway" cx="56" cy="124" r="6"/><circle class="a-sway a-late" cx="236" cy="112" r="5"/><circle class="a-sway" cx="100" cy="152" r="4"/>
-        <circle class="a-sway a-late" cx="130" cy="40" r="4"/><circle class="a-sway" cx="20" cy="96" r="4"/>
+      <!-- 立山連峰 -->
+      <path d="M2 124L18 112L30 118L48 94L60 104L76 82L88 94L100 88L116 68L128 82L140 76L156 92L170 86L186 62L200 78L212 72L228 90L244 82L258 96L272 88L290 104L306 96L322 112L340 106L358 118V170H2Z" fill="#fff"/>
+      <path clip-path="url(#hk-range)" d="M-2 138L14 128L26 134L40 116L54 124L68 108L82 118L96 110L110 98L122 108L136 100L150 112L164 104L180 92L194 104L208 96L222 110L238 104L252 116L266 110L282 122L298 116L314 128L330 122L346 132L362 126V172H-2Z" fill="#A8D3E6"/>
+      <!-- 雪原 -->
+      <path d="M-2 160Q90 146 180 156T362 150V222H-2Z" fill="#fff"/>
+      <!-- 合掌造（遠） -->
+      <g>
+      <path d="M26.2 150L58 106.8L89.8 150Z" fill="#D9B47E"/>
+      <path d="M35.8 150L58 119.4L80.2 150Z" fill="#A87B5A"/>
+      <path d="M41.2 142.8H74.8" fill="none"/>
+      <g fill="#F6D27A" stroke-width="2.5">
+        <rect x="50.2" y="134.4" width="5.4" height="4.8" rx="1.5"/><rect x="60.4" y="134.4" width="5.4" height="4.8" rx="1.5"/><rect x="55.6" y="126" width="4.8" height="4.2" rx="1.5"/>
       </g>
-      <!-- 電車 -->
-      <path d="M14 208H346" stroke="#3E3A39" stroke-width="3" stroke-linecap="round"/>
-      <g class="a-train">
-        <rect x="40" y="178" width="132" height="26" rx="10" fill="#F6D27A" stroke="#3E3A39" stroke-width="3"/>
-        <path d="M40 195H172" stroke="#3E3A39" stroke-width="3"/>
-        <g fill="#fff" stroke="#3E3A39" stroke-width="2.5">
-          <rect x="50" y="183" width="18" height="9" rx="3"/><rect x="74" y="183" width="18" height="9" rx="3"/>
-          <rect x="98" y="183" width="18" height="9" rx="3"/><rect x="122" y="183" width="18" height="9" rx="3"/>
-          <rect x="146" y="183" width="18" height="9" rx="3"/>
+      <rect x="29.8" y="150" width="56.4" height="15.6" fill="#FFFCF6"/>
+      <rect x="52.6" y="153.6" width="10.8" height="12" fill="#A87B5A"/>
+      <g fill="#F6D27A" stroke-width="2.5"><rect x="35.2" y="153.6" width="8.4" height="6" rx="1.5"/><rect x="72.4" y="153.6" width="8.4" height="6" rx="1.5"/></g>
+      <path d="M17.2 151.2L58 96L98.8 151.2Q95.2 155.4 90.4 151.2L58 108L25.6 151.2Q20.8 155.4 17.2 151.2Z" fill="#fff"/>
+      </g>
+      <!-- 合掌造（近） -->
+      <g>
+      <path d="M119 150L172 78L225 150Z" fill="#D9B47E"/>
+      <path d="M135 150L172 99L209 150Z" fill="#A87B5A"/>
+      <path d="M144 138H200" fill="none"/>
+      <g fill="#F6D27A" stroke-width="2.5">
+        <rect x="159" y="124" width="9" height="8" rx="1.5"/><rect x="176" y="124" width="9" height="8" rx="1.5"/><rect x="168" y="110" width="8" height="7" rx="1.5"/>
+      </g>
+      <rect x="125" y="150" width="94" height="26" fill="#FFFCF6"/>
+      <rect x="163" y="156" width="18" height="20" fill="#A87B5A"/>
+      <g fill="#F6D27A" stroke-width="2.5"><rect x="134" y="156" width="14" height="10" rx="1.5"/><rect x="196" y="156" width="14" height="10" rx="1.5"/></g>
+      <path d="M104 152L172 60L240 152Q234 159 226 152L172 80L118 152Q110 159 104 152Z" fill="#fff"/>
+      </g>
+      <!-- 雪吊松 -->
+      <g>
+        <path d="M300 178Q290 166 298 150Q306 136 290 124Q282 114 300 104Q308 96 299 84" fill="none" stroke-width="8"/>
+        <path d="M300 178Q290 166 298 150Q306 136 290 124Q282 114 300 104Q308 96 299 84" fill="none" stroke="#A87B5A" stroke-width="3"/>
+        <path d="M296 150V34" fill="none"/>
+        <g fill="#8DC07A">
+          <path d="M246 148.0Q246 136 258.0 136H334.0Q346 136 346 148.0Q346 160 334.0 160H258.0Q246 160 246 148.0Z"/>
+          <path d="M260 120.0Q260 110 270.0 110H310.0Q320 110 320 120.0Q320 130 310.0 130H270.0Q260 130 260 120.0Z"/>
+          <path d="M280 97.0Q280 88 289.0 88H319.0Q328 88 328 97.0Q328 106 319.0 106H289.0Q280 106 280 97.0Z"/>
+          <path d="M285 75.0Q285 68 292.0 68H302.0Q309 68 309 75.0Q309 82 302.0 82H292.0Q285 82 285 75.0Z"/>
         </g>
-        <circle cx="64" cy="206" r="4" fill="#3E3A39"/><circle cx="148" cy="206" r="4" fill="#3E3A39"/>
+        <g fill="#fff" stroke-width="2.5">
+          <path d="M248 146.08Q248 136 258.0 136H334.0Q344 136 344 146.08Q337.1 150.08 330.3 146.08Q323.4 150.08 316.6 146.08Q309.7 150.08 302.9 146.08Q296.0 150.08 289.1 146.08Q282.3 150.08 275.4 146.08Q268.6 150.08 261.7 146.08Q254.9 150.08 248.0 146.08Z"/>
+          <path d="M262 118.4Q262 110 270.0 110H310.0Q318 110 318 118.4Q311.0 122.4 304.0 118.4Q297.0 122.4 290.0 118.4Q283.0 122.4 276.0 118.4Q269.0 122.4 262.0 118.4Z"/>
+          <path d="M282 95.56Q282 88 289.0 88H319.0Q326 88 326 95.56Q318.7 99.56 311.3 95.56Q304.0 99.56 296.7 95.56Q289.3 99.56 282.0 95.56Z"/>
+          <path d="M287 73.88Q287 68 292.0 68H302.0Q307 68 307 73.88Q302.0 77.88 297.0 73.88Q292.0 77.88 287.0 73.88Z"/>
+        </g>
+        <g fill="none" stroke-width="1.5">
+          <path d="M296 34L248 150M296 34L260 159M296 34L278 160M296 34L314 160M296 34L332 159M296 34L344 150M296 34L261 123M296 34L319 123M296 34L281 100M296 34L327 100"/>
+        </g>
+        <circle cx="296" cy="31" r="4" fill="#F6D27A" stroke-width="2.5"/>
+      </g>
+      <!-- 北陸新幹線 -->
+      <path d="M-2 209H362" fill="none"/>
+      <g class="a-train">
+        <path d="M44 184Q44 181 48 181H112Q116 181 116 184V201Q116 205 112 205H48Q44 205 44 201Z" fill="#fff"/>
+        <path d="M118 184Q118 181 122 181H302Q330 182 348 200Q350 205 344 205H122Q118 205 118 201Z" fill="#fff"/>
+        <g clip-path="url(#hk-car)" stroke="none">
+          <rect x="110" y="178" width="250" height="7" fill="#5B93C9"/>
+          <rect x="110" y="196" width="250" height="2.5" fill="#C98A4B"/>
+          <rect x="110" y="198.5" width="250" height="3" fill="#5B93C9"/>
+        </g>
+        <g stroke="none">
+          <rect x="46" y="182.5" width="68" height="4" fill="#5B93C9"/>
+          <rect x="46" y="196" width="68" height="2.5" fill="#C98A4B"/>
+          <rect x="46" y="198.5" width="68" height="3" fill="#5B93C9"/>
+        </g>
+        <path d="M44 184Q44 181 48 181H112Q116 181 116 184V201Q116 205 112 205H48Q44 205 44 201Z" fill="none"/>
+        <path d="M118 184Q118 181 122 181H302Q330 182 348 200Q350 205 344 205H122Q118 205 118 201Z" fill="none"/>
+        <g fill="#E2F1F8" stroke-width="2">
+          <rect x="54" y="188" width="10" height="5" rx="2"/><rect x="72" y="188" width="10" height="5" rx="2"/><rect x="90" y="188" width="10" height="5" rx="2"/>
+          <rect x="130" y="188" width="10" height="5" rx="2"/><rect x="148" y="188" width="10" height="5" rx="2"/><rect x="166" y="188" width="10" height="5" rx="2"/>
+          <rect x="184" y="188" width="10" height="5" rx="2"/><rect x="202" y="188" width="10" height="5" rx="2"/><rect x="220" y="188" width="10" height="5" rx="2"/>
+          <rect x="238" y="188" width="10" height="5" rx="2"/><rect x="256" y="188" width="10" height="5" rx="2"/>
+          <path d="M296 186H310Q320 187 327 193H296Z" fill="#3E3A39"/>
+        </g>
+      </g>
+      <!-- 雪 -->
+      <g fill="#fff" stroke-width="2">
+        <circle class="a-fall" cx="28" cy="30" r="3.5" />
+        <circle class="a-fall" cx="70" cy="120" r="3" />
+        <circle class="a-fall" cx="112" cy="52" r="2.5" />
+        <circle class="a-fall" cx="150" cy="30" r="3" />
+        <circle class="a-fall" cx="196" cy="112" r="2.5" />
+        <circle class="a-fall" cx="238" cy="58" r="3.5" />
+        <circle class="a-fall" cx="250" cy="140" r="2.5" />
+        <circle class="a-fall" cx="336" cy="70" r="3" />
+        <circle class="a-fall" cx="348" cy="150" r="2.5" />
+        <circle class="a-fall" cx="18" cy="170" r="2.5" />
+        <circle class="a-fall" cx="130" cy="92" r="2" />
+        <circle class="a-fall" cx="318" cy="30" r="2.5" />
+      </g>
       </g>
       <rect x="2" y="2" width="356" height="216" rx="24" fill="none" stroke="#3E3A39" stroke-width="3"/>
     </svg>

@@ -8,15 +8,30 @@ html.v2-home body { margin: 0; line-height: 1.6; }
 .hero h1 { margin: 16px 0 4px; font-size: 30px; line-height: 1.25; letter-spacing: .04em; }
 .hero-sub { margin: 0; font-size: 15px; color: var(--v2-muted); }
 
-/* 插圖輕輕動 */
-.hero-art .a-float, .hero-art .a-sway, .hero-art .a-train, .hero-art .a-drift { transform-box: fill-box; transform-origin: center; }
-.hero-art .a-float { animation: v2-float 5s ease-in-out infinite; }
-.hero-art .a-sway  { animation: v2-sway 3.6s ease-in-out infinite; }
-.hero-art .a-late  { animation-delay: -1.5s; }
+/* 插圖輕輕動：雲飄、新幹線駛過、雪慢慢落下 */
 .hero-art .a-drift { animation: v2-drift 9s ease-in-out infinite alternate; }
 .hero-art .a-slow  { animation-duration: 13s; }
-.hero-art .a-train { animation: v2-train 7s ease-in-out infinite alternate; }
-@keyframes v2-train { from { transform: translateX(-14px); } to { transform: translateX(150px); } }
+.hero-art .a-train { animation: v2-shinkansen 18s ease-in-out infinite; }
+@keyframes v2-shinkansen {
+  0%       { transform: translateX(-360px); }
+  55%, 100% { transform: translateX(330px); }
+}
+.hero-art .a-fall { animation: v2-snow 15s linear infinite; }
+.hero-art .a-fall:nth-child(3n)   { animation-duration: 19s; }
+.hero-art .a-fall:nth-child(3n+1) { animation-duration: 12s; }
+.hero-art .a-fall:nth-child(4n)   { animation-delay: -4s; }
+.hero-art .a-fall:nth-child(4n+1) { animation-delay: -9s; }
+.hero-art .a-fall:nth-child(4n+2) { animation-delay: -13s; }
+@keyframes v2-snow {
+  0%   { transform: translate(0, -240px); }
+  25%  { transform: translate(6px, -120px); }
+  50%  { transform: translate(0, 0); }
+  75%  { transform: translate(-6px, 120px); }
+  100% { transform: translate(0, 240px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-art * { animation: none !important; }
+}
 
 .sec { margin: 30px 0 12px; font-size: 20px; }
 
