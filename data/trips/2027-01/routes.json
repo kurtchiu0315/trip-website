@@ -279,6 +279,33 @@
     ]
    },
    {
+    "from": "12:40",
+    "to": "15:40",
+    "legs": [
+     {
+      "mode": "rail",
+      "relation": 9812241,
+      "label": "北陸新幹線 つるぎ",
+      "board": "金沢",
+      "alight": "敦賀"
+     },
+     {
+      "mode": "rail",
+      "relation": 9827260,
+      "label": "特急 サンダーバード",
+      "board": "敦賀",
+      "alight": "京都"
+     },
+     {
+      "mode": "rail",
+      "relation": 10154358,
+      "label": "JR 嵯峨野線",
+      "board": "京都",
+      "alight": "二条"
+     }
+    ]
+   },
+   {
     "from": "14:14",
     "to": "15:40",
     "legs": [
