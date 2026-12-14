@@ -17,7 +17,7 @@
 ### 參考來源要求
 - 每個事實性資訊（票價、時刻表、地址等）必須標註來源
 - 使用爬蟲抓取網頁後，存入 `reference/` 目錄作為備份
-- **網頁不顯示來源**（使用者 2026-12-12）：卡片上不放 `[N]`、頁尾不放「參考來源」清單、Check List 也不放；來源只記在 `reference/trip-2027-01/` 的查證筆記（原本的編號對照在 `sources_來源清單.md` 最後一節）
+- **網頁不顯示來源，也不顯示內部標註（food_guide、trip_profile、fares、資料包、「使用者確認／決定」這類字眼；使用者 2026-12-14 指示）**（使用者 2026-12-12）：卡片上不放 `[N]`、頁尾不放「參考來源」清單、Check List 也不放；來源只記在 `reference/trip-2027-01/` 的查證筆記（原本的編號對照在 `sources_來源清單.md` 最後一節）
 
 ### 資料更新流程
 1. 發現新資訊時，先用爬蟲抓取原始頁面存入 `reference/`，或寫進當天的查證筆記
@@ -85,7 +85,7 @@ docs/<trip>/
 - **Service Worker 全站一支 `docs/sw.js`**：整個網站都要能離線、iOS 也要能加到桌面。範圍是整個網站，快取名稱 `site-v<N>`；
   `PRECACHE` 列出首頁、final、map（含 places.json、routes.json）、checklist、budget、stay 與 `assets/` 的樣式和程式；hero 照片不預先存，看過的才存。
   每一頁的 `<head>` 都載入 `assets/offline.js`（註冊 sw.js、新版接手後自動重新整理一次），並連到根目錄的 `manifest.json` 與 `apple-touch-icon.png`。
-  首頁「📲 存到手機桌面」按鈕：Android Chrome 跳安裝視窗，iOS 只能顯示「分享 → 加入主畫面」的步驟。地圖底圖、Leaflet、Google Maps 離線不能用。**改了頁面就把 `CACHE` +1（目前 `site-v18`）；新增頁面或共用檔要加進 `PRECACHE`**
+  首頁「📲 存到手機桌面」按鈕：Android Chrome 跳安裝視窗，iOS 只能顯示「分享 → 加入主畫面」的步驟。地圖底圖、Leaflet、Google Maps 離線不能用。**改了頁面就把 `CACHE` +1（目前 `site-v19`）；新增頁面或共用檔要加進 `PRECACHE`**
 - 腳本用 `--trip <id>` 指定哪一趟，沒寫就是 `scripts/lib/trip.js` 的 `DEFAULT`（目前 `2027-01`）；
   `data/trips/` 底下有資料夾的才算一趟。`build-places.js` 會把**其他趟的 `places.json` 當座標快取**，同一個地點不必再查
 
