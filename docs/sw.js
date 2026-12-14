@@ -9,11 +9,9 @@
  * 改版時把 CACHE 的版本號 +1，舊快取會在 activate 時清掉。
  * hero 照片（約 11 MB）不預先快取，看過的才存。
  */
-const CACHE = 'site-v14';
+const CACHE = 'site-v15';
 
 const PRECACHE = [
-  './',
-  './index.html',
   './manifest.json',
   './icon.svg',
   './icon-192.png',
@@ -94,9 +92,9 @@ self.addEventListener('fetch', (event) => {
         const hit = await caches.match(req, { ignoreSearch: true });
         if (hit) return hit;
         if (req.mode === 'navigate') {
-          // 「…/final/」這種資料夾網址對到 index.html；都沒有就回首頁
+          // 「…/final/」這種資料夾網址對到 index.html；都沒有就回這趟的首頁（根目錄沒有首頁，是 404）
           const dir = url.pathname.endsWith('/') ? await caches.match(url.pathname + 'index.html') : null;
-          return dir || caches.match('./index.html');
+          return dir || caches.match('./2027-01/index.html');
         }
         return Response.error();
       })
