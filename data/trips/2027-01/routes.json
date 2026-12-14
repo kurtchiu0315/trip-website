@@ -507,14 +507,23 @@
    },
    {
     "from": "16:00",
-    "to": "18:30",
+    "to": "16:30",
     "legs": [
      {
       "mode": "subway",
       "relation": 8028808,
       "label": "Osaka Metro 御堂筋線",
       "board": "大国町",
-      "alight": "なんば"
+      "alight": "天王寺"
+     }
+    ]
+   },
+   {
+    "from": "16:30",
+    "to": "18:15",
+    "legs": [
+     {
+      "mode": "walk"
      }
     ]
    }
@@ -579,7 +588,7 @@
   "10": [
    {
     "from": "start",
-    "to": "09:00",
+    "to": "08:30",
     "legs": [
      {
       "mode": "walk"
@@ -587,37 +596,42 @@
     ]
    },
    {
-    "from": "09:00",
-    "to": "12:00",
-    "legs": [
-     {
-      "mode": "walk"
-     }
-    ]
-   },
-   {
-    "from": "12:00",
-    "to": "13:30",
+    "from": "08:30",
+    "to": "10:00",
     "legs": [
      {
       "mode": "subway",
       "relation": 8028808,
       "label": "Osaka Metro 御堂筋線",
-      "board": "動物園前",
-      "alight": "梅田"
+      "board": "大国町",
+      "alight": "淀屋橋"
+     },
+     {
+      "mode": "car",
+      "label": "京阪本線 淀屋橋 → 天満橋（示意，鐵路 relation 未查）"
      }
     ]
    },
    {
-    "from": "13:30",
-    "to": "16:30",
+    "from": "10:00",
+    "to": "12:00",
+    "legs": [
+     {
+      "mode": "car",
+      "label": "谷町線 天満橋 → 東梅田（示意，地鐵 relation 未查）"
+     }
+    ]
+   },
+   {
+    "from": "12:00",
+    "to": "16:45",
     "legs": [
      {
       "mode": "subway",
       "relation": 8028808,
       "label": "Osaka Metro 御堂筋線",
       "board": "梅田",
-      "alight": "天王寺"
+      "alight": "なんば"
      }
     ]
    }
