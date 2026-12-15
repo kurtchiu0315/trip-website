@@ -9,7 +9,7 @@
  * 改版時把 CACHE 的版本號 +1，舊快取會在 activate 時清掉。
  * hero 照片（約 11 MB）不預先快取，看過的才存。
  */
-const CACHE = 'site-v46';
+const CACHE = 'site-v47';
 
 const PRECACHE = [
   './manifest.json',
@@ -37,6 +37,18 @@ const PRECACHE = [
   './assets/v2/pages.css',
   './assets/v2/map.css',
   './assets/v2/v2.js',
+  './assets/v3/core.css',
+  './assets/v3/home.css',
+  './assets/v3/home.js',
+  './assets/v3/itinerary.css',
+  './assets/v3/itinerary.js',
+  './assets/v3/map.css',
+  './assets/v3/map.js',
+  './assets/v3/pages.css',
+  './assets/v3/pages.js',
+  './assets/v3/boot.js',
+  './assets/v3/v3.js',
+
   './2027-01/',
   './2027-01/index.html',
   './2027-01/trip.js',
