@@ -1,1 +1,139 @@
-/* v3 home.css：待填 */
+/* v3 首頁：「現在」卡是主角，其他收起來 */
+html.v3.v3-home .home { display: flex; flex-direction: column; gap: 14px; padding: 12px 16px 24px; }
+html.v3.v3-home .home > * { margin-top: 0; margin-bottom: 0; }
+html.v3.v3-home .home > .hero { order: 0; }
+html.v3.v3-home .home > .count { order: 1; }
+html.v3.v3-home .home > .tiles { order: 3; }
+html.v3.v3-home .home > .v3-fl-sum { order: 4; }
+html.v3.v3-home .home > .flights { order: 5; }
+html.v3.v3-home .home > #stay { order: 6; }
+html.v3.v3-home .home > .stays { order: 7; }
+html.v3.v3-home .home > .install-btn { order: 9; }
+html.v3.v3-home .home.v3-fl-first > .v3-fl-sum, html.v3.v3-home .home.v3-fl-first > .flights { order: 2; }
+html.v3.v3-home .home > h2.v3-h-hide { display: none; }
+
+/* ---- Hero ---- */
+html.v3.v3-home .hero-art {
+  height: auto; aspect-ratio: 360 / 146; max-height: 170px;
+  border: 3px solid var(--v2-ink); border-radius: 22px; overflow: hidden; background: var(--v2-aqua-soft);
+}
+html.v3.v3-home .hero-art > rect { display: none; }
+html.v3.v3-home .hero h1 { margin: 10px 0 2px; font-size: 22px; line-height: 1.3; }
+html.v3.v3-home .hero-sub { font-size: var(--v3-fs-sm); line-height: 1.4; }
+html.v3.v3-home .v3-sub2 { display: none; }
+
+/* ---- 「現在」卡 ---- */
+html.v3.v3-home .count { margin: 0; padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 10px; }
+html.v3.v3-home .count-label { font-size: var(--v3-fs); }
+html.v3.v3-home .v3-before .count-top { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
+html.v3.v3-home .count-top { display: contents; }
+html.v3.v3-home .v3-before { flex-wrap: wrap; }
+html.v3.v3-home .count-nums { margin-top: 0; gap: 6px; flex-wrap: nowrap; }
+html.v3.v3-home .count-cell { min-width: 0; padding: 4px 10px; font-size: var(--v3-fs-sm); border-width: 2px; border-radius: 12px; }
+html.v3.v3-home .count-cell b { display: inline; margin-right: 2px; font-size: 22px; line-height: 1.2; }
+html.v3.v3-home .v3-before .count-label,
+html.v3.v3-home .v3-before .count-nums { display: inline-flex; align-items: center; }
+html.v3.v3-home .count.v3-before { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 10px; row-gap: 12px; }
+html.v3.v3-home .count.v3-before > .v3-primary { grid-column: 1 / -1; }
+html.v3.v3-home .count.v3-trip .count-label,
+html.v3.v3-home .count.v3-trip .count-nums { display: none; }
+html.v3.v3-home .count.v3-after > .v3-primary { display: none; }
+
+html.v3.v3-home .v3-primary, html.v3.v3-home .count-go {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 100%;
+  min-height: 52px; margin: 0; padding: 10px 18px;
+  background: var(--v2-coral); color: var(--v2-ink); border: 3px solid var(--v2-ink); border-radius: 16px;
+  box-shadow: var(--v2-drop); font: 700 var(--v3-fs-lg)/1.3 var(--v2-font); text-decoration: none; text-align: center;
+}
+html.v3.v3-home .v3-primary:active, html.v3.v3-home .count-go:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--v2-ink); }
+html.v3.v3-home .count-go[hidden] { display: none; }
+html.v3.v3-home .v3-trip-box { text-align: left; display: flex; flex-direction: column; gap: 4px; }
+html.v3.v3-home .v3-trip-day { margin: 0; font: 700 var(--v3-fs-xl)/1.25 var(--v2-font); }
+html.v3.v3-home .v3-tonight { margin: 0; padding: 8px 12px; background: #fff; border: 2px solid var(--v2-ink); border-radius: 12px; font-size: var(--v3-fs); line-height: 1.45; }
+html.v3.v3-home .v3-tonight small { display: block; font-size: var(--v3-fs-sm); color: var(--v3-muted); }
+html.v3.v3-home .v3-tonight b { font-weight: 700; }
+
+/* ---- 小方塊入口 ---- */
+html.v3.v3-home .tiles { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+html.v3.v3-home .tile { align-items: center; justify-content: center; text-align: center; gap: 2px; min-height: 72px; padding: 8px 2px; border-radius: 16px; }
+html.v3.v3-home .tile.is-wide { grid-column: auto; }
+html.v3.v3-home .tile small { display: none; }
+html.v3.v3-home .tile-ico { font-size: 26px; line-height: 1.1; }
+html.v3.v3-home .tile b { font-size: var(--v3-fs-sm); line-height: 1.25; }
+
+/* ---- 航班 ---- */
+html.v3.v3-home .v3-fl-sum, html.v3.v3-home .v3-st-more {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 52px;
+  padding: 8px 14px; box-sizing: border-box; text-align: left; cursor: pointer;
+  background: #fff; color: var(--v2-ink); border: 3px solid var(--v2-ink); border-radius: 16px; box-shadow: 0 3px 0 var(--v2-ink);
+  font: 700 var(--v3-fs)/1.35 var(--v2-font);
+}
+html.v3.v3-home .v3-fl-sum::after { content: '▾'; flex: none; font-size: 18px; }
+html.v3.v3-home .v3-fl-sum[aria-expanded="true"]::after { content: '▴'; }
+html.v3.v3-home .flights.v3-closed { display: none; }
+html.v3.v3-home .flight { padding: 10px 14px; }
+html.v3.v3-home .flight-who { font-size: var(--v3-fs); }
+html.v3.v3-home .flight-who b { font-size: var(--v3-fs-sm); }
+html.v3.v3-home .flight-line { font-size: var(--v3-fs-sm); margin-top: 4px; }
+html.v3.v3-home .flight-line b { font-size: 22px; }
+html.v3.v3-home .flight-line i { margin-bottom: 10px; }
+html.v3.v3-home .flights .flight.v3-first { order: -1; }
+
+/* ---- 住宿 ---- */
+html.v3.v3-home #stay { font-size: var(--v3-fs-lg); margin: 4px 0 -4px; }
+html.v3.v3-home .stays { gap: 12px; }
+html.v3.v3-home .stays .card { padding: 12px 14px; }
+html.v3.v3-home .stays .card.is-link { cursor: default; }
+html.v3.v3-home .stays .stay-when { font-size: var(--v3-fs-sm); }
+html.v3.v3-home .stays h2 {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  min-height: 44px; margin: 4px 0 0; font-size: var(--v3-fs-lg); line-height: 1.3; cursor: pointer;
+}
+html.v3.v3-home .stays h2::after { content: '▾'; flex: none; font-size: 18px; }
+html.v3.v3-home .stays .card.v3-open h2::after { content: '▴'; }
+html.v3.v3-home .stays p { font-size: var(--v3-fs); }
+html.v3.v3-home .stays dl { font-size: var(--v3-fs); }
+html.v3.v3-home .stays .stay-go { display: flex; align-items: center; min-height: 48px; margin-top: 10px; font-size: var(--v3-fs); cursor: pointer; }
+html.v3.v3-home .v3-badge {
+  display: inline-block; margin-left: 6px; padding: 1px 10px; background: var(--v2-yellow);
+  border: 2px solid var(--v2-ink); border-radius: 999px; font-size: var(--v3-fs-sm); font-weight: 700; vertical-align: top;
+}
+html.v3.v3-home .stays .card.v3-tonight-card { order: -1; background: var(--v2-yellow-soft); }
+html.v3.v3-home .v3-addr { margin: 0 0 4px; font-size: var(--v3-fs); line-height: 1.45; color: var(--v2-ink); overflow-wrap: anywhere; }
+html.v3.v3-home .v3-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+html.v3.v3-home .v3-map {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 6px 16px;
+  background: var(--v2-aqua); color: var(--v2-ink); border: 2px solid var(--v2-ink); border-radius: 999px;
+  font: 700 var(--v3-fs)/1.2 var(--v2-font); text-decoration: none; box-shadow: 0 2px 0 var(--v2-ink);
+}
+html.v3.v3-home .v3-warnpill {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 4px 12px;
+  background: var(--v2-coral-soft); border: 2px solid var(--v2-ink); border-radius: 999px;
+  font: 700 var(--v3-fs-sm)/1.3 var(--v2-font);
+}
+html.v3.v3-home .stays .card.v3-closed > :not(.stay-when):not(h2):not(.v3-addr):not(.v3-acts) { display: none; }
+html.v3.v3-home .stays .card.v3-open > .v3-addr, html.v3.v3-home .stays .card.v3-open .v3-warnpill { display: none; }
+
+/* ---- 安裝鈕（次要） ---- */
+html.v3.v3-home .install-btn {
+  margin: 8px 0 0; padding: 8px 16px; min-height: 52px; background: transparent; box-shadow: none;
+  border: 2px dashed var(--v2-ink); border-radius: 16px; font-size: var(--v3-fs);
+}
+html.v3.v3-home .install-btn[hidden] { display: none; }
+html.v3.v3-home .install-btn small { font-size: var(--v3-fs-sm); }
+
+@media (min-width: 900px) {
+  html.v3.v3-home .home { max-width: 600px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.v3.v3-home .hero-art * { animation: none !important; }
+  html.v3.v3-home * { transition: none !important; }
+}
+@media print {
+  html.v3.v3-home .flights.v3-closed { display: grid !important; }
+  html.v3.v3-home .stays .card.v3-closed > * { display: revert !important; }
+  html.v3.v3-home .v3-addr, html.v3.v3-home .v3-fl-sum { display: none !important; }
+}
+
+/* 分頁列已經有行程、地圖、清單，預算在「更多」：首頁不再重複放四顆磚塊（少一組要看的東西） */
+html.v3.v3-home .home > .tiles { display: none; }

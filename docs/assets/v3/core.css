@@ -90,3 +90,6 @@ html.v3.v3-lock, html.v3.v3-lock body { overflow: hidden; }
   .v3-tab, .v3-sheet, .v3-backdrop, .v3-toast { display: none !important; }
   html.v3 body, html.v3-map body { padding-bottom: 0 !important; }
 }
+
+/* 各頁的 a 有珊瑚色底線（v2/pages.css）：分頁列與抽屜按鈕不要底線 */
+html.v3 .v3-tab a, html.v3 .v3-sheet a.v3-btn { text-decoration: none; }

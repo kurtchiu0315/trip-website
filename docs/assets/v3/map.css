@@ -1,1 +1,149 @@
-/* v3 map.css：待填 */
+/* v3 地圖頁：地圖是主角，控制項收成「日期」「圖層」「彈性方案」三個入口 */
+html.v3-map { --v3-bar-top: 10px; }
+
+/* ---- 版面：地圖鋪滿分頁列以上 ---- */
+html.v3-map .filters, html.v3-map .topbar { display: none; }
+html.v3-map #map {
+  position: fixed; top: 0; left: 0; right: 0; height: auto;
+  bottom: calc(var(--v3-tab-h) + env(safe-area-inset-bottom, 0px));
+  min-height: 0; z-index: 0;
+}
+html.v3-map .statusbar { display: contents; }
+@media (min-width: 900px) { html.v3-map #map { bottom: 0; } }
+
+/* ---- 頂端：日期膠囊、圖層鈕 ---- */
+html.v3 .v3-daybar {
+  position: fixed; z-index: 1200; top: var(--v3-bar-top); left: 50%; transform: translateX(-50%);
+  display: flex; align-items: stretch; height: 50px; box-sizing: border-box; overflow: hidden;
+  background: var(--v2-yellow); border: 3px solid var(--v2-ink); border-radius: 999px;
+  box-shadow: 0 3px 0 var(--v2-ink); font-family: var(--v2-font);
+}
+html.v3 .v3-daybar button {
+  margin: 0; padding: 0; border: 0; background: transparent; color: var(--v2-ink);
+  font: 700 16px/1.2 var(--v2-font); cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+html.v3 .v3-daybar .v3-day-step { width: 46px; font-size: 24px; line-height: 1; }
+html.v3 .v3-daybar .v3-day-step:disabled { opacity: .3; cursor: default; }
+html.v3 .v3-daybar .v3-day-cur {
+  min-width: 118px; padding: 0 6px; white-space: nowrap;
+  border-left: 2px solid var(--v2-ink); border-right: 2px solid var(--v2-ink);
+}
+html.v3 .v3-daybar button:active:not(:disabled) { background: rgba(255, 255, 255, .55); }
+html.v3 .v3-layers-btn {
+  position: fixed; z-index: 1200; top: var(--v3-bar-top); right: 8px; box-sizing: border-box;
+  display: flex; align-items: center; justify-content: center; gap: 4px;
+  height: 48px; min-width: 76px; padding: 0 12px; margin: 0;
+  background: #fff; color: var(--v2-ink); border: 3px solid var(--v2-ink); border-radius: 999px;
+  box-shadow: 0 3px 0 var(--v2-ink); font: 700 15px/1 var(--v2-font); cursor: pointer;
+}
+html.v3 .v3-layers-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--v2-ink); }
+html.v3 .v3-layers-btn[aria-expanded="true"] { background: var(--v2-aqua); }
+@media (min-width: 900px) { html.v3 .v3-layers-btn { right: 16px; } html.v3 { --v3-bar-top: 16px; } }
+
+/* ---- 抽屜內：日期格子、圖層 ---- */
+html.v3 .v3-sheet #dayChips {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 0; overflow: visible;
+}
+html.v3 .v3-sheet #dayChips .chip {
+  height: auto; min-height: 52px; padding: 4px 2px; margin: 0;
+  justify-content: center; text-align: center; white-space: normal; line-height: 1.2;
+  border-width: 3px; font-size: 14px;
+}
+html.v3 .v3-sheet #dayChips .chip:first-child { grid-column: 1 / -1; font-size: 16px; }
+html.v3 .v3-sheet #catChips, html.v3 .v3-sheet .v3-chipgrid {
+  display: flex; flex-wrap: wrap; gap: 8px; padding: 0; overflow: visible;
+}
+html.v3 .v3-sheet #catChips .chip.cat, html.v3 .v3-sheet .v3-chipgrid .chip.cat {
+  height: auto; min-height: 46px; padding: 6px 14px; font-size: 15px; line-height: 1.2;
+}
+html.v3 .v3-sheet #catChips > span { display: none; }
+html.v3 .v3-sheet .v3-sec-title { margin-top: 4px; }
+html.v3 .v3-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font: 700 14px/1.6 var(--v2-font); }
+html.v3 .v3-legend span { white-space: nowrap; }
+html.v3 .v3-legend i { display: inline-block; width: 24px; height: 0; vertical-align: middle; margin-right: 5px; }
+html.v3 .v3-legend .lg-rail { border-top: 5px solid var(--primary); }
+html.v3 .v3-legend .lg-subway { border-top: 5px solid var(--secondary); }
+html.v3 .v3-legend .lg-bus { border-top: 5px solid var(--c-bus); }
+html.v3 .v3-legend .lg-car { border-top: 5px solid var(--c-car); }
+html.v3 .v3-legend .lg-walk { border-top: 3px dashed var(--v3-muted); }
+html.v3 .v3-legend .lg-stn { width: 10px; height: 10px; border: 2px solid var(--v2-ink); border-radius: 50%; background: #fff; }
+html.v3 .v3-legend .lg-miss { border-top: 3px dashed #C62828; }
+html.v3 .legend-ctl { display: none !important; }
+
+/* ---- 右下拇指區 ---- */
+html.v3-map .statusbar #locateBtn {
+  position: fixed; z-index: 1200; right: 12px; bottom: calc(var(--v3-tab-h) + 28px + env(safe-area-inset-bottom, 0px));
+  width: 52px; height: 52px; min-height: 0; padding: 0; margin: 0; box-sizing: border-box;
+  font-size: 0; line-height: 1; border-radius: 50%; background: var(--v2-coral);
+  border: 3px solid var(--v2-ink); box-shadow: 0 3px 0 var(--v2-ink); color: var(--v2-ink);
+}
+html.v3-map .statusbar #locateBtn::before { content: "📍"; font-size: 24px; line-height: 46px; }
+html.v3-map .statusbar #locateBtn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--v2-ink); }
+html.v3-map .leaflet-top .home-ctl.leaflet-control {
+  position: fixed; z-index: 1200; float: none; margin: 0; clear: none;
+  right: 12px; bottom: calc(var(--v3-tab-h) + 28px + 52px + 12px + env(safe-area-inset-bottom, 0px)); left: auto; top: auto;
+}
+html.v3-map .home-ctl .home-btn:not([hidden]) {
+  display: block; min-height: 48px; padding: 6px 16px; border-width: 3px; font-size: 15px;
+}
+html.v3-map .leaflet-control-attribution { position: relative; z-index: 1; }
+@media (max-width: 899px) { html.v3-map .leaflet-control-zoom { display: none; } }
+@media (min-width: 900px) {
+  html.v3-map .statusbar #locateBtn { right: 16px; bottom: 36px; }
+  html.v3-map .leaflet-top .home-ctl.leaflet-control { right: 16px; bottom: calc(36px + 52px + 12px); }
+}
+
+/* ---- 狀態：小提示，變化時才顯示 ---- */
+html.v3-map #status {
+  position: fixed; z-index: 1150; top: calc(var(--v3-bar-top) + 48px + 10px); left: 50%;
+  max-width: calc(100vw - 32px); box-sizing: border-box; padding: 8px 16px;
+  transform: translate(-50%, -6px); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s;
+  background: #fff; color: var(--v2-ink); border: 3px solid var(--v2-ink); border-radius: 999px;
+  box-shadow: 0 3px 0 var(--v2-ink); font: 700 14px/1.35 var(--v2-font); text-align: center;
+}
+html.v3-map #status.v3-show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---- 彈性方案：貼在分頁列上方的底部面板 ---- */
+html.v3-map .leaflet-right .flex-ctl.leaflet-control { margin: 0; float: none; clear: none; }
+html.v3-map .flex-ctl.leaflet-control:not([hidden]) {
+  position: fixed; z-index: 1200; left: 0; right: 0; top: auto;
+  bottom: calc(var(--v3-tab-h) + env(safe-area-inset-bottom, 0px));
+  display: flex; flex-direction: column-reverse; align-items: flex-start; gap: 0;
+  padding: 0 0 14px; text-align: left; pointer-events: none;
+}
+html.v3-map .flex-ctl > * { pointer-events: auto; }
+html.v3-map .flex-ctl .flex-toggle {
+  min-height: 48px; margin: 0 0 0 12px; padding: 6px 16px; border-width: 3px; font-size: 15px;
+}
+html.v3-map .flex-ctl .flex-panel {
+  box-sizing: border-box; width: 100%; max-width: none; max-height: 34vh; overflow: auto; margin: 0 0 14px;
+  overscroll-behavior: contain; border-width: 3px 0; border-radius: 0; padding: 10px 16px 12px; animation: none;
+}
+html.v3-map .flex-ctl .fp-note { font-size: 13px; }
+html.v3-map .flex-ctl .fp-name { white-space: normal; }
+html.v3-map .flex-ctl .pk { width: 44px; height: 44px; font-size: 16px; }
+html.v3-map .flex-ctl .fp-btn { min-height: 44px; padding: 6px 14px; font-size: 14px; }
+html.v3-map .flex-ctl .fp-row { padding: 8px 0; }
+html.v3-map:has(.flex-toggle[aria-expanded="true"]) #locateBtn,
+html.v3-map:has(.flex-toggle[aria-expanded="true"]) .home-ctl { display: none; }
+@media (min-width: 900px) {
+  html.v3-map .flex-ctl.leaflet-control:not([hidden]) { right: auto; left: 16px; bottom: 24px; width: 380px; padding-bottom: 0; }
+  html.v3-map .flex-ctl .flex-toggle { margin-left: 0; }
+  html.v3-map .flex-ctl .flex-panel { border-width: 3px; border-radius: 18px; margin-bottom: 12px; }
+}
+
+/* ---- 彈窗：主要按鈕全寬 ---- */
+html.v3 .leaflet-popup-content { min-width: 220px; }
+html.v3 .pop-actions { display: flex; flex-direction: column; flex-wrap: nowrap; gap: 8px; margin-top: 8px; }
+html.v3 .pop-actions a {
+  box-sizing: border-box; width: 100%; min-height: 44px; justify-content: center; text-align: center;
+  font-size: 14px; text-decoration: none;
+}
+html.v3 .pop-actions a:first-child { min-height: 48px; border-width: 3px; font-size: 16px; background: var(--v2-green); }
+html.v3 .pop-actions a:not(:first-child) { background: transparent; border-style: dashed; color: var(--v3-muted); }
+html.v3 .pop-plans .pk { width: 40px; height: 40px; }
+html.v3 .leaflet-popup a.leaflet-popup-close-button { width: 40px; height: 40px; line-height: 34px; top: 6px; right: 6px; }
+html.v3 .pop-day { margin-right: 44px; }
+
+@media (prefers-reduced-motion: reduce) { html.v3-map #status { transition: none; } }
+@media print { html.v3 .v3-daybar, html.v3 .v3-layers-btn { display: none !important; } }

@@ -1,1 +1,276 @@
-/* v3 itinerary.css：待填 */
+/* v3 行程頁：固定區 48px、卡片預設收合、摘要膠囊、交通細列、睡前清單、現在／下一個。
+   每條規則都以 html.v3 開頭；新節點與 class 都用 v3- 開頭。 */
+
+/* ===== 3.1 外框 ===== */
+html.v3.v3-final { --v3-nav: 48px; }
+html.v3.v3-final .site-header { display: none; }
+html.v3.v3-final .kind-legend { display: none; }
+html.v3.v3-final .more-links { display: none; }
+html.v3.v3-final main { padding: 8px 0 24px; }
+html.v3.v3-final .day-section { scroll-margin-top: calc(var(--nav-h, 48px) + 8px); }
+html.v3.v3-final .day-section,
+html.v3.v3-final .day-section.active .day-header,
+html.v3.v3-final .day-section.active .kind-legend,
+html.v3.v3-final .day-section.active .timeline > *,
+html.v3.v3-final .day-section.active .timeline > :nth-child(n) { animation: none; }
+
+/* 航班列：只有 Day 1、Day 11 顯示，各留當天那一排 */
+html.v3.v3-final .flight-banner { display: none; padding: 8px 12px; background: var(--v2-paper); font-size: var(--v3-fs); }
+html.v3.v3-final.v3-day-1 .flight-banner, html.v3.v3-final.v3-day-11 .flight-banner { display: block; }
+html.v3.v3-final.v3-day-1 .flight-banner .flight-row + .flight-row { display: none; }
+html.v3.v3-final.v3-day-11 .flight-banner .flight-row:first-child { display: none; }
+html.v3.v3-final .flight-banner .flight-row { display: block; max-width: 720px; }
+html.v3.v3-final .flight-banner .flight-item {
+  display: flex; flex-wrap: wrap; justify-content: flex-start; align-items: baseline; gap: 2px 6px;
+  white-space: normal; text-align: left; line-height: 1.4; padding: 6px 12px;
+  font-size: var(--v3-fs); border: 3px solid var(--v2-ink); border-radius: 14px;
+}
+html.v3.v3-final .flight-banner .flight-item .fb-ap { display: inline; font-size: var(--v3-fs-sm); color: var(--v3-muted); }
+
+/* 日期列：48px，單行「1/9 六」 */
+html.v3.v3-final .day-nav {
+  top: 0; height: var(--v3-nav); box-sizing: border-box; z-index: 90;
+  border-bottom: 0; background: var(--v2-paper);
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 14px, #000 calc(100% - 22px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 14px, #000 calc(100% - 22px), transparent 100%);
+}
+html.v3.v3-final .day-nav-inner {
+  height: var(--v3-nav); box-sizing: border-box; padding: 4px 14px 7px; gap: 8px; align-items: flex-start;
+  box-shadow: inset 0 -3px 0 var(--v2-ink);
+}
+html.v3.v3-final .day-nav button {
+  height: 36px; min-width: 64px; padding: 0 10px; box-sizing: border-box;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 0; line-height: 1; border-radius: 14px; animation: none;
+}
+html.v3.v3-final .day-nav button br { display: none; }
+html.v3.v3-final .day-nav button small { font-size: var(--v3-fs); font-weight: 700; line-height: 1; white-space: nowrap; }
+html.v3.v3-final .day-nav button.active { box-shadow: 0 2px 0 var(--v2-ink); }
+html.v3.v3-final .day-nav button.is-today::after { top: -2px; right: -2px; }
+html.v3.v3-final .day-nav button.has-split::before { top: -3px; left: -2px; }
+
+/* 每天標題 ≤56px */
+html.v3.v3-final .day-header { gap: 10px; margin: 0 0 10px; padding: 0 0 8px; min-height: 40px; align-items: center; border-bottom: 3px dashed var(--v2-ink); }
+html.v3.v3-final .day-badge { width: 40px; height: 40px; box-shadow: 0 3px 0 var(--v2-ink); }
+html.v3.v3-final .day-badge .day-num { font-size: 18px; line-height: 1; }
+html.v3.v3-final .day-badge .day-label { display: none; }
+html.v3.v3-final .day-info { min-width: 0; flex: 1; }
+html.v3.v3-final .day-info h2 { font-size: 18px; line-height: 1.25; margin: 0; }
+html.v3.v3-final .day-info .date-str {
+  font-size: var(--v3-fs-sm); line-height: 1.3; margin: 0;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* 睡前膠囊（在標題與時間軸之間） */
+html.v3.v3-final .v3-night-pill {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin: 0 0 10px; padding: 4px 16px;
+  background: var(--v2-aqua); color: var(--v2-ink); border: 3px solid var(--v2-ink); border-radius: 999px;
+  font: 700 var(--v3-fs)/1.3 var(--v2-font); box-shadow: 0 3px 0 var(--v2-ink); cursor: pointer;
+}
+html.v3.v3-final .v3-night-pill.is-done { background: var(--v2-green); }
+html.v3.v3-final .v3-night-pill:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--v2-ink); }
+
+/* 每天最下面：前一天／後一天 */
+html.v3.v3-final .v3-daynav { display: flex; gap: 12px; margin: 20px 0 8px; }
+html.v3.v3-final .v3-dn {
+  flex: 1 1 0; min-height: var(--v3-tap); padding: 8px 12px; cursor: pointer;
+  background: var(--v2-yellow); color: var(--v2-ink); border: 3px solid var(--v2-ink); border-radius: 16px;
+  box-shadow: 0 3px 0 var(--v2-ink); font: 700 var(--v3-fs)/1.3 var(--v2-font);
+}
+html.v3.v3-final .v3-dn-prev { background: #fff; }
+html.v3.v3-final .v3-dn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--v2-ink); }
+
+/* 浮動鈕：放在分頁列上方 */
+html.v3.v3-final .back-to-top, html.v3.v3-final .rain-fab {
+  width: 44px; height: 44px; right: 14px; font-size: 20px; line-height: 1;
+}
+html.v3.v3-final .back-to-top { bottom: calc(var(--v3-tab-h) + 12px + env(safe-area-inset-bottom, 0px)); z-index: 80; }
+html.v3.v3-final .rain-fab { bottom: calc(var(--v3-tab-h) + 68px + env(safe-area-inset-bottom, 0px)); z-index: 80; }
+@media (min-width: 900px) {
+  html.v3.v3-final .back-to-top { bottom: calc(var(--v3-tab-h) + 40px); }
+  html.v3.v3-final .rain-fab { bottom: calc(var(--v3-tab-h) + 96px); }
+}
+
+/* 搬進「更多」抽屜的既有按鈕 */
+html.v3.v3-final .v3-tool-node {
+  box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; min-height: 52px; margin: 0; padding: 8px 16px;
+  border: 3px solid var(--v2-ink); border-radius: 16px; background: #fff; color: var(--v2-ink);
+  font: 700 var(--v3-fs)/1.3 var(--v2-font); box-shadow: 0 3px 0 var(--v2-ink); cursor: pointer;
+}
+html.v3.v3-final .v3-tool-node[aria-pressed="true"] { background: var(--v2-yellow); }
+html.v3.v3-final #suggToggle { display: none; }
+
+/* ===== 3.2 卡片 ===== */
+html.v3.v3-final .timeline { padding-left: 22px; }
+html.v3.v3-final .timeline::before { left: 5px; }
+html.v3.v3-final .timeline-item {
+  margin-bottom: 10px; padding: 0 12px; background: #fff; border: 3px solid var(--v2-ink); border-radius: 18px;
+  box-shadow: none;
+}
+html.v3.v3-final .timeline-item::before { left: -25px; top: 17px; width: 14px; height: 14px; }
+html.v3.v3-final .timeline-item.is-main { box-shadow: inset 8px 0 0 var(--v2-coral), 0 3px 0 var(--v2-ink); padding-left: 20px; margin-bottom: 12px; }
+html.v3.v3-final .timeline-item.is-flex { border-style: dashed; background: var(--v2-yellow-soft); }
+html.v3.v3-final .timeline-item.is-move { border: 2px dashed var(--v2-ink); background: var(--v2-paper); padding: 0 12px; }
+html.v3.v3-final .timeline-item.is-night { background: var(--v2-aqua-soft); padding-bottom: 10px; }
+html.v3.v3-final .timeline-item.is-main .tl-time { background: var(--v2-yellow); }
+
+/* 卡片抬頭：一行，時間、圖示、標題、箭頭 */
+html.v3.v3-final .timeline-item > .tl-header {
+  display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; min-height: var(--v3-tap);
+  margin: 0; padding: 6px 0; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+html.v3.v3-final .timeline-item.is-night > .tl-header { cursor: default; }
+html.v3.v3-final .timeline-item > .tl-header > .tl-time {
+  order: 1; flex: 0 0 auto; align-self: center; min-width: 0; padding: 0 8px; font-size: var(--v3-fs-sm); line-height: 1.6;
+}
+html.v3.v3-final .timeline-item > .tl-header > .tl-icon { order: 2; flex: 0 0 auto; align-self: center; font-size: 20px; line-height: 1; }
+html.v3.v3-final .timeline-item > .tl-header > .tl-title {
+  order: 3; flex: 1 1 0; min-width: 0; font-size: var(--v3-fs); line-height: 1.35; font-weight: 700;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+}
+html.v3.v3-final .timeline-item > .tl-header > .tl-kind,
+html.v3.v3-final .timeline-item > .tl-header > .tl-plan,
+html.v3.v3-final .timeline-item > .tl-header > .tl-tag,
+html.v3.v3-final .timeline-item > .tl-header > .tl-sugg { display: none; }
+html.v3.v3-final .timeline-item > .tl-header::after {
+  content: '▴'; order: 9; flex: 0 0 28px; height: auto; align-self: center; text-align: center;
+  font-size: var(--v3-fs); color: var(--v3-muted);
+}
+html.v3.v3-final .timeline-item.v3-closed > .tl-header::after,
+html.v3.v3-final .timeline-item.is-suggest.is-collapsed > .tl-header::after { content: '▾'; }
+html.v3.v3-final .timeline-item.is-night > .tl-header::after { content: none; }
+html.v3.v3-final .timeline-item .sugg-toggle { display: none; }
+
+/* 展開後的標題完整顯示 */
+html.v3.v3-final .timeline-item:not(.v3-closed):not(.is-collapsed) > .tl-header > .tl-title { -webkit-line-clamp: unset; display: block; }
+html.v3.v3-final .timeline-item:not(.v3-closed):not(.is-collapsed) > .tl-header { border-bottom: 2px dotted rgba(62, 58, 57, .35); margin-bottom: 8px; }
+html.v3.v3-final .timeline-item.is-night > .tl-header { margin-bottom: 4px; }
+
+@media screen {
+  html.v3.v3-final .timeline-item.v3-closed > :not(.tl-header):not(.v3-sum),
+  html.v3.v3-final .timeline-item.is-suggest.is-collapsed > :not(.tl-header):not(.v3-sum) { display: none; }
+  html.v3.v3-final .timeline-item:not(.v3-closed):not(.is-collapsed) > :not(.tl-header):not(.v3-sum) { animation: v3-fade .15s ease-out; }
+}
+@keyframes v3-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* 摘要列 */
+html.v3.v3-final .v3-sum {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 0 0 8px; min-height: 28px;
+}
+html.v3.v3-final .timeline-item:not(.v3-closed):not(.is-collapsed) > .v3-sum:not(.v3-has-st) { display: none; }
+html.v3.v3-final .timeline-item:not(.v3-closed):not(.is-collapsed) > .v3-sum { padding-top: 2px; }
+html.v3.v3-final .timeline-item:not(.v3-closed):not(.is-collapsed) .v3-pill-info,
+html.v3.v3-final .timeline-item:not(.v3-closed):not(.is-collapsed) .v3-pin { display: none; }
+html.v3.v3-final .v3-pill {
+  display: inline-block; max-width: 100%; box-sizing: border-box; padding: 2px 10px; overflow: hidden;
+  border: 2px solid var(--v2-ink); border-radius: 999px; background: #fff; color: var(--v2-ink);
+  font: 700 var(--v3-fs-sm)/1.45 var(--v2-font); white-space: nowrap; text-overflow: ellipsis;
+}
+html.v3.v3-final .v3-pill-book { background: var(--v3-booked); }
+html.v3.v3-final .v3-pill-warn { background: var(--v3-warn); }
+html.v3.v3-final .v3-pill-plan { background: var(--v2-aqua); }
+html.v3.v3-final .v3-pill-now { background: var(--v3-now); box-shadow: 0 2px 0 var(--v2-ink); }
+html.v3.v3-final .v3-pill-next { background: #fff; border-style: dashed; }
+html.v3.v3-final .v3-pin {
+  display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
+  width: 44px; height: 44px; margin: -8px -6px -8px auto; box-sizing: border-box;
+  border: 5px solid transparent; border-radius: 50%; background: var(--v2-aqua-soft) padding-box;
+  font-size: 16px; line-height: 1; text-decoration: none;
+}
+html.v3.v3-final .v3-pin:active { background-color: var(--v2-aqua); }
+
+/* 現在／下一個／已過 */
+html.v3.v3-final .timeline-item.v3-now { border: 4px solid var(--v2-ink); background: var(--v2-yellow-soft); box-shadow: 0 4px 0 var(--v2-ink); }
+html.v3.v3-final .timeline-item.v3-now.is-main { box-shadow: inset 8px 0 0 var(--v2-coral), 0 4px 0 var(--v2-ink); }
+html.v3.v3-final .timeline-item.v3-now::before { background: var(--v2-yellow); }
+html.v3.v3-final .timeline-item.v3-past:not(.is-night) { opacity: .6; }
+
+/* 交通：細連接列 */
+html.v3.v3-final .timeline-item.is-move.v3-closed,
+html.v3.v3-final .timeline-item.is-move.is-collapsed {
+  border: 0; background: transparent; box-shadow: none; padding: 0 4px; margin-bottom: 2px;
+}
+html.v3.v3-final .timeline-item.is-move.v3-closed > .tl-header { min-height: 44px; padding: 0; }
+html.v3.v3-final .timeline-item.is-move.v3-closed > .tl-header > .tl-title {
+  display: block; -webkit-line-clamp: unset; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  font-size: var(--v3-fs); font-weight: 400; color: var(--v3-muted);
+}
+html.v3.v3-final .timeline-item.is-move.v3-closed > .tl-header > .tl-time { background: transparent; border-color: transparent; padding: 0; color: var(--v3-muted); }
+html.v3.v3-final .timeline-item.is-move.v3-closed > .tl-header::after { content: '›'; font-size: 22px; }
+html.v3.v3-final .timeline-item.is-move.v3-closed::before { left: -22px; top: 16px; width: 10px; height: 10px; border-width: 2px; }
+html.v3.v3-final .timeline-item.is-move.v3-closed > .v3-sum { display: none; }
+html.v3.v3-final .timeline-item.is-move:not(.v3-closed) > .tl-header > .tl-title { font-size: var(--v3-fs); }
+
+/* 睡前清單 */
+html.v3.v3-final .timeline-item.is-night .tl-detail ul { padding-left: 0 !important; margin: 0; list-style: none; }
+html.v3.v3-final .timeline-item.is-night .tl-detail li {
+  position: relative; min-height: 44px; margin: 0 0 6px; padding: 10px 0 8px 52px; cursor: pointer;
+  font-size: var(--v3-fs); line-height: 1.6;
+}
+html.v3.v3-final .v3-chk {
+  position: absolute; left: 0; top: 0; width: 44px; height: 44px; margin: 0; padding: 0; box-sizing: border-box;
+  border: 0; background: transparent; cursor: pointer;
+}
+html.v3.v3-final .v3-chk::before {
+  content: ''; position: absolute; left: 7px; top: 7px; width: 30px; height: 30px; box-sizing: border-box;
+  border: 3px solid var(--v2-ink); border-radius: 10px; background: #fff;
+}
+html.v3.v3-final .v3-chk[aria-checked="true"]::before { background: var(--v2-green); }
+html.v3.v3-final .v3-chk[aria-checked="true"]::after {
+  content: '✓'; position: absolute; left: 0; top: 0; width: 44px; line-height: 44px; text-align: center;
+  font: 700 22px/44px var(--v2-font); color: var(--v2-ink);
+}
+html.v3.v3-final .timeline-item.is-night li.v3-done { color: var(--v3-muted); text-decoration: line-through; }
+
+/* 展開後的內容 */
+html.v3.v3-final .tl-detail { font-size: var(--v3-fs); line-height: 1.7; }
+html.v3.v3-final .timeline-item > .tl-detail { padding-bottom: 2px; }
+html.v3.v3-final .tl-note { font-size: var(--v3-fs-sm); }
+html.v3.v3-final .tl-tips { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+html.v3.v3-final .tip { font-size: var(--v3-fs); line-height: 1.6; }
+html.v3.v3-final .tip.warn { order: -1; }
+html.v3.v3-final .tip.info, html.v3.v3-final .tip.near { border: 0; background: var(--v2-paper); box-shadow: none; }
+html.v3.v3-final .timeline-item > .tl-tips:last-child, html.v3.v3-final .timeline-item > .tl-detail:last-child { margin-bottom: 12px; }
+html.v3.v3-final .map-link { min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; margin: 10px 0 12px; font-size: var(--v3-fs); }
+
+/* 方案切換：按鈕放大到 44px */
+html.v3.v3-final .plans-nav { gap: 6px; align-items: center; flex-wrap: nowrap; }
+html.v3.v3-final .plan-arrow, html.v3.v3-final .plan-dot { min-width: 44px; width: 44px; height: 44px; font-size: var(--v3-fs); }
+html.v3.v3-final .plan-arrow { font-size: 22px; }
+html.v3.v3-final .plan-dots { gap: 6px; flex: 1 1 auto; min-width: 0; flex-wrap: wrap; justify-content: center; }
+html.v3.v3-final .plans.v3-one .plans-nav { display: none; }
+html.v3.v3-final .plans-hint { font-size: var(--v3-fs-sm); }
+html.v3.v3-final .plan-head, html.v3.v3-final .plan-body { font-size: var(--v3-fs); }
+
+/* 路線總表當選擇器 */
+html.v3.v3-final table.rb.v3-rb-sel tbody tr:not(.rb-sec) { cursor: pointer; }
+html.v3.v3-final table.rb.v3-rb-sel tbody tr:not(.rb-sec) td { padding-top: 10px; padding-bottom: 10px; font-size: var(--v3-fs); }
+html.v3.v3-final table.rb.v3-rb-sel tbody tr.v3-rb-cur td { background: var(--v2-yellow); font-weight: 700; box-shadow: inset 0 2px 0 var(--v2-ink), inset 0 -2px 0 var(--v2-ink); }
+html.v3.v3-final table.rb.v3-rb-sel tbody tr:not(.rb-sec):active td { background: var(--v2-yellow-soft); }
+html.v3.v3-final table.rb td, html.v3.v3-final table.rb th { font-size: var(--v3-fs-sm); }
+html.v3.v3-final .rb-legend { font-size: var(--v3-fs-sm); }
+
+/* 大分頁 */
+html.v3.v3-final .mtabs > label { min-height: 48px; font-size: var(--v3-fs); }
+html.v3.v3-final .mtabs > label small { font-size: var(--v3-fs-sm); }
+
+/* 標籤說明抽屜 */
+html.v3.v3-final .v3-leg { display: flex; flex-direction: column; gap: 12px; }
+html.v3.v3-final .v3-leg-row { display: flex; align-items: center; gap: 12px; font-size: var(--v3-fs); line-height: 1.5; }
+html.v3.v3-final .v3-leg-demo { flex: 0 0 auto; min-width: 96px; display: flex; justify-content: center; }
+html.v3.v3-final .v3-leg-card { width: 88px; height: 30px; box-sizing: border-box; background: #fff; border: 3px solid var(--v2-ink); border-radius: 10px; }
+html.v3.v3-final .v3-leg-main { box-shadow: inset 7px 0 0 var(--v2-coral); }
+html.v3.v3-final .v3-leg-flex { border-style: dashed; background: var(--v2-yellow-soft); }
+html.v3.v3-final .v3-leg-move { width: 88px; height: 0; border: 0; border-top: 3px dashed var(--v2-ink); background: none; border-radius: 0; }
+
+/* ===== 列印：全部顯示 ===== */
+@media print {
+  html.v3.v3-final .v3-sum, html.v3.v3-final .v3-daynav, html.v3.v3-final .v3-night-pill, html.v3.v3-final .v3-pin { display: none !important; }
+  html.v3.v3-final .timeline-item > .tl-header::after { content: none; }
+  html.v3.v3-final .timeline-item > .tl-header > .tl-title { display: block; -webkit-line-clamp: unset; }
+  html.v3.v3-final .timeline-item.v3-past { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.v3.v3-final .timeline-item > :not(.tl-header) { animation: none !important; }
+}
