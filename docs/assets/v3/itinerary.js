@@ -163,7 +163,7 @@
       a.setAttribute('aria-label', '地圖：' + (f.pinLabel || '開啟'));
       frag.appendChild(a); any = true;
     }
-    if (!any) { if (sum) sum.parentNode.removeChild(sum); return; }
+    if (!any) { if (sum) sum.parentNode.removeChild(sum); it.classList.remove('v3-pinhd'); return; }
     if (!sum) {
       sum = mk('div', 'v3-sum');
       var hd = $(':scope > .tl-header', it);
@@ -172,6 +172,9 @@
     }
     sum.textContent = '';
     sum.appendChild(frag);
+    var onlyPin = sum.children.length === 1 && sum.firstChild.className === 'v3-pin';
+    sum.classList.toggle('v3-sum-pin', onlyPin);
+    it.classList.toggle('v3-pinhd', onlyPin);
     sum.classList.toggle('v3-has-st', !!st);
   }
   function renderAll() { items.forEach(function (it) { safe('sum', function () { renderSum(it); }); }); }
@@ -229,6 +232,8 @@
         var rows = $$('tbody tr', tb).filter(function (tr) { return !tr.classList.contains('rb-sec'); });
         if (!rows.length || rows.length !== dots.length) return;
         tb.classList.add('v3-rb-sel');
+        var pb = $('[data-plans]', c);
+        if (pb) pb.classList.add('v3-sel');
         rows.forEach(function (tr, i) {
           tr.tabIndex = 0;
           tr.setAttribute('role', 'button');
@@ -277,7 +282,7 @@
         var b = mk('button', 'v3-chk');
         b.type = 'button';
         b.setAttribute('role', 'checkbox');
-        b.setAttribute('aria-label', '已確認');
+        b.setAttribute('aria-label', '已確認：' + li.textContent.replace(/\s+/g, ' ').trim().slice(0, 30));
         function paint(on) {
           b.setAttribute('aria-checked', String(on));
           li.classList.toggle('v3-done', on);
@@ -304,7 +309,7 @@
   });
 
   /* ---------- 3.2.6 現在／下一個 ---------- */
-  var lastNow = null;
+  var lastNow = null, lastNext = null, focusItem = null, todaySec = null;
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
   function updateNow() {
     var d = V3.now();
@@ -312,7 +317,8 @@
     var nowMin = d.getHours() * 60 + d.getMinutes();
     items.forEach(function (it) { it.classList.remove('v3-now', 'v3-next', 'v3-past'); status.delete(it); });
     var sec = $('.day-section[data-date="' + ds + '"]');
-    var nowItem = null;
+    var nowItem = null, nextItem = null, nowStart = null, nextStart = null;
+    todaySec = sec;
     if (sec) {
       var list = $$('.timeline-item', sec);
       var night = list.filter(isNight)[0];
@@ -332,6 +338,8 @@
         for (var i = 0; i < j - 1; i++) timed[i].it.classList.add('v3-past');
         nextX = j < timed.length ? timed[j] : null;
       }
+      if (nowItem && nowItem !== night && j > 0) nowStart = timed[j - 1].t;
+      if (nextX) { nextItem = nextX.it; nextStart = nextX.t; }
       if (nowItem) { nowItem.classList.add('v3-now'); status.set(nowItem, { kind: 'now', text: '現在' }); }
       if (nextX) {
         var diff = nextX.t - nowMin;
@@ -340,13 +348,22 @@
         status.set(nextX.it, { kind: 'next', text: txt });
       }
     }
-    if (nowItem && nowItem !== lastNow && !isOpen(nowItem)) {
-      autoFlag = true;
-      setOpen(nowItem, true);
-      var h = $(':scope > .tl-header', nowItem);
+    var nightItem = sec && $('.timeline-item.is-night', sec);
+    var nowOpens = !!nowItem && (nowItem === nightItem ||
+      (!$('.mtabs', nowItem) && $$('.plan', nowItem).length <= 1 && nowStart != null && nowMin - nowStart <= 90));
+    var nextOpens = !!nextItem && !nextItem.classList.contains('is-move') && nextStart - nowMin <= 30;
+    function autoOpen(it) {
+      if (!it || isOpen(it)) return;
+      autoFlag = true; setOpen(it, true);
+      var h = $(':scope > .tl-header', it);
       if (h) h.setAttribute('aria-expanded', 'true');
       autoFlag = false;
     }
+    if (nowOpens && nowItem !== lastNow) autoOpen(nowItem);
+    if (nextOpens && nextItem !== lastNext) autoOpen(nextItem);
+    focusItem = nextItem || nowItem;
+    if (nowOpens && !nextOpens) focusItem = nowItem;
+    lastNext = nextItem;
     lastNow = nowItem;
     renderAll();
   }
@@ -427,6 +444,16 @@
   function applyDayChrome(n) {
     root.className = root.className.replace(/\bv3-day-\d+\b/g, '').replace(/\s+/g, ' ').trim() + ' v3-day-' + n;
   }
+  var touched = false;
+  function focusNow() {
+    var sec = currentSection();
+    if (!focusItem || !todaySec || sec !== todaySec) return;
+    jump(focusItem.getBoundingClientRect().top + window.scrollY - navH() - 8);
+  }
+  function setMapLink() {
+    var a = $('.v3-tab a[href*="map/"]'), sec = currentSection();
+    if (a && sec) a.setAttribute('href', a.getAttribute('href').split('?')[0].split('#')[0] + '?day=' + dayNumOf(sec));
+  }
   function land() {
     var sec = currentSection();
     if (!sec) return;
@@ -440,21 +467,23 @@
       var sec = currentSection();
       if (sec) applyDayChrome(dayNumOf(sec));
       safe('now-day', updateNow);
-      if (!(opts && opts.noScroll)) land();
+      setMapLink();
+      if (!(opts && opts.noScroll)) { land(); focusNow(); }
     };
     var sec0 = currentSection();
     if (sec0) applyDayChrome(dayNumOf(sec0));
+    setMapLink();
   });
 
   /* 網址 #day-N：載入後落在日期列正下方（瀏覽器自己捲的位置會因版面改變而不準） */
   safe('landing', function () {
-    if (!/^#day-\d+$/.test(location.hash)) return;
-    var touched = false;
     ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (ev) {
       window.addEventListener(ev, function () { touched = true; }, { passive: true, once: true });
     });
-    function again() { if (!touched) land(); }
-    land();
+    var hash = /^#day-\d+$/.test(location.hash);
+    function again() { if (touched) return; if (hash) land(); focusNow(); }
+    if (!hash && !(todaySec && todaySec === currentSection())) return;
+    again();
     window.addEventListener('load', function () { again(); setTimeout(again, 400); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(again, 50); });
   });

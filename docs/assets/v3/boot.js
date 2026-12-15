@@ -13,6 +13,13 @@
     if (q) { try { localStorage.setItem('ui', q); } catch (e) {} }
     var on = false;
     try { on = localStorage.getItem('ui') === 'v3'; } catch (e) {}
+    /* 套用後把 ?ui= 從網址拿掉：否則重新整理又會被網址蓋回去，「回到舊版」就沒有用 */
+    if (q) {
+      try {
+        var rest = location.search.replace(/([?&])ui=(v2|v3)(&|$)/, function (_, a, b, c) { return c ? a : ''; });
+        history.replaceState(null, '', location.pathname + rest + location.hash);
+      } catch (e) {}
+    }
 
     window.tripUI = function (v) {
       try { localStorage.setItem('ui', v); } catch (e) {}
@@ -29,6 +36,10 @@
         '<script defer src="' + base + 'v3.js"><\/script>' +
         '<script defer src="' + base + pageJs + '.js"><\/script>'
       );
+      /* v3.js 沒載入成功（離線又沒快取到）：拿掉 v3 class，整頁退回 v2，才不會沒有選單 */
+      window.addEventListener('load', function () {
+        if (!window.V3) root.className = root.className.replace(/\s*\bv3(-\w+)?\b/g, '');
+      });
     } else if (page === 'home') {
       document.addEventListener('DOMContentLoaded', function () {
         try {

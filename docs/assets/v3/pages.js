@@ -36,7 +36,10 @@
         if (tg) Object.keys(ACT).forEach(function (k) { if (tg.classList.contains(k)) act = true; });
         /* 標題已寫「已訂／已買」的項目不用再行動：不算待辦，只在「全部」看得到 */
         var ttl = ($('.t', it) || it).textContent || '';
-        if (act && /已訂|已買|已預約/.test(ttl)) { act = false; it.classList.add('v3-booked'); }
+        if (act && /已訂|已買|已預約/.test(ttl)) {
+          act = false; it.classList.add('v3-booked');
+          if (tg) tg.parentNode.appendChild(el('span', 'v3-pill', '✓ 已訂'));
+        }
         if (act) it.classList.add('v3-act');
         var d = $('.d', it);
         if (d) {
@@ -79,7 +82,10 @@
         var c = $('#count');
         if (c && c.textContent) txt.appendChild(el('small', null, '全部完成 ' + c.textContent.replace(/[（）]/g, '')));
         $$('.panel', groups).forEach(function (p) {
-          p.classList.toggle('v3-empty', !$('.item.v3-act:not(.checked)', p));
+          var n = $$('.item.v3-act:not(.checked)', p).length;
+          p.classList.toggle('v3-empty', !n && !$('.item.v3-grace', p));
+          var vm = $('.v3-meta', p);
+          if (vm) vm.textContent = '待辦 ' + n;
         });
         done.classList.toggle('is-on', todo.length === 0);
       } catch (e) {}
@@ -113,6 +119,8 @@
     $$('.panel', groups).forEach(function (p, i) {
       var h = $('.panel-head', p);
       if (!h) return;
+      var om = $('.meta', p);
+      if (om) om.parentNode.insertBefore(el('span', 'v3-meta'), om.nextSibling);
       h.appendChild(el('span', 'v3-car', '▾'));
       h.setAttribute('role', 'button');
       h.tabIndex = 0;
@@ -139,7 +147,25 @@
       if (c) mo.observe(c, { childList: true, characterData: true, subtree: true });
       mo.observe(groups, { attributes: true, attributeFilter: ['class'], subtree: true });
     } catch (e) {}
-    groups.addEventListener('change', update);
+    /* 待辦模式勾選後，列留 4 秒（淡化、刪除線）再隱藏；期間取消勾選就留著 */
+    var graceT = {};
+    groups.addEventListener('change', function (e) {
+      try {
+        var cb = e.target, it = cb && cb.closest ? cb.closest('.item') : null;
+        if (it && it.classList.contains('v3-act')) {
+          var id = it.id;
+          clearTimeout(graceT[id]);
+          if (cb.checked) {
+            if (mode === 'todo') {
+              it.classList.add('v3-grace');
+              V3.toast('已完成。點「全部」可以取消勾選');
+              graceT[id] = setTimeout(function () { it.classList.remove('v3-grace'); update(); }, 4000);
+            }
+          } else it.classList.remove('v3-grace');
+        }
+      } catch (er) {}
+      update();
+    });
 
     var pr = V3.addTool({ label: '列印', icon: '🖨️', order: 10, onClick: function () { window.print(); } });
     V3.addTool({ label: '全部取消勾選', icon: '↺', order: 20, onClick: function () {
@@ -207,7 +233,7 @@
         if (!p.classList.contains('open') && window.togglePanel) window.togglePanel(n);
         p.classList.add('v3-is-today');
         var h2 = $('.panel-head h2', p);
-        if (h2) h2.parentNode.insertBefore(el('span', 'v3-today', '今天'), h2.nextSibling);
+        if (h2) h2.insertBefore(el('span', 'v3-today', '今天'), h2.firstChild);
         setTimeout(function () { p.scrollIntoView({ block: 'start' }); }, 60);
       }
     } catch (e) {}

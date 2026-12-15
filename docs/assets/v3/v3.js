@@ -63,6 +63,17 @@
     }
     s.appendChild(body);
     document.body.appendChild(s);
+    /* 抽屜開著時，背後的頁面不能被 Tab 到（aria-modal） */
+    function setInert(on) {
+      try {
+        Array.prototype.forEach.call(document.body.children, function (c) {
+          if (c === s || c === backdrop || /^(SCRIPT|STYLE|LINK)$/.test(c.tagName)) return;
+          if (c.classList && c.classList.contains('v3-sheet')) return;
+          if (on) { if (!c.hasAttribute('inert')) { c.setAttribute('inert', ''); c.setAttribute('data-v3-inert', '1'); } }
+          else if (c.getAttribute('data-v3-inert')) { c.removeAttribute('inert'); c.removeAttribute('data-v3-inert'); }
+        });
+      } catch (e) {}
+    }
     var api = { el: s, open: open, close: close, toggle: function () { (current === api ? close : open)(); } };
     function open() {
       if (current && current !== api) current.close();
@@ -75,7 +86,9 @@
         var t = document.querySelector('[aria-controls="' + opts.id + '"]');
         if (t) t.setAttribute('aria-expanded', 'true');
       }
-      try { s.focus({ preventScroll: true }); } catch (e) {}
+      /* 抽屜開啟瞬間還是 visibility:hidden，focus 會無效：等它可見再移焦點 */
+      setTimeout(function () { if (current === api) { try { s.focus({ preventScroll: true }); } catch (e) {} } }, 60);
+      setInert(true);
     }
     function close() {
       if (current !== api) return;
@@ -83,6 +96,7 @@
       s.classList.remove('is-open');
       backdrop.classList.remove('is-open');
       root.classList.remove('v3-lock');
+      setInert(false);
       if (opts.id) {
         var t = document.querySelector('[aria-controls="' + opts.id + '"]');
         if (t) t.setAttribute('aria-expanded', 'false');

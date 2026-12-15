@@ -48,7 +48,7 @@
 - **主題**：北陸（金澤、白川鄉合掌村、雨晴海岸、山中溫泉）→ 京都 → 大阪（USJ）→ 奈良
 - **航班**：台灣虎航 IT252 去程、IT213 回程（細節見「2027-01 這趟」）
 - **每一趟唯一的正式行程是 `docs/<trip>/final/index.html`**（這趟是 `docs/2027-01/final/index.html`）
-- **只有一種介面：v2「可愛版」（日系繪本風）**，頁面直接編輯，沒有產生器、沒有舊版（舊版在 branch `2026-Nov`）
+- **介面：v2「可愛版」（日系繪本風）是預設；v3 是可以切換的另一層介面（2026-12-15）**，兩者共用同一份 HTML，頁面直接編輯，沒有產生器（更舊的版本在 branch `2026-Nov`）。v3 見「v3 介面」一節
 
 > 🌐 **GitHub Pages**：`.github/workflows/pages.yml` 保留：repository 是 private 時部署 job 直接跳過，改成 public 後自動恢復。
 > 若要公開，行程表與首頁上的住宿門牌地址（金澤廣岡、京都西ノ京、大阪大國）會被看到，公開前先和使用者確認。
@@ -85,7 +85,7 @@ docs/<trip>/
 - **Service Worker 全站一支 `docs/sw.js`**：整個網站都要能離線、iOS 也要能加到桌面。範圍是整個網站，快取名稱 `site-v<N>`；
   `PRECACHE` 列出首頁、final、map（含 places.json、routes.json）、checklist、budget、stay 與 `assets/` 的樣式和程式；hero 照片不預先存，看過的才存。
   每一頁的 `<head>` 都載入 `assets/offline.js`（註冊 sw.js、新版接手後自動重新整理一次），並連到根目錄的 `manifest.json` 與 `apple-touch-icon.png`。
-  首頁「📲 存到手機桌面」按鈕：Android Chrome 跳安裝視窗，iOS 只能顯示「分享 → 加入主畫面」的步驟。地圖底圖、Leaflet、Google Maps 離線不能用。**改了頁面就把 `CACHE` +1（目前 `site-v47`）；新增頁面或共用檔要加進 `PRECACHE`**
+  首頁「📲 存到手機桌面」按鈕：Android Chrome 跳安裝視窗，iOS 只能顯示「分享 → 加入主畫面」的步驟。地圖底圖、Leaflet、Google Maps 離線不能用。**改了頁面就把 `CACHE` +1（目前 `site-v49`）；新增頁面或共用檔要加進 `PRECACHE`**
 - 腳本用 `--trip <id>` 指定哪一趟，沒寫就是 `scripts/lib/trip.js` 的 `DEFAULT`（目前 `2027-01`）；
   `data/trips/` 底下有資料夾的才算一趟。`build-places.js` 會把**其他趟的 `places.json` 當座標快取**，同一個地點不必再查
 
@@ -174,7 +174,7 @@ docs/<trip>/
 - `docs/2027-01/index.html` - **v2 首頁**（日系繪本風）：倒數、航班、四個入口、三間住宿卡片、存到手機桌面
 - `docs/<trip>/final/index.html` - **正式行程表**（逐日時間軸）；樣式 `docs/assets/itinerary.css`＋`docs/assets/v2/itinerary.css`、程式 `docs/assets/itinerary.js`＋`docs/assets/v2/itinerary.js`
 - `docs/sw.js` / `docs/manifest.json` / `docs/icon.svg`、`icon-192.png`、`icon-512.png`、`apple-touch-icon.png` / `docs/assets/offline.js` - PWA，整個網站可離線閱讀、可加到手機桌面
-- **v2「可愛版」是這個網站唯一的介面**（使用者 2026-12-11 指定）。每一頁都直接是 v2 頁面：`<html class="v2 v2-<頁>" data-theme="light">`、載入 `docs/assets/v2/` 的 `core.css`（色票與固定頂端選單）、`<頁>` 的外觀檔（`itinerary.css/.js`、`map.css`、`pages.css`）、`v2.js`，`<body>` 開頭有 `<nav class="v2-menu">`（首頁、行程、地圖、清單、預算、住宿）。**直接編輯這些頁面，沒有產生器**（原本的 `scripts/build-v2.js` 與 `scripts/v2/home.html` 已移除；舊版介面在 branch `2026-Nov`）。新增頁面時，從現有頁複製 `<head>` 的 v2 連結與選單。新版只用淺色底；舊的共用程式（`itinerary.js`、`budget.js` 等）仍然載入，v2 外觀疊在上面。改了頁面就把 `docs/sw.js` 的 `CACHE` +1。
+- **v2「可愛版」是預設介面**（使用者 2026-12-11 指定；v3 是 2026-12-15 加的可切換介面，見「v3 介面」）。每一頁都直接是 v2 頁面：`<html class="v2 v2-<頁>" data-theme="light">`、載入 `docs/assets/v2/` 的 `core.css`（色票與固定頂端選單）、`<頁>` 的外觀檔（`itinerary.css/.js`、`map.css`、`pages.css`）、`v2.js`，`<body>` 開頭有 `<nav class="v2-menu">`（首頁、行程、地圖、清單、預算、住宿）。**直接編輯這些頁面，沒有產生器**（原本的 `scripts/build-v2.js` 與 `scripts/v2/home.html` 已移除；舊版介面在 branch `2026-Nov`）。新增頁面時，從現有頁複製 `<head>` 的 v2 連結與選單。新版只用淺色底；舊的共用程式（`itinerary.js`、`budget.js` 等）仍然載入，v2 外觀疊在上面。改了頁面就把 `docs/sw.js` 的 `CACHE` +1。
 - `docs/<trip>/map/index.html` - **行程地圖**（Leaflet + OpenStreetMap；程式 `docs/assets/map.js`）
 - `docs/<trip>/map/places.json`、`routes.json` - 地圖資料，**由腳本產生，不要手動編輯**
 - `docs/<trip>/map/spot.html` - 單一景點的建議順路小地圖（目前沒有景點用到，保留共用殼）
@@ -186,6 +186,16 @@ docs/<trip>/
 - `docs/assets/hero/` - 頁首背景照片，**由腳本產生，不要手動編輯**
 
 > **每個頁面都必須有回首頁的連結。** v2 頁面有固定頂端選單，行程表、地圖、預算、Check List 的工具列也有「← 回首頁」。
+
+### v3 介面（2026-12-15，使用者要求：「人一次不能注意太多東西」）
+- **v2 是預設，不能因為 v3 而改變**。v3 是蓋在同一份 HTML 上的另一層 CSS＋JS：`docs/assets/v3/`（`boot.js` 載入器、`core.css`、`v3.js` 共用；`home`／`itinerary`／`map`／`pages` 各有 `.css`＋`.js`）。設計規格與每頁「不能弄壞」的清單在 `reference/v3-ui-spec.md`，改 v3 前先讀
+- 開關：`localStorage['ui'] === 'v3'`（不加行程前綴）。v2 首頁插圖下面有「✨ 試試新版介面（v3）」按鈕；v3 的「更多」抽屜最下面有「回到舊版介面（v2）」。網址 `?ui=v3`／`?ui=v2` 會寫入後自動從網址拿掉；測試可加 `?now=2027-01-09T14:00` 模擬日期（只影響 v3 的「今天／現在」邏輯）
+- 每個 HTML 的 `<head>` 最後一行是 `<script src="…/assets/v3/boot.js"></script>`（同步、不加 defer；用 `document.write` 寫入樣式才不會先閃一下 v2）。新增頁面時要加這一行，`<html>` 要有 `v2-<頁>` class；`v3.js` 沒載入成功時 `boot.js` 會拿掉 v3 class 退回 v2
+- v3 的重點：底部分頁列（首頁、行程、地圖、清單、更多；≥900px 是底部浮動膠囊）取代頂端選單；行程卡片預設收合、摘要膠囊（已訂／警告／方案）、交通是細列、標出現在與下一個（下一班車的細列會顯示倒數與 `.tip.warn` 的警告）、睡前確認可勾選；地圖全螢幕＋日期膠囊＋圖層抽屜；清單預設只看待辦（標題寫「已訂／已買」的不算）；預算總計縮成一列
+- **顏色規則（v3）**：黃＝現在／今天／目前選中；綠＝已訂、完成；珊瑚＝警告；水色＝交通、資訊、睡前。不要拿珊瑚色當一般按鈕
+- v3 的程式不改既有的 JS／CSS，也不搬動 `.timeline-item`、不在 `.mtabs` 裡插節點、不改寫 `.tl-title`；新節點 class 一律 `v3-` 開頭。**行程卡片要讓 v3 收合時看得到重點，就在內容加 `.tip.warn`（警告）或在文字寫「已訂」**
+- 改了 v3 的檔案一樣要把 `docs/sw.js` 的 `CACHE` +1；v3 的 11 個檔都在 `PRECACHE`
+- 驗收方式（2026-12-15 做過）：v2 與改版前逐像素比對、v3 各頁 320／390／1280 寬無錯誤無溢出、`copyDay()` 文字 v2 與 v3 相同
 
 ### 頁首背景照片 docs/assets/hero/
 - 來源：**Wikimedia Commons，僅收自由授權**（CC0／PD／CC-BY／CC-BY-SA），作者與授權標示於頁首下方

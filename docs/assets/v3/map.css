@@ -38,6 +38,12 @@ html.v3 .v3-layers-btn {
 }
 html.v3 .v3-layers-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--v2-ink); }
 html.v3 .v3-layers-btn[aria-expanded="true"] { background: var(--v2-aqua); }
+@media (max-width: 380px) {
+  html.v3 .v3-layers-btn { top: calc(var(--v3-bar-top) + 50px + 8px); min-width: 48px; width: 48px; padding: 0; font-size: 0; gap: 0; border-radius: 50%; }
+  html.v3 .v3-layers-btn span { font-size: 22px; }
+  html.v3 .v3-daybar .v3-day-cur { min-width: 100px; }
+  html.v3-map #status { top: calc(var(--v3-bar-top) + 50px + 10px); max-width: calc(100vw - 80px); }
+}
 @media (min-width: 900px) { html.v3 .v3-layers-btn { right: 16px; } html.v3 { --v3-bar-top: 16px; } }
 
 /* ---- 抽屜內：日期格子、圖層 ---- */
@@ -74,7 +80,7 @@ html.v3 .legend-ctl { display: none !important; }
 html.v3-map .statusbar #locateBtn {
   position: fixed; z-index: 1200; right: 12px; bottom: calc(var(--v3-tab-h) + 28px + env(safe-area-inset-bottom, 0px));
   width: 52px; height: 52px; min-height: 0; padding: 0; margin: 0; box-sizing: border-box;
-  font-size: 0; line-height: 1; border-radius: 50%; background: var(--v2-coral);
+  font-size: 0; line-height: 1; border-radius: 50%; background: #fff;
   border: 3px solid var(--v2-ink); box-shadow: 0 3px 0 var(--v2-ink); color: var(--v2-ink);
 }
 html.v3-map .statusbar #locateBtn::before { content: "📍"; font-size: 24px; line-height: 46px; }
@@ -139,7 +145,7 @@ html.v3 .pop-actions a {
   box-sizing: border-box; width: 100%; min-height: 44px; justify-content: center; text-align: center;
   font-size: 14px; text-decoration: none;
 }
-html.v3 .pop-actions a:first-child { min-height: 48px; border-width: 3px; font-size: 16px; background: var(--v2-green); }
+html.v3 .pop-actions a:first-child { min-height: 48px; border-width: 3px; font-size: 16px; background: var(--v2-yellow); }
 html.v3 .pop-actions a:not(:first-child) { background: transparent; border-style: dashed; color: var(--v3-muted); }
 html.v3 .pop-plans .pk { width: 40px; height: 40px; }
 html.v3 .leaflet-popup a.leaflet-popup-close-button { width: 40px; height: 40px; line-height: 34px; top: 6px; right: 6px; }
@@ -147,3 +153,12 @@ html.v3 .pop-day { margin-right: 44px; }
 
 @media (prefers-reduced-motion: reduce) { html.v3-map #status { transition: none; } }
 @media print { html.v3 .v3-daybar, html.v3 .v3-layers-btn { display: none !important; } }
+
+/* ---- v3 補強 ---- */
+html.v3:has(.leaflet-popup) .v3-daybar, html.v3:has(.leaflet-popup) .v3-layers-btn { opacity: 0; pointer-events: none; }
+html.v3 .v3-daybar, html.v3 .v3-layers-btn { transition: opacity .15s; }
+html.v3-map .flex-ctl .pk.on, html.v3-map .flex-ctl .pk.alt.on, html.v3 .pop-plans .pk.on, html.v3 .pop-plans .pk.alt.on { background: var(--v2-yellow); border-color: var(--v2-ink); color: var(--v2-ink); }
+html.v3-map .flex-ctl .flex-toggle { background: #fff; }
+html.v3-map .flex-ctl .flex-toggle[aria-expanded="true"] { background: var(--v2-yellow); }
+@media (max-height: 500px) { html.v3-map .flex-ctl .flex-panel { max-height: 22vh; } }
+html.v3 .leaflet-marker-icon > div:has(> .pin)::after { content: ""; position: absolute; left: -6px; top: -6px; right: -6px; bottom: -6px; }

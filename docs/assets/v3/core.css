@@ -85,6 +85,7 @@ html.v3.v3-lock, html.v3.v3-lock body { overflow: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
   .v3-backdrop, .v3-sheet, .v3-toast { transition: none !important; }
+  html.v3 { scroll-behavior: auto !important; }
 }
 @media print {
   .v3-tab, .v3-sheet, .v3-backdrop, .v3-toast { display: none !important; }
@@ -93,3 +94,6 @@ html.v3.v3-lock, html.v3.v3-lock body { overflow: hidden; }
 
 /* 各頁的 a 有珊瑚色底線（v2/pages.css）：分頁列與抽屜按鈕不要底線 */
 html.v3 .v3-tab a, html.v3 .v3-sheet a.v3-btn { text-decoration: none; }
+
+/* 分頁列文字不小於 14px */
+html.v3 .v3-tab .v3-lb { font-size: 14px; }

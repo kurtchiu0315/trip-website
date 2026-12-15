@@ -53,7 +53,18 @@ html.v3-checklist .item .v3-more {
   color: var(--v2-ink); font: 700 20px/1 var(--v2-font); cursor: pointer; border-radius: 12px;
 }
 html.v3-checklist .item .v3-more[aria-expanded="true"] { background: var(--v2-yellow); transform: rotate(180deg); }
-html.v3-checklist.v3-todo .item:not(.v3-act), html.v3-checklist.v3-todo .item.checked { display: none; }
+html.v3-checklist.v3-todo .item:not(.v3-act), html.v3-checklist.v3-todo .item.checked:not(.v3-grace) { display: none; }
+html.v3-checklist .item.v3-grace { opacity: .55; }
+html.v3-checklist .v3-meta { display: none; }
+html.v3-checklist.v3-todo .panel-head .meta { display: none; }
+html.v3-checklist.v3-todo .panel-head .v3-meta {
+  display: inline-block; padding: 1px 10px; background: #fff; border: 2px solid var(--v2-ink); border-radius: 999px;
+  font: 700 var(--v3-fs-sm)/1.5 var(--v2-font); white-space: nowrap;
+}
+html.v3-checklist .panel-head .meta { font-size: var(--v3-fs-sm); }
+html.v3-checklist .item .d { color: var(--v3-muted); }
+html.v3-checklist .v3-pill { display: none; margin-left: 6px; padding: 0 9px; border: 2px solid var(--v2-ink); border-radius: 999px; background: var(--v2-green); font: 700 var(--v3-fs-sm)/1.5 var(--v2-font); white-space: nowrap; vertical-align: 1px; }
+html.v3-checklist:not(.v3-todo) .item.v3-booked:not(.checked) .v3-pill { display: inline-block; }
 html.v3-checklist .btn-row { display: none; }
 html.v3-checklist .v3-done {
   display: none; margin: 10px 0 16px; padding: 28px 16px; text-align: center; border: 3px solid var(--v2-ink); border-radius: 22px;
@@ -82,10 +93,17 @@ html.v3-budget .day-panel .panel-head { min-height: 60px; }
 html.v3-budget .day-panel { scroll-margin-top: 12px; margin-bottom: 14px; border-radius: 18px; }
 html.v3-budget .day-panel .panel-head { position: relative; }
 html.v3-budget .v3-today {
-  position: static; display: inline-block; margin-left: 8px; vertical-align: middle;
-  padding: 0 10px; border: 2px solid var(--v2-ink); border-radius: 999px; background: var(--v2-coral);
-  font: 700 var(--v3-fs-sm)/1.6 var(--v2-font); white-space: nowrap;
+  position: static; display: table; margin: 0 0 4px; padding: 0 10px;
+  border: 2px solid var(--v2-ink); border-radius: 999px; background: var(--v2-yellow);
+  font: 700 var(--v3-fs-sm)/1.5 var(--v2-font); white-space: nowrap;
 }
+html.v3-budget .day-panel .panel-head h2 small { color: var(--v3-muted) !important; }
+html.v3-budget .day-panel .panel-head .caret, html.v3-budget .day-panel .panel-head .day-sum { font-size: var(--v3-fs-sm); }
+html.v3-budget body { padding-bottom: calc(var(--v3-tab-h) + 3px + 56px + 16px + env(safe-area-inset-bottom, 0px)); }
+@media (min-width: 900px) { html.v3-budget body { padding-bottom: calc(var(--v3-tab-h) + 6px + 28px + 56px + 16px); } }
+html.v3-budget .row .label small { color: var(--v3-muted); font-size: var(--v3-fs-sm); }
+html.v3-stay .when { font-size: var(--v3-fs-sm); }
+html.v3-stay .row .k, html.v3-stay .row small { color: var(--v3-muted); }
 html.v3-budget .day-panel.v3-is-today { border-color: var(--v2-ink); box-shadow: 0 4px 0 var(--v2-ink), 0 0 0 5px var(--v2-yellow); }
 html.v3-budget .day-panel .panel-head h2 small { font-size: var(--v3-fs-sm) !important; }
 
