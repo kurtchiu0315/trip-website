@@ -85,7 +85,7 @@ docs/<trip>/
 - **Service Worker 全站一支 `docs/sw.js`**：整個網站都要能離線、iOS 也要能加到桌面。範圍是整個網站，快取名稱 `site-v<N>`；
   `PRECACHE` 列出首頁、final、map（含 places.json、routes.json）、checklist、budget、stay 與 `assets/` 的樣式和程式；hero 照片不預先存，看過的才存。
   每一頁的 `<head>` 都載入 `assets/offline.js`（註冊 sw.js、新版接手後自動重新整理一次），並連到根目錄的 `manifest.json` 與 `apple-touch-icon.png`。
-  首頁「📲 存到手機桌面」按鈕：Android Chrome 跳安裝視窗，iOS 只能顯示「分享 → 加入主畫面」的步驟。地圖底圖、Leaflet、Google Maps 離線不能用。**改了頁面就把 `CACHE` +1（目前 `site-v38`）；新增頁面或共用檔要加進 `PRECACHE`**
+  首頁「📲 存到手機桌面」按鈕：Android Chrome 跳安裝視窗，iOS 只能顯示「分享 → 加入主畫面」的步驟。地圖底圖、Leaflet、Google Maps 離線不能用。**改了頁面就把 `CACHE` +1（目前 `site-v39`）；新增頁面或共用檔要加進 `PRECACHE`**
 - 腳本用 `--trip <id>` 指定哪一趟，沒寫就是 `scripts/lib/trip.js` 的 `DEFAULT`（目前 `2027-01`）；
   `data/trips/` 底下有資料夾的才算一趟。`build-places.js` 會把**其他趟的 `places.json` 當座標快取**，同一個地點不必再查
 
@@ -160,7 +160,7 @@ docs/<trip>/
 - 大阪住處的入住說明、聯絡方式不放網站（「看訂房訊息」）
 
 ### 出發前要再查的清單
-都在 Check List 的「出發前再查的」：小松站取票窗口與機場巴士班次、USJ 官方開園時間、お花見久兵衛、JR 每年 3 月改點（1 月班次是依目前班表推算）、Japan Bus Online 取消手續費、Hotel Ecclesia 洗衣費、大阪住處洗衣機、關西機場行李寄放位置與費用、各景點開放時間、新高岡站南口站牌位置、臨空城 Outlet 營業時間、各餐店名。
+都在 Check List 的「出發前再查的」：小松站取票窗口與機場巴士班次、USJ 官方開園時間、お花見久兵衛、JR 每年 3 月改點（1 月班次是依目前班表推算）、Hotel Ecclesia 洗衣費、大阪住處洗衣機、關西機場行李寄放位置與費用、各景點開放時間、新高岡站南口站牌位置、臨空城 Outlet 營業時間、各餐店名。
 
 ### 沒有雨天頁、沒有簡化行程表
 這趟沒有雨天備案，也**沒有 simple／rain／simple-rain 頁**（東京那趟的設計在 branch `2026-Nov`）。1/9 的天氣決定（看得到立山才去雨晴）與湯屋沒訂的備案都寫在 1/9 的卡片裡。
