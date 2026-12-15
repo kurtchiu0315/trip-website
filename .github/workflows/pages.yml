@@ -27,21 +27,62 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deploy1.outputs.page_url || steps.deploy2.outputs.page_url || steps.deploy3.outputs.page_url }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Configure Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
         with:
           enablement: true
 
       - name: Upload docs/
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: docs
 
+      # deploy-pages 偶爾回「No artifacts named "github-pages" were found」（GitHub 端暫時性問題，
+      # 2026-12 約三成的部署遇到；重新推送就會好）。失敗時先等一下，重新上傳一份不同名稱的
+      # 打包檔再部署，最多重試兩次，不用手動重推。
       - name: Deploy
-        id: deployment
-        uses: actions/deploy-pages@v4
+        id: deploy1
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+
+      - name: Wait before retry 1
+        if: steps.deploy1.outcome == 'failure'
+        run: sleep 30
+
+      - name: Upload docs/ (retry 1)
+        if: steps.deploy1.outcome == 'failure'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: docs
+          name: github-pages-retry1
+
+      - name: Deploy (retry 1)
+        id: deploy2
+        if: steps.deploy1.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-retry1
+
+      - name: Wait before retry 2
+        if: steps.deploy1.outcome == 'failure' && steps.deploy2.outcome == 'failure'
+        run: sleep 60
+
+      - name: Upload docs/ (retry 2)
+        if: steps.deploy1.outcome == 'failure' && steps.deploy2.outcome == 'failure'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: docs
+          name: github-pages-retry2
+
+      - name: Deploy (retry 2)
+        id: deploy3
+        if: steps.deploy1.outcome == 'failure' && steps.deploy2.outcome == 'failure'
+        uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-retry2
