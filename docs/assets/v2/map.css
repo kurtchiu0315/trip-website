@@ -218,3 +218,6 @@ html.v2-map .locate-btn:active { transform: scale(.93); }
   html.v2-map .filter-scroll, html.v2-map .cat-row { padding-left: 16px; padding-right: 16px; }
   html.v2-map .statusbar { padding-left: 16px; padding-right: 16px; }
 }
+
+/* 方案多的時候（例如 1/9 早上 A–F、富、睡）按鈕換行，不要被面板切掉 */
+html.v2-map .fp-btns { flex-wrap: wrap; flex-shrink: 1; min-width: 0; }

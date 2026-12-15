@@ -131,6 +131,20 @@
       "board": "高岡",
       "alight": "雨晴"
      }
+    ],
+    "cases": [
+     {
+      "to": "富",
+      "legs": [
+       {
+        "mode": "rail",
+        "relation": 9812241,
+        "label": "北陸新幹線 はくたか",
+        "board": "金沢",
+        "alight": "富山"
+       }
+      ]
+     }
     ]
    },
    {
@@ -170,6 +184,20 @@
       "label": "北陸新幹線 つるぎ",
       "board": "新高岡",
       "alight": "加賀温泉"
+     }
+    ],
+    "cases": [
+     {
+      "from": "富",
+      "legs": [
+       {
+        "mode": "rail",
+        "relation": 9812241,
+        "label": "北陸新幹線 つるぎ",
+        "board": "富山",
+        "alight": "加賀温泉"
+       }
+      ]
      }
     ]
    },

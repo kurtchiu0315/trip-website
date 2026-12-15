@@ -85,7 +85,7 @@ docs/<trip>/
 - **Service Worker 全站一支 `docs/sw.js`**：整個網站都要能離線、iOS 也要能加到桌面。範圍是整個網站，快取名稱 `site-v<N>`；
   `PRECACHE` 列出首頁、final、map（含 places.json、routes.json）、checklist、budget、stay 與 `assets/` 的樣式和程式；hero 照片不預先存，看過的才存。
   每一頁的 `<head>` 都載入 `assets/offline.js`（註冊 sw.js、新版接手後自動重新整理一次），並連到根目錄的 `manifest.json` 與 `apple-touch-icon.png`。
-  首頁「📲 存到手機桌面」按鈕：Android Chrome 跳安裝視窗，iOS 只能顯示「分享 → 加入主畫面」的步驟。地圖底圖、Leaflet、Google Maps 離線不能用。**改了頁面就把 `CACHE` +1（目前 `site-v45`）；新增頁面或共用檔要加進 `PRECACHE`**
+  首頁「📲 存到手機桌面」按鈕：Android Chrome 跳安裝視窗，iOS 只能顯示「分享 → 加入主畫面」的步驟。地圖底圖、Leaflet、Google Maps 離線不能用。**改了頁面就把 `CACHE` +1（目前 `site-v46`）；新增頁面或共用檔要加進 `PRECACHE`**
 - 腳本用 `--trip <id>` 指定哪一趟，沒寫就是 `scripts/lib/trip.js` 的 `DEFAULT`（目前 `2027-01`）；
   `data/trips/` 底下有資料夾的才算一趟。`build-places.js` 會把**其他趟的 `places.json` 當座標快取**，同一個地點不必再查
 
@@ -155,6 +155,7 @@ docs/<trip>/
 - 查得到來源的店（白川鄉 いろり、おけさ、白水園、どっこらしょ；奈良 志津香食べログ頁、中谷堂）才寫營業時間，並註明來源與「各來源不一致」
 
 ### 個資規則
+- 大分頁卡（`.mtabs`）：`scripts/build-places.js` 會把第一個分頁的每個方案（代號取 `.plan-tag`）和其他分頁（整頁一個方案，`data-k`／`data-title`／`data-q`／`data-label`）都放進地圖的彈性方案；不同方案的走法用 routes.json 的 `cases`（from／to 方案代號）。
 - 方案標籤可以用自訂文字（例如「富」「睡」）：`docs/assets/itinerary.js` 的抬頭標籤會讀 `.plan-tag` 的文字，沒有才用 A/B/C。
 - **睡前確認卡**（使用者 2026-12-15 提議）：1/7–1/16 每天行程最後一張 `timeline-item is-night`（時間寫「睡前」、標籤「提醒」、水色底），列隔天前的取消期限、鬧鐘、要準備的東西。新增或改訂位時，要同步更新對應那天的睡前確認（例如 CHOYA 免費取消到 1/10 17:00 → 放 1/9 晚上）。
 - **人名、電話、訂位代號、票號不進 repository**（使用者要求；包含訂票確認碼、周遊券認證號碼、USJ 票號）。店家與飯店的公開地址可以寫；**飯店與旅館的電話可以寫**（お花見久兵衛、磯はなび 的公開電話已寫）；這個規則也適用於 Check List 與查證筆記

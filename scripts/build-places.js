@@ -117,10 +117,32 @@ const toQuery = (q) => decodeURIComponent(q).replace(/\+/g, ' ');
  * B～E（以及沒有 map-link 的方案 A）取方案小卡 .plan-ref 裡的 .pr-map */
 function extractSlot(item, base) {
   const itemLinks = [...item.matchAll(MAP_LINK)].map((m) => ({ label: strip(m[2]), query: toQuery(m[1]) }));
+  // 大分頁（.mtabs，互斥的選項）：第一個分頁的方案各自一個代號（取 .plan-tag），
+  // 其他分頁整頁算一個方案，代號、標題、地點寫在分頁的 data-k／data-title／data-q／data-label
+  if (item.includes('class="mtabs"')) {
+    const panels = item.split('<div class="mtab-panel"').slice(1);
+    const plans = [];
+    for (const pn of panels) {
+      const attr = (name) => ((pn.match(new RegExp('^[^>]*\\bdata-' + name + '="([^"]*)"')) || [])[1] || '');
+      if (attr('k')) {
+        plans.push({ k: attr('k'), icon: '', title: attr('title'), head: attr('title'),
+          pts: attr('q') ? [{ label: attr('label') || attr('q'), query: attr('q') }] : [] });
+        continue;
+      }
+      const tr = pn.split('<div class="plans-track">')[1] || '';
+      for (const b of tr.split(/(?=<div class="plan[ "][^>]*data-i=")/).slice(1)) {
+        const k = strip((b.match(/<span class="plan-tag">([\s\S]*?)<\/span>/) || [])[1] || '');
+        const head = strip((b.match(/<div class="plan-head">([\s\S]*?)<\/div>/) || [])[1] || '').replace(new RegExp('^' + k), '');
+        plans.push({ k, icon: '', title: head, head, pts: itemLinks });
+      }
+    }
+    return Object.assign(base, { plans });
+  }
   const track = item.split('<div class="plans-track">')[1] || '';
   const blocks = track.split(/(?=<div class="plan[ "][^>]*data-i=")/).slice(1);
   const plans = blocks.map((b) => {
-    const k = 'ABCDE'[+((b.match(/data-i="(\d)"/) || [])[1] || 0)];
+    const tag = strip((b.match(/<span class="plan-tag">([\s\S]*?)<\/span>/) || [])[1] || '');
+    const k = tag || 'ABCDEFGHIJ'[+((b.match(/data-i="(\d+)"/) || [])[1] || 0)];
     const titleRaw = (b.match(/<span class="plan-title" hidden>([\s\S]*?)<\/span><div class="plan-head">/) || [])[1] || '';
     let pts = [...b.matchAll(/<div class="pr-name">([\s\S]*?)<\/div>[\s\S]*?<a class="pr-map" href="https:\/\/maps\.google\.com\/maps\?q=([^"]+)"/g)]
       .map((m) => ({ label: strip(m[1]), query: toQuery(m[2]) }));
