@@ -438,7 +438,9 @@
           if (titleEl && src) titleEl.innerHTML = src.innerHTML;
           if (iconEl && panes[cur].dataset.icon) iconEl.textContent = panes[cur].dataset.icon;
           if (planChip) {
-            planChip.textContent = String.fromCharCode(65 + cur);
+            /* 方案標籤有自訂文字（例如「富」「睡」）就用它，沒有才用 A/B/C */
+            var tagEl = panes[cur].querySelector('.plan-tag');
+            planChip.textContent = tagEl ? tagEl.textContent.trim() : String.fromCharCode(65 + cur);
             planChip.classList.toggle('is-alt', cur > 0);
           }
 

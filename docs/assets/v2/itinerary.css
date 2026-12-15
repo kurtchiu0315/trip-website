@@ -562,3 +562,4 @@ html.v2 table.rb td:first-child { padding-left: 10px; }
 /* ---- 睡前確認：每天最後一張，列出隔天前的期限與準備 ---- */
 html.v2 .timeline-item.is-night { background: var(--v2-aqua-soft); }
 html.v2 .tl-kind.night { background: var(--v2-aqua); border-style: solid; }
+html.v2 table.rb tr.rb-sec td { background: var(--v2-paper); font-weight: 700; font-size: 12px; padding: 6px 10px; white-space: normal; border-bottom: var(--v2-line-sm); }
