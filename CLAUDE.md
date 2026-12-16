@@ -85,7 +85,7 @@ docs/<trip>/
 - **Service Worker 全站一支 `docs/sw.js`**：整個網站都要能離線、iOS 也要能加到桌面。範圍是整個網站，快取名稱 `site-v<N>`；
   `PRECACHE` 列出首頁、final、map（含 places.json、routes.json）、checklist、budget、stay 與 `assets/` 的樣式和程式；hero 照片不預先存，看過的才存。
   每一頁的 `<head>` 都載入 `assets/offline.js`（註冊 sw.js、新版接手後自動重新整理一次），並連到根目錄的 `manifest.json` 與 `apple-touch-icon.png`。
-  首頁「📲 存到手機桌面」按鈕：Android Chrome 跳安裝視窗，iOS 只能顯示「分享 → 加入主畫面」的步驟。地圖底圖、Leaflet、Google Maps 離線不能用。**改了頁面就把 `CACHE` +1（目前 `site-v53`）；新增頁面或共用檔要加進 `PRECACHE`**
+  首頁「📲 存到手機桌面」按鈕：Android Chrome 跳安裝視窗，iOS 只能顯示「分享 → 加入主畫面」的步驟。地圖底圖、Leaflet、Google Maps 離線不能用。**改了頁面就把 `CACHE` +1（目前 `site-v54`）；新增頁面或共用檔要加進 `PRECACHE`**
 - 腳本用 `--trip <id>` 指定哪一趟，沒寫就是 `scripts/lib/trip.js` 的 `DEFAULT`（目前 `2027-01`）；
   `data/trips/` 底下有資料夾的才算一趟。`build-places.js` 會把**其他趟的 `places.json` 當座標快取**，同一個地點不必再查
 
@@ -234,7 +234,7 @@ node scripts/fetch-hero-photos.js                # 下載 WANTED 裡 pick 指定
 ### docs/<trip>/map/ 行程地圖
 > 程式在 `docs/assets/map.js`。
 
-- 技術：Leaflet 1.9.4（CDN）+ OpenStreetMap 圖磚，**不需 API key、不需信用卡**
+- 技術：Leaflet 1.9.4（CDN）。**底圖是向量圖**（使用者 2026-12-16：點陣圖在手機上糊）：MapLibre GL JS 5.6.0＋`@maplibre/maplibre-gl-leaflet` 0.1.4（CDN），樣式 OpenFreeMap `https://tiles.openfreemap.org/styles/liberty`（OSM 向量圖磚，免金鑰；和 `remove_ad_joystick` 專案同一套）。`map.js` 的 `initMap()`：函式庫沒載到、沒有 WebGL、或樣式 8 秒內沒載入時退回 OSM 點陣圖磚；MapLibre 圖層要在 `map.whenReady()` 之後才能加。中日文地名用裝置字型畫（`localIdeographFontFamily`）。**不需 API key、不需信用卡**
 - 網址參數 `?day=N` 可直接開啟某一天；彈窗可跳回行程表（`../final/index.html#day-N`）
 - **這趟還沒有任何行程地點時**（規劃初期）：自動打開推薦景點、全觀改看推薦景點的範圍，狀態列寫「這趟還沒排行程」。目前 `data/attractions.json` 是空陣列，推薦景點圖層沒有內容
 

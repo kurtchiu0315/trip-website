@@ -88,10 +88,43 @@
   function initMap() {
     $('map').innerHTML = '';
     map = L.map('map', { zoomControl: true, scrollWheelZoom: true });
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    /* 底圖：優先用向量圖（MapLibre GL＋OpenFreeMap 的 OSM 向量圖磚，免金鑰），任何解析度都銳利；
+       函式庫沒載到、裝置不支援 WebGL、或樣式 8 秒內沒載入時，退回 OSM 點陣圖磚 */
+    var raster = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-    }).addTo(map);
+    });
+    var vector = null;
+    try {
+      if (window.maplibregl && L.maplibreGL) {
+        vector = L.maplibreGL({
+          style: 'https://tiles.openfreemap.org/styles/liberty',
+          /* 中日文地名用裝置上的字型畫（和網站同一套圓體優先），不必下載整套字形 */
+          localIdeographFontFamily: "'Huninn', 'jf-openhuninn', 'PingFang TC', 'Hiragino Maru Gothic ProN', 'Hiragino Sans', 'Noto Sans CJK TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif",
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · <a href="https://openfreemap.org">OpenFreeMap</a>',
+        });
+      }
+    } catch (e) { vector = null; }
+    if (vector) {
+      var useRaster = function () {
+        if (!vector) return;
+        try { map.removeLayer(vector); } catch (e) {}
+        vector = null;
+        raster.addTo(map);
+      };
+      /* MapLibre 的圖層要等地圖有了中心點與縮放才能加（否則會丟「Set map center and zoom first」） */
+      map.whenReady(function () {
+        try {
+          vector.addTo(map);
+          var gl = vector.getMaplibreMap();
+          var ready = false;
+          gl.once('load', function () { ready = true; });
+          setTimeout(function () { if (!ready) useRaster(); }, 8000);
+        } catch (e) { useRaster(); }
+      });
+    } else {
+      raster.addTo(map);
+    }
     // 由下而上：路線 → 推薦景點 → 沒選的彈性方案 → 行程地點（行程地點永遠蓋在最上面）
     routeLayer = L.layerGroup().addTo(map);
     stationLayer = L.layerGroup();   // 上下車站：放大到 12 級以上才加到地圖上
