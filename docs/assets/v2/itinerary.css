@@ -574,4 +574,5 @@ html.v2 .mtabs > input:focus-visible + label { outline: 3px solid var(--v2-coral
 html.v2 .mtab-panel { display: none; flex-basis: 100%; }
 html.v2 .mtabs > input:nth-of-type(1):checked ~ .mtab-panel:nth-of-type(1),
 html.v2 .mtabs > input:nth-of-type(2):checked ~ .mtab-panel:nth-of-type(2),
-html.v2 .mtabs > input:nth-of-type(3):checked ~ .mtab-panel:nth-of-type(3) { display: block; }
+html.v2 .mtabs > input:nth-of-type(3):checked ~ .mtab-panel:nth-of-type(3),
+html.v2 .mtabs > input:nth-of-type(4):checked ~ .mtab-panel:nth-of-type(4) { display: block; }
