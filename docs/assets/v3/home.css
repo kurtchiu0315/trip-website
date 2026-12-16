@@ -133,3 +133,11 @@ html.v3.v3-home .install-btn small { font-size: var(--v3-fs-sm); }
 
 /* 分頁列已經有行程、地圖、清單，預算在「更多」：首頁不再重複放四顆磚塊（少一組要看的東西） */
 html.v3.v3-home .home > .tiles { display: none; }
+
+/* ---- 果凍感 ---- */
+html.v3.v3-home #count { animation: v2-pop .5s var(--v2-bounce) backwards; }
+html.v3.v3-home .v3-primary, html.v3.v3-home .count-go, html.v3.v3-home .v3-fl-sum { transition: transform .25s var(--v2-bounce), box-shadow .25s; }
+html.v3.v3-home .v3-fl-sum:active { transform: scale(.97); }
+html.v3.v3-home .stays .card { transition: transform .25s var(--v2-bounce); animation: v3-rise .45s var(--v2-bounce) .1s backwards; }
+html.v3.v3-home .stays .card h2:active { transform: scale(.97); }
+html.v3.v3-home .stays .card h2 { transition: transform .25s var(--v2-bounce); }

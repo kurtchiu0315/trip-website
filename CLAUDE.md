@@ -85,7 +85,7 @@ docs/<trip>/
 - **Service Worker 全站一支 `docs/sw.js`**：整個網站都要能離線、iOS 也要能加到桌面。範圍是整個網站，快取名稱 `site-v<N>`；
   `PRECACHE` 列出首頁、final、map（含 places.json、routes.json）、checklist、budget、stay 與 `assets/` 的樣式和程式；hero 照片不預先存，看過的才存。
   每一頁的 `<head>` 都載入 `assets/offline.js`（註冊 sw.js、新版接手後自動重新整理一次），並連到根目錄的 `manifest.json` 與 `apple-touch-icon.png`。
-  首頁「📲 存到手機桌面」按鈕：Android Chrome 跳安裝視窗，iOS 只能顯示「分享 → 加入主畫面」的步驟。地圖底圖、Leaflet、Google Maps 離線不能用。**改了頁面就把 `CACHE` +1（目前 `site-v50`）；新增頁面或共用檔要加進 `PRECACHE`**
+  首頁「📲 存到手機桌面」按鈕：Android Chrome 跳安裝視窗，iOS 只能顯示「分享 → 加入主畫面」的步驟。地圖底圖、Leaflet、Google Maps 離線不能用。**改了頁面就把 `CACHE` +1（目前 `site-v51`）；新增頁面或共用檔要加進 `PRECACHE`**
 - 腳本用 `--trip <id>` 指定哪一趟，沒寫就是 `scripts/lib/trip.js` 的 `DEFAULT`（目前 `2027-01`）；
   `data/trips/` 底下有資料夾的才算一趟。`build-places.js` 會把**其他趟的 `places.json` 當座標快取**，同一個地點不必再查
 
@@ -174,7 +174,7 @@ docs/<trip>/
 - `docs/2027-01/index.html` - **v2 首頁**（日系繪本風）：倒數、航班、四個入口、三間住宿卡片、存到手機桌面
 - `docs/<trip>/final/index.html` - **正式行程表**（逐日時間軸）；樣式 `docs/assets/itinerary.css`＋`docs/assets/v2/itinerary.css`、程式 `docs/assets/itinerary.js`＋`docs/assets/v2/itinerary.js`
 - `docs/sw.js` / `docs/manifest.json` / `docs/icon.svg`、`icon-192.png`、`icon-512.png`、`apple-touch-icon.png` / `docs/assets/offline.js` - PWA，整個網站可離線閱讀、可加到手機桌面
-- **v2「可愛版」是預設介面**（使用者 2026-12-11 指定；v3 是 2026-12-15 加的可切換介面，見「v3 介面」）。每一頁都直接是 v2 頁面：`<html class="v2 v2-<頁>" data-theme="light">`、載入 `docs/assets/v2/` 的 `core.css`（色票與固定頂端選單）、`<頁>` 的外觀檔（`itinerary.css/.js`、`map.css`、`pages.css`）、`v2.js`，`<body>` 開頭有 `<nav class="v2-menu">`（首頁、行程、地圖、清單、預算、住宿）。**直接編輯這些頁面，沒有產生器**（原本的 `scripts/build-v2.js` 與 `scripts/v2/home.html` 已移除；舊版介面在 branch `2026-Nov`）。新增頁面時，從現有頁複製 `<head>` 的 v2 連結與選單。新版只用淺色底；舊的共用程式（`itinerary.js`、`budget.js` 等）仍然載入，v2 外觀疊在上面。改了頁面就把 `docs/sw.js` 的 `CACHE` +1。
+- **v2「可愛版」是預設介面**（使用者 2026-12-11 指定；v3 是 2026-12-15 加的可切換介面，見「v3 介面」）。每一頁都直接是 v2 頁面：`<html class="v2 v2-<頁>" data-theme="light">`、載入 `docs/assets/v2/` 的 `core.css`（色票與固定頂端選單）、`<頁>` 的外觀檔（`itinerary.css/.js`、`map.css`、`pages.css`）、`v2.js`，`<body>` 開頭有 `<nav class="v2-menu">`（首頁、行程、地圖、清單、預算、VJW 預填；最後一項是 `stay/` 頁，使用者 2026-12-16 要求改名為「Visit Japan Web 預填資訊」，v3 的「更多」抽屜顯示全名）。**直接編輯這些頁面，沒有產生器**（原本的 `scripts/build-v2.js` 與 `scripts/v2/home.html` 已移除；舊版介面在 branch `2026-Nov`）。新增頁面時，從現有頁複製 `<head>` 的 v2 連結與選單。新版只用淺色底；舊的共用程式（`itinerary.js`、`budget.js` 等）仍然載入，v2 外觀疊在上面。改了頁面就把 `docs/sw.js` 的 `CACHE` +1。
 - `docs/<trip>/map/index.html` - **行程地圖**（Leaflet + OpenStreetMap；程式 `docs/assets/map.js`）
 - `docs/<trip>/map/places.json`、`routes.json` - 地圖資料，**由腳本產生，不要手動編輯**
 - `docs/<trip>/map/spot.html` - 單一景點的建議順路小地圖（目前沒有景點用到，保留共用殼）

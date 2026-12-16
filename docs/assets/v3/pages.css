@@ -189,3 +189,13 @@ html.v3-stay .row.v3-todo .v3-info {
   html.v3-stay .row.v3-todo .v small { display: block !important; }
   html.v3-stay .row.v3-todo .v3-info { display: none; }
 }
+
+/* ---- 果凍感 ---- */
+html.v3-checklist .summary button, html.v3-checklist .item .v3-more, html.v3-checklist .panel-head,
+html.v3-budget .total-row, html.v3-budget .v3-fold-head, html.v3-budget .day-panel .panel-head,
+html.v3-stay button { transition: transform .25s var(--v2-bounce), background-color .2s; }
+html.v3-checklist .summary button:active, html.v3-checklist .panel-head:active,
+html.v3-budget .total-row:active, html.v3-budget .v3-fold-head:active, html.v3-budget .day-panel .panel-head:active { transform: scale(.97); }
+html.v3-checklist .item { animation: v3-rise .4s var(--v2-bounce) backwards; }
+html.v3-budget .day-panel.v3-is-today { animation: v2-pop .5s var(--v2-bounce) backwards; }
+html.v3-stay .row.v3-copied::before { animation: v3-jelly .45s var(--v2-bounce); }

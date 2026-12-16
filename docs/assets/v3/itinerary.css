@@ -313,3 +313,32 @@ html.v3.v3-final .timeline-item.is-move.v3-closed.v3-next > .tl-header > .tl-tit
   html.v3.v3-final .timeline-item.is-move.v3-closed.v3-next > .tl-header { flex: 1 1 100%; }
   html.v3.v3-final .timeline-item.is-move.v3-closed.v3-next > .v3-sum { padding: 0 0 8px 44px; }
 }
+
+/* ---- 果凍感：換天彈一下、卡片依序冒出來、展開時彈開、按下去會縮 ---- */
+html.v3.v3-final .day-nav button { transition: transform .25s var(--v2-bounce); }
+html.v3.v3-final .day-nav button:active { transform: scale(.9); }
+html.v3.v3-final .day-nav button.active { animation: v2-tab .5s var(--v2-bounce); }
+html.v3.v3-final .day-section.active .day-header { animation: v2-pop .45s var(--v2-bounce) backwards; }
+html.v3.v3-final .day-section.active .v3-night-pill { animation: v3-jelly .5s var(--v2-bounce) .1s backwards; }
+html.v3.v3-final .day-section.active .timeline > .timeline-item { animation: v3-rise .45s var(--v2-bounce) backwards; }
+html.v3.v3-final .day-section.active .timeline > .timeline-item:nth-child(1) { animation-delay: .04s; }
+html.v3.v3-final .day-section.active .timeline > .timeline-item:nth-child(2) { animation-delay: .08s; }
+html.v3.v3-final .day-section.active .timeline > .timeline-item:nth-child(3) { animation-delay: .12s; }
+html.v3.v3-final .day-section.active .timeline > .timeline-item:nth-child(4) { animation-delay: .16s; }
+html.v3.v3-final .day-section.active .timeline > .timeline-item:nth-child(5) { animation-delay: .2s; }
+html.v3.v3-final .day-section.active .timeline > .timeline-item:nth-child(6) { animation-delay: .24s; }
+html.v3.v3-final .day-section.active .timeline > .timeline-item:nth-child(n+7) { animation-delay: .28s; }
+html.v3.v3-final .timeline-item > .tl-header { transition: transform .25s var(--v2-bounce); }
+html.v3.v3-final .timeline-item > .tl-header:active { transform: scale(.97); }
+@media screen {
+  html.v3.v3-final .timeline-item:not(.v3-closed):not(.is-collapsed) > :not(.tl-header):not(.v3-sum) { animation: v3-rise .34s var(--v2-bounce); transform-origin: 50% 0; }
+}
+html.v3.v3-final .v3-pill { transition: transform .25s var(--v2-bounce); }
+html.v3.v3-final .v3-chk { transition: transform .25s var(--v2-bounce); }
+html.v3.v3-final .v3-chk:active { transform: scale(.85); }
+html.v3.v3-final .v3-chk[aria-checked="true"] { animation: v3-jelly .45s var(--v2-bounce); }
+html.v3.v3-final .mtabs > label { transition: transform .25s var(--v2-bounce); }
+html.v3.v3-final .mtabs > label:active { transform: scale(.94); }
+html.v3.v3-final .mtabs > input:checked + label { animation: v3-jelly .45s var(--v2-bounce); }
+html.v3.v3-final .v3-night-pill, html.v3.v3-final .v3-dn { transition: transform .25s var(--v2-bounce), box-shadow .25s; }
+/* 「現在」卡不做持續的脈動：一直在動的東西會搶注意力 */

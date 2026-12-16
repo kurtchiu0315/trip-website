@@ -162,3 +162,9 @@ html.v3-map .flex-ctl .flex-toggle { background: #fff; }
 html.v3-map .flex-ctl .flex-toggle[aria-expanded="true"] { background: var(--v2-yellow); }
 @media (max-height: 500px) { html.v3-map .flex-ctl .flex-panel { max-height: 22vh; } }
 html.v3 .leaflet-marker-icon > div:has(> .pin)::after { content: ""; position: absolute; left: -6px; top: -6px; right: -6px; bottom: -6px; }
+
+/* ---- 果凍感 ---- */
+html.v3 .v3-daybar button, html.v3 .v3-layers-btn, html.v3-map .statusbar #locateBtn, html.v3-map .pk { transition: transform .25s var(--v2-bounce), box-shadow .25s, opacity .15s; }
+html.v3 .v3-daybar button:active { transform: scale(.88); }
+html.v3-map .pk.on { animation: v3-jelly .45s var(--v2-bounce); }
+html.v3-map .flex-panel:not([hidden]) { animation: v3-rise .35s var(--v2-bounce); transform-origin: 50% 100%; }

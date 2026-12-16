@@ -202,7 +202,7 @@
   var pageSec = el('div', 'v3-sec');
   pageSec.appendChild(el('h3', 'v3-sec-title', '其他頁面'));
   var pageBody = el('div', 'v3-sec-body');
-  [['budget', '💴', '預算'], ['stay', '🏠', '住宿']].forEach(function (d) {
+  [['budget', '💴', '預算'], ['stay', '🛂', 'Visit Japan Web 預填資訊']].forEach(function (d) {
     if (!links[d[0]]) return;
     var a = el('a', 'v3-btn');
     a.href = links[d[0]];

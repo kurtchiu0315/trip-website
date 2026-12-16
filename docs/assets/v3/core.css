@@ -103,3 +103,19 @@ html.v3 .v3-tab a, html.v3 .v3-sheet a.v3-btn { text-decoration: none; }
 
 /* 分頁列文字不小於 14px */
 html.v3 .v3-tab .v3-lb { font-size: 14px; }
+
+/* ---- 果凍感（和 v2 一樣用 --v2-bounce；prefers-reduced-motion 時由 v2 的規則全部關掉） ---- */
+@keyframes v3-jelly { 0% { transform: scale(.84); } 45% { transform: scale(1.1); } 72% { transform: scale(.97); } 100% { transform: scale(1); } }
+@keyframes v3-jelly-pill { 0% { transform: translateX(-50%) scale(.55, .8); } 45% { transform: translateX(-50%) scale(1.14, 1.06); } 72% { transform: translateX(-50%) scale(.96, 1); } 100% { transform: translateX(-50%) scale(1); } }
+@keyframes v3-rise { 0% { transform: scale(.92); opacity: 0; } 60% { transform: scale(1.02); opacity: 1; } 100% { transform: scale(1); } }
+.v3-tab a, .v3-tab button { transition: transform .25s var(--v2-bounce); }
+.v3-tab a:active, .v3-tab button:active { transform: scale(.86); }
+.v3-tab [aria-current="page"]::before, .v3-tab button[aria-expanded="true"]::before { animation: v3-jelly-pill .55s var(--v2-bounce); }
+.v3-tab [aria-current="page"] .v3-ic, .v3-tab button[aria-expanded="true"] .v3-ic { animation: v3-jelly .6s var(--v2-bounce); }
+.v3-btn { transition: transform .25s var(--v2-bounce), box-shadow .25s; }
+.v3-btn:active { transform: translateY(2px) scale(.97); }
+.v3-sheet { transition: transform .42s var(--v2-bounce), visibility .42s; box-shadow: 0 80px 0 var(--v2-paper); }
+.v3-sheet.is-open .v3-btn, .v3-sheet.is-open .v3-tool-node { animation: v3-rise .45s var(--v2-bounce) backwards; }
+.v3-sheet.is-open .v3-sec:nth-of-type(2) .v3-btn { animation-delay: .05s; }
+.v3-sheet.is-open .v3-sheet-body > .v3-btn { animation-delay: .1s; }
+.v3-toast { transition: opacity .2s, transform .4s var(--v2-bounce); }
