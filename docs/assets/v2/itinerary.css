@@ -589,7 +589,12 @@ html.v2 .day-pick > input:checked + label { background: var(--v2-yellow); box-sh
 html.v2 .day-pick > input:checked + label small { color: var(--v2-ink); }
 html.v2 .day-pick > input:focus-visible + label { outline: 3px solid var(--v2-coral); outline-offset: 2px; }
 html.v2 .day-pick > .dp-note { grid-column: 1 / -1; margin: 2px 0 0; padding: 8px 12px; border-radius: 12px; background: var(--v2-coral-soft); font-size: 14px; font-weight: 700; line-height: 1.5; }
-@media (min-width: 760px) { html.v2 .day-pick { grid-template-columns: repeat(4, 1fr); } }
+html.v2 .day-pick:not(:has(> input:nth-of-type(4))) > label:last-of-type { grid-column: 1 / -1; }
+@media (min-width: 760px) {
+  html.v2 .day-pick { grid-template-columns: repeat(4, 1fr); }
+  html.v2 .day-pick:not(:has(> input:nth-of-type(4))) { grid-template-columns: repeat(3, 1fr); }
+  html.v2 .day-pick:not(:has(> input:nth-of-type(4))) > label:last-of-type { grid-column: auto; }
+}
 html.v2 .container:has(> .day-pick > input:nth-of-type(1):checked) [data-when]:not([data-when*="1"]),
 html.v2 .container:has(> .day-pick > input:nth-of-type(2):checked) [data-when]:not([data-when*="2"]),
 html.v2 .container:has(> .day-pick > input:nth-of-type(3):checked) [data-when]:not([data-when*="3"]),

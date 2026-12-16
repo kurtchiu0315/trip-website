@@ -809,9 +809,9 @@
             </div>
             <div class="tl-detail">
               <ul style="padding-left:1.3em">
-                <li data-when="134"><b>看明天富山的天氣</b>：晴天去雨晴（最早 06:16 的新幹線）、下雪去富山（07:19）、想睡飽就直達溫泉（10:05）。設好鬧鐘。</li>
-                <li data-when="2">明天早上睡飽，選「③ 睡飽直達」，10:05 的新幹線。設好鬧鐘。</li>
-                <li>お花見久兵衛（已訂）：加賀溫泉站的巴士要準備零錢。不去的話先上じゃらん取消（取消 0%）。</li>
+                <li data-when="134"><b>看明天富山的天氣</b>：晴天去雨晴（最早 06:16 的新幹線）、下雪去富山（07:19）、想睡飽就直接去泡湯（10:28 的公車）。設好鬧鐘。</li>
+                <li data-when="2">明天早上睡飽，直接去泡湯，10:28 的公車。設好鬧鐘。</li>
+                <li>七菜（已訂 12:00）：準備毛巾和公車零錢；看雪會不會大到公車停駛。</li>
               </ul>
             </div>
           </div>
@@ -828,7 +828,7 @@
     </section>
 
     <!-- ====== DAY 3 ====== -->
-    <section class="day-section" id="day-3" data-date="2027-01-09" data-scene="amaharashi" data-wx="雨晴海岸|36.8151|137.0418;富山|36.7097|137.2123;山中溫泉|36.2387|136.3695">
+    <section class="day-section" id="day-3" data-date="2027-01-09" data-scene="amaharashi" data-wx="雨晴海岸|36.8151|137.0418;富山|36.7097|137.2123;七菜（湯涌）|36.5045|136.7180">
       <div class="container">
         <div class="day-header">
           <div class="day-badge">
@@ -837,68 +837,49 @@
           </div>
           <div class="day-info">
             <h2>Day 3｜1月9日（六）</h2>
-            <p class="date-str">清晨雨晴海岸（看天氣），お花見久兵衛 包場露天風呂，晚上金澤城夜間開放</p>
+            <p class="date-str">早上三選一，12:00 七菜包場露天，下午東茶屋街、金澤城夜間開放</p>
           </div>
         </div>
         <div class="kind-legend"><span><b style="color:var(--primary)">▌</b>主行程＝已訂或非去不可</span><span><b style="color:var(--on-surface-muted)">┆</b>交通＝移動，不算在行程裡</span><span><b style="color:var(--secondary)">┊</b>彈性＝可左右滑動換方案</span></div>
 
+        <div class="day-pick" role="radiogroup" aria-label="1/9 早上走哪個方案">
+          <input type="radio" name="d3-morning" id="d3w-1" checked><label for="d3w-1"><span class="dp-ico" aria-hidden="true">🌅</span><span class="dp-txt"><b>放晴</b>雨晴海岸看日出<small>06:05 出門</small></span></label>
+          <input type="radio" name="d3-morning" id="d3w-2"><label for="d3w-2"><span class="dp-ico" aria-hidden="true">❄️</span><span class="dp-txt"><b>下雪</b>富山環水公園<small>07:10 出門</small></span></label>
+          <input type="radio" name="d3-morning" id="d3w-3"><label for="d3w-3"><span class="dp-ico" aria-hidden="true">😴</span><span class="dp-txt"><b>想睡飽</b>直接去泡湯<small>10:10 出門</small></span></label>
+        </div>
+
         <div class="timeline">
 
-          <div class="timeline-item is-flex">
+          <div class="timeline-item is-move transport" data-when="1">
             <div class="tl-header">
               <span class="tl-time">06:16</span>
-              <span class="tl-icon">🌅</span>
-              <span class="tl-title">早上三選一｜雨晴海岸／富山環水公園／睡飽直達</span>
-              <span class="tl-kind flex">彈性</span>
+              <span class="tl-icon">🚄</span>
+              <span class="tl-title">新幹線・氷見線｜金澤 06:16 → 高岡 → 雨晴 07:08</span>
+              <span class="tl-kind move">交通</span>
             </div>
             <div class="tl-detail">
-              <p>前一晚看天氣，<b>三選一</b>：先點下面的大分頁，再看裡面的方案。雨晴站走到海邊約 5 分鐘；1/9 日出約 07:04，太陽從立山連峰後面出來約 07:15–07:25（估算）。早餐在車站或便利商店買（訂單不含早餐）。</p>
-            </div>
-            <div class="mtabs">
-              <input type="radio" name="d3-morning" id="d3m-1" checked><label for="d3m-1">① 雨晴海岸<small>天氣好・方案 A–F</small></label>
-              <input type="radio" name="d3-morning" id="d3m-2"><label for="d3m-2">② 富山環水公園<small>下雪・07:19 出發</small></label>
-              <input type="radio" name="d3-morning" id="d3m-3"><label for="d3m-3">③ 睡飽直達<small>10:05 出發</small></label>
-              <div class="mtab-panel">
-                <div class="route-board" role="region" aria-label="雨晴海岸方案總表" tabindex="0">
-                  <table class="rb">
-                    <thead><tr><th>方案</th><th>金澤</th><th>雨晴</th><th>加賀溫泉</th><th>進館約</th></tr></thead>
-                    <tbody><tr class="rb-sun"><td><span class="rb-tag">A</span></td><td>06:16</td><td>07:08–07:35<small>停 27 分</small></td><td>09:23</td><td><b>11:10</b><small>🚌 10:30</small></td></tr><tr class="rb-sun"><td><span class="rb-tag">B</span></td><td>06:16</td><td>07:08–08:31<small>停 1 時 23 分</small></td><td>10:23</td><td><b>11:10</b><small>🚌 10:30</small></td></tr><tr class="rb-"><td><span class="rb-tag">C</span></td><td>06:51</td><td>08:01–08:31<small>停 30 分</small></td><td>10:23</td><td><b>11:10</b><small>🚌 10:30</small></td></tr><tr class="rb-taxi"><td><span class="rb-tag">D</span></td><td>06:51</td><td>08:01–09:03<small>停 1 時 02 分</small></td><td>10:23</td><td><b>11:10</b><small>🚌 10:30</small></td></tr><tr class="rb-taxi"><td><span class="rb-tag">E</span></td><td>07:19</td><td>08:28–09:03<small>停 35 分</small></td><td>10:23</td><td><b>11:10</b><small>🚌 10:30</small></td></tr><tr class="rb-warn"><td><span class="rb-tag">F</span></td><td>07:47</td><td>09:02–09:38<small>停 36 分</small></td><td>11:23</td><td><b>12:15</b><small>🚌 11:35</small></td></tr></tbody>
-                  </table>
-                </div>
-                <p class="rb-legend"><span class="rb-key rb-sun">日出</span><span class="rb-key rb-taxi">回程計程車</span><span class="rb-key rb-warn">沒有備案</span>新幹線都坐自由席（周遊券）；下面左右滑動看每個方案的每一段車。</p>
-                <div class="plans" data-plans>
-                  <div class="plans-nav"><span class="plans-hint">方案</span><button type="button" class="plan-arrow" data-dir="-1" aria-label="上一個方案">‹</button><div class="plan-dots"><button type="button" class="plan-dot active" data-i="0" aria-label="方案 A">A</button><button type="button" class="plan-dot" data-i="1" aria-label="方案 B">B</button><button type="button" class="plan-dot" data-i="2" aria-label="方案 C">C</button><button type="button" class="plan-dot" data-i="3" aria-label="方案 D">D</button><button type="button" class="plan-dot" data-i="4" aria-label="方案 E">E</button><button type="button" class="plan-dot" data-i="5" aria-label="方案 F">F</button></div><button type="button" class="plan-arrow" data-dir="1" aria-label="下一個方案">›</button></div>
-                  <div class="plans-viewport">
-                    <div class="plans-track">
-                      <div class="plan is-active" data-i="0" role="tabpanel" aria-label="方案 A"><div class="plan-head"><span class="plan-tag">A</span>06:16 出發・看日出・雨晴停留 27 分</div><div class="plan-body"><div class="tl-detail"><ol class="rb-legs"><li>06:16→06:29 新幹線はくたか 552 號 金澤 → 新高岡</li><li>06:36→06:39 JR 城端線 新高岡 → 高岡</li><li>06:48→07:08 JR 氷見線 高岡 → 雨晴</li><li>07:08–07:35 雨晴海岸（日出約 07:04）</li><li>07:35→07:57 JR 氷見線 雨晴 → 高岡</li><li>08:02→08:06 JR 城端線 高岡 → 新高岡</li><li>08:49→09:23 新幹線つるぎ 13 號 新高岡 → 加賀溫泉（直達，不用換車）</li><li>10:30→11:07 巴士 加賀溫泉站 → 高瀬大橋，走 3 分鐘進館（約 11:10）</li></ol><p class="rb-note">趕不上 10:30：11:05→11:36 巴士到山中溫泉，走 23 分鐘（約 12:00 進館）；最後底線 11:35→12:12 到高瀬大橋（約 12:15 進館）。</p></div></div></div>
-                      <div class="plan" data-i="1" role="tabpanel" aria-label="方案 B"><div class="plan-head"><span class="plan-tag">B</span>06:16 出發・看日出・雨晴停留 1 時 23 分</div><div class="plan-body"><div class="tl-detail"><ol class="rb-legs"><li>06:16→06:29 新幹線はくたか 552 號 金澤 → 新高岡</li><li>06:36→06:39 JR 城端線 新高岡 → 高岡</li><li>06:48→07:08 JR 氷見線 高岡 → 雨晴</li><li>07:08–08:31 雨晴海岸</li><li>08:31→08:59 JR 氷見線 雨晴 → 高岡</li><li>09:03→09:06 JR 城端線 高岡 → 新高岡</li><li>09:49→10:23 新幹線つるぎ 17 號 新高岡 → 加賀溫泉（直達，不用換車）</li><li>10:30→11:07 巴士 加賀溫泉站 → 高瀬大橋，走 3 分鐘進館（約 11:10）（只有 7 分鐘轉車）</li></ol><p class="rb-note">趕不上 10:30：11:05→11:36 巴士到山中溫泉，走 23 分鐘（約 12:00 進館）；最後底線 11:35→12:12 到高瀬大橋（約 12:15 進館）。</p></div></div></div>
-                      <div class="plan" data-i="2" role="tabpanel" aria-label="方案 C"><div class="plan-head"><span class="plan-tag">C</span>06:51 出發・雨晴停留 30 分</div><div class="plan-body"><div class="tl-detail"><ol class="rb-legs"><li>06:51→07:04 新幹線つるぎ 60 號 金澤 → 新高岡</li><li>07:25→07:29 JR 城端線 新高岡 → 高岡</li><li>07:40→08:01 JR 氷見線 高岡 → 雨晴</li><li>08:01–08:31 雨晴海岸</li><li>08:31→08:59 JR 氷見線 雨晴 → 高岡</li><li>09:03→09:06 JR 城端線 高岡 → 新高岡</li><li>09:49→10:23 新幹線つるぎ 17 號 新高岡 → 加賀溫泉（直達，不用換車）</li><li>10:30→11:07 巴士 加賀溫泉站 → 高瀬大橋，走 3 分鐘進館（約 11:10）（只有 7 分鐘轉車）</li></ol><p class="rb-note">趕不上 10:30：11:05→11:36 巴士到山中溫泉，走 23 分鐘（約 12:00 進館）；最後底線 11:35→12:12 到高瀬大橋（約 12:15 進館）。</p></div></div></div>
-                      <div class="plan" data-i="3" role="tabpanel" aria-label="方案 D"><div class="plan-head"><span class="plan-tag">D</span>06:51 出發・雨晴停留 1 時 02 分・回程計程車</div><div class="plan-body"><div class="tl-detail"><ol class="rb-legs"><li>06:51→07:04 新幹線つるぎ 60 號 金澤 → 新高岡</li><li>07:25→07:29 JR 城端線 新高岡 → 高岡</li><li>07:40→08:01 JR 氷見線 高岡 → 雨晴</li><li>08:01–09:03 雨晴海岸</li><li>09:03→09:25 JR 氷見線 雨晴 → 高岡</li><li>計程車 高岡站南口 → 新高岡站，約 09:30→09:38（約 1.8 公里、約 ¥1,000，估算）</li><li>09:49→10:23 新幹線つるぎ 17 號 新高岡 → 加賀溫泉（直達，不用換車）</li><li>10:30→11:07 巴士 加賀溫泉站 → 高瀬大橋，走 3 分鐘進館（約 11:10）（只有 7 分鐘轉車）</li><li>計程車失敗：高岡 10:13 城端線，接方案 F 的後半段，約 12:15 進館</li></ol><p class="rb-note">趕不上 10:30：11:05→11:36 巴士到山中溫泉，走 23 分鐘（約 12:00 進館）；最後底線 11:35→12:12 到高瀬大橋（約 12:15 進館）。</p></div></div></div>
-                      <div class="plan" data-i="4" role="tabpanel" aria-label="方案 E"><div class="plan-head"><span class="plan-tag">E</span>07:19 出發・雨晴停留 35 分・回程計程車</div><div class="plan-body"><div class="tl-detail"><ol class="rb-legs"><li>07:19→07:33 新幹線はくたか 554 號 金澤 → 新高岡</li><li>07:50→07:53 JR 城端線 新高岡 → 高岡</li><li>08:07→08:28 JR 氷見線 高岡 → 雨晴</li><li>08:28–09:03 雨晴海岸</li><li>09:03→09:25 JR 氷見線 雨晴 → 高岡</li><li>計程車 高岡站南口 → 新高岡站，約 09:30→09:38（約 1.8 公里、約 ¥1,000，估算）</li><li>09:49→10:23 新幹線つるぎ 17 號 新高岡 → 加賀溫泉（直達，不用換車）</li><li>10:30→11:07 巴士 加賀溫泉站 → 高瀬大橋，走 3 分鐘進館（約 11:10）（只有 7 分鐘轉車）</li><li>計程車失敗：高岡 10:13 城端線，接方案 F 的後半段，約 12:15 進館</li></ol><p class="rb-note">趕不上 10:30：11:05→11:36 巴士到山中溫泉，走 23 分鐘（約 12:00 進館）；最後底線 11:35→12:12 到高瀬大橋（約 12:15 進館）。</p></div></div></div>
-                      <div class="plan" data-i="5" role="tabpanel" aria-label="方案 F"><div class="plan-head"><span class="plan-tag">F</span>雨晴 09:38 才離開・沒有備案</div><div class="plan-body"><div class="tl-detail"><ol class="rb-legs"><li>07:47→08:01 新幹線つるぎ 62 號 金澤 → 新高岡（也可搭 06:51、07:19）</li><li>08:13→約 08:16 JR 城端線 新高岡 → 高岡</li><li>08:43→09:02 JR 氷見線 高岡 → 雨晴</li><li>09:02–09:38 雨晴海岸</li><li>09:38→10:00 JR 氷見線 雨晴 → 高岡</li><li>10:13→10:16 JR 城端線 高岡 → 新高岡</li><li>10:47→11:01 新幹線はくたか 553 號 新高岡 → 金澤（13 號月台）</li><li>11:05→11:23 新幹線つるぎ 19 號 金澤（14 號月台）→ 加賀溫泉，轉車 4 分鐘</li><li>11:35→12:12 巴士 加賀溫泉站 → 高瀬大橋，走 3 分鐘進館（約 12:15）</li><li>錯過 11:35 的巴士就趕不上露天風呂：加賀溫泉站搭計程車約 20–25 分鐘、約 ¥4,000–5,000（估算），或打電話給館方 0761-78-1301</li></ol></div></div></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="mtab-panel" data-k="富" data-title="② 富山環水公園（下雪）" data-q="富岩運河環水公園 富山市" data-label="富岩運河環水公園">
-                <div class="tl-detail"><p><b>下雪不去雨晴，改去富山看雪景。</b>公園約 1.5 小時。</p></div>
-                <div class="plans" data-plans>
-                  <div class="plans-nav"><span class="plans-hint">方案</span><button type="button" class="plan-arrow" data-dir="-1" aria-label="上一個方案">‹</button><div class="plan-dots"><button type="button" class="plan-dot active" data-i="0" aria-label="方案 A">A</button><button type="button" class="plan-dot" data-i="1" aria-label="方案 B">B</button></div><button type="button" class="plan-arrow" data-dir="1" aria-label="下一個方案">›</button></div>
-                  <div class="plans-viewport">
-                    <div class="plans-track">
-                      <div class="plan is-active" data-i="0" role="tabpanel" aria-label="方案 A"><div class="plan-head"><span class="plan-tag">A</span>09:40 つるぎ 17 號直達加賀溫泉</div><div class="plan-body"><div class="tl-detail"><ol class="rb-legs"><li>07:19→07:42 新幹線はくたか 554 號 金澤 → 富山（自由席；かがやき號全車指定席，周遊券不能搭）</li><li>07:42→約 07:55 富山站北口走到富岩運河環水公園（約 10 分鐘，估算）</li><li>07:55–09:25 環水公園雪景、天門橋；園內星巴克 8:00 開（8:00–22:30，可能變動）</li><li><b>09:25 一定要往回走</b></li><li>09:40→10:23 新幹線つるぎ 17 號 富山 → 加賀溫泉（直達，不用換車）</li><li>10:30→11:07 巴士 加賀溫泉站 → 高瀬大橋，走 3 分鐘進館（約 11:10）；只有 7 分鐘轉車，趕不上就搭 11:05（到山中溫泉，走 23 分鐘，約 12:00 進館）或 11:35</li></ol></div></div></div>
-                      <div class="plan" data-i="1" role="tabpanel" aria-label="方案 B"><div class="plan-head"><span class="plan-tag">B</span>遲到：錯過 09:40，經金澤轉車</div><div class="plan-body"><div class="tl-detail"><ol class="rb-legs"><li>錯過 09:40 的つるぎ 17 號（下一班要 10:38）</li><li>10:38→11:01 新幹線はくたか 553 號 富山 → 金澤（13 號月台）</li><li>11:05→11:23 新幹線つるぎ 19 號 金澤（14 號月台）→ 加賀溫泉，<b>轉車只有 4 分鐘</b></li><li>11:35→12:12 巴士 加賀溫泉站 → 高瀬大橋，走 3 分鐘進館（約 12:15）</li></ol><p class="rb-note">09:49 的かがやき 523 號是全車指定席，周遊券不能直接搭，到金澤還要轉 IR 石川鐵道，一樣只能接 11:35 的巴士，不划算。11:35 也趕不上：先上じゃらん取消（0%），或打電話 0761-78-1301。</p></div></div></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="mtab-panel" data-k="睡" data-title="③ 睡飽直達溫泉">
-                <div class="tl-detail"><p><b>不去雨晴，睡飽再出門。</b></p><ol class="rb-legs"><li>10:05→10:23 新幹線つるぎ 17 號 金澤 → 加賀溫泉</li><li>10:30→11:07 巴士 加賀溫泉站 → 高瀬大橋，走 3 分鐘進館（約 11:10）（只有 7 分鐘轉車）</li></ol><p class="rb-note">趕不上 10:30：11:05 到山中溫泉（約 12:00 進館），或 11:35 到高瀬大橋（約 12:15 進館）。</p></div>
-              </div>
+              <p>導遊型交通指引：</p>
+              <ol>
+                <li>06:05 從飯店出門。新幹線はくたか 552 號 06:16 → 新高岡 06:29。</li>
+                <li>城端線 06:36 → 高岡 06:39。</li>
+                <li>氷見線 06:48 → 雨晴 07:08，走到海邊約 5 分鐘。</li>
+                <li>全程周遊券，新幹線坐自由席。</li>
+              </ol>
             </div>
             <div class="tl-tips">
-              <div class="tip info"><span class="tip-ico">💡</span><span class="tip-body"><b>三連休第一天</b><br>1/9（六）到 1/11（一）是日本三連休，1/11 是成人之日。</span></div>
-              <div class="tip warn"><span class="tip-ico">⚠️</span><span class="tip-body"><b>三選一，互斥</b><br>前一晚看天氣：晴天 ① 雨晴；下雪 ② 富山；想睡飽 ③ 直達溫泉。1/8 已經去過雨晴就選 ③。</span></div>
+              <div class="tip near"><span class="tip-ico">⏰</span><span class="tip-body"><b>想晚 35 分鐘出門</b><br>金澤 06:51 → 新高岡 07:04，城端線 07:25，氷見線 07:40 → 雨晴 08:01。看不到日出，在海邊約 30 分鐘。</span></div>
+            </div>
+          </div>
+
+          <div class="timeline-item is-main" data-when="1">
+            <div class="tl-header">
+              <span class="tl-time">07:08</span>
+              <span class="tl-icon">🌊</span>
+              <span class="tl-title">雨晴海岸，日出和立山</span>
+              <span class="tl-kind main">主行程</span>
+            </div>
+            <div class="tl-detail">
+              <p>日出約 07:04，太陽從立山後面出來約 07:15–07:25（估算）。停留約 1 小時 20 分。</p>
             </div>
             <a class="map-link" href="https://maps.google.com/maps?q=雨晴海岸" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
@@ -906,142 +887,156 @@
             </a>
           </div>
 
-          <div class="timeline-item is-move transport">
+          <div class="timeline-item is-move transport" data-when="1">
             <div class="tl-header">
-              <span class="tl-time">10:30</span>
-              <span class="tl-icon">🚌</span>
-              <span class="tl-title">路線巴士｜加賀溫泉站 10:30 → 高瀬大橋 11:07</span>
-              <span class="tl-kind move">交通</span>
-            </div>
-            <div class="tl-detail">
-              <p>導遊型交通指引：</p>
-              <ol>
-                <li>北鐵加賀巴士溫泉山中線（往栢野），加賀溫泉站 2 號乘車處；車站走到站牌約 4 分鐘。高瀬大橋車資約 ¥530，下車付款。</li>
-                <li>高瀬大橋走到お花見久兵衛約 3 分鐘（220 公尺）。</li>
-                <li>備案：11:05 → 11:36 山中溫泉（只到山中溫泉站，走 23 分鐘、1.6 公里）；<b>最後底線 11:35 → 12:12 高瀬大橋</b>。</li>
-                <li><b>付款方式</b>：可付現金（帶零錢）；也可用信用卡或簽帳卡觸碰付款，接受 Visa、JCB、American Express、Diners Club、Discover、銀聯，<b>不接受 Mastercard</b>；北鐵自家的 ICa 卡可用。<b>Suica、ICOCA 等交通系 IC 卡不能用</b>。</li>
-              </ol>
-            </div>
-            <div class="tl-tips">
-              <div class="tip warn"><span class="tip-ico">⚠️</span><span class="tip-body"><b>付現金，Suica 不能用</b><br>下車付款，先準備零錢；也可以用信用卡觸碰付款（Mastercard 不行）。</span></div>
-            </div>
-            <a class="map-link" href="https://maps.google.com/maps?q=加賀温泉駅" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-              加賀溫泉站
-            </a>
-          </div>
-
-          <div class="timeline-item is-main">
-            <div class="tl-header">
-              <span class="tl-time">11:10</span>
-              <span class="tl-icon">♨️</span>
-              <span class="tl-title">お花見久兵衛｜日歸溫泉＋文化體驗</span>
-              <span class="tl-kind main">主行程</span>
-            </div>
-            <div class="tl-detail">
-              <p><b>已預約</b>（じゃらん，2 位）。館內 11:00–18:30 可以使用：大浴場、手烤仙貝、烤糰子、自己點抹茶、免費地酒吧（4 種）、漫畫區、桌球、零食區（都是自助）。毛巾、備品都有，空手去就好。</p>
-              <ul style="padding-left:1.3em">
-                <li>費用每人 ¥2,800（2 人 ¥5,600），另付入湯稅每人 ¥50；現場付款，可付現金、刷卡，也可用 PayPay、Suica、ICOCA。</li>
-                <li>取消：當天取消與未通知取消都是 0%。來不及時先上じゃらん取消，按不下去就打電話 0761-78-1301。</li>
-                <li>另付：貸切三溫暖 50 分鐘 ¥3,300（選配）。</li>
-              </ul>
-            </div>
-            <div class="tl-tips">
-              <div class="tip book"><span class="tip-ico">📌</span><span class="tip-body"><b>午餐</b><br>不另外吃午餐，路上買便利商店的食物帶過去。</span></div>
-            </div>
-            <a class="map-link" href="https://maps.google.com/maps?q=お花見久兵衛+山中温泉" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-              お花見久兵衛
-            </a>
-          </div>
-
-          <div class="timeline-item is-main">
-            <div class="tl-header">
-              <span class="tl-time">13:30</span>
-              <span class="tl-icon">🛁</span>
-              <span class="tl-title">包場露天風呂（雙人）13:30–14:30</span>
-              <span class="tl-kind main">主行程</span>
-            </div>
-            <div class="tl-detail">
-              <p>只能 13:30 開始用 60 分鐘，其他時間不能用。泡完繼續在館內休息到傍晚。</p>
-            </div>
-          </div>
-
-          <div class="timeline-item is-flex">
-            <div class="tl-header">
-              <span class="tl-time">17:00</span>
-              <span class="tl-icon">🚌</span>
-              <span class="tl-title">回程｜溫泉館 → 加賀溫泉站 → 金澤（3 個方案）</span>
-              <span class="tl-kind flex">彈性</span><span class="tl-plan" aria-hidden="true">A</span>
-            </div>
-            <div class="tl-detail">
-              <p>每一班巴士都提早 10 分鐘到站牌等車。巴士付款方式見 10:30 那張卡。</p>
-              <div class="route-board" role="region" aria-label="1/9 回程總表" tabindex="0">
-                <table class="rb">
-                  <thead><tr><th>方案</th><th>離館</th><th>巴士</th><th>到金澤</th></tr></thead>
-                  <tbody><tr class="rb-"><td><span class="rb-tag">A</span></td><td>16:47<small>高瀬大橋 走 3 分</small></td><td>17:00<small>加賀溫泉 17:47</small></td><td><b>18:35</b><small>つるぎ 34</small></td></tr><tr class="rb-skip"><td><span class="rb-tag">B</span></td><td>15:17<small>山中溫泉 走 23 分</small></td><td>15:50<small>加賀溫泉 16:27</small></td><td><b>17:36</b><small>つるぎ 30</small></td></tr><tr class="rb-warn"><td><span class="rb-tag">C</span></td><td>17:02<small>山中溫泉 走 23 分</small></td><td>17:35<small>加賀溫泉 18:12</small></td><td><b>18:35</b><small>或 19:36</small></td></tr></tbody>
-                </table>
-              </div>
-            </div>
-            <div class="plans" data-plans>
-              <div class="plans-nav"><span class="plans-hint">方案</span><button type="button" class="plan-arrow" data-dir="-1" aria-label="上一個方案">‹</button><div class="plan-dots"><button type="button" class="plan-dot active" data-i="0" aria-label="方案 A">A</button><button type="button" class="plan-dot" data-i="1" aria-label="方案 B">B</button><button type="button" class="plan-dot" data-i="2" aria-label="方案 C">C</button></div><button type="button" class="plan-arrow" data-dir="1" aria-label="下一個方案">›</button></div>
-              <div class="plans-viewport">
-                <div class="plans-track">
-                  <div class="plan is-active" data-i="0" data-icon="🚌" role="tabpanel" aria-label="方案 A"><span class="plan-title" hidden>回程｜方案 A</span><div class="plan-head"><span class="plan-tag">A</span>16:47 離館・高瀬大橋 17:00（優先）</div><div class="plan-body"><div class="tl-detail"><ol class="rb-legs"><li>16:47 離館，走 3 分鐘到高瀬大橋（16:50 到站牌，提早 10 分鐘等車）</li><li>17:00→17:41 巴士 高瀬大橋 → 加賀溫泉站，走 4 分鐘到車站（17:47）</li><li>18:17→18:35 新幹線つるぎ 34 號 加賀溫泉 → 金澤</li></ol><p class="rb-note">下午從高瀬大橋只有這一班。</p></div></div></div>
-                  <div class="plan" data-i="1" data-icon="🌤️" role="tabpanel" aria-label="方案 B"><span class="plan-title" hidden>回程｜方案 B</span><div class="plan-head"><span class="plan-tag">B</span>15:17 離館・山中溫泉 15:50（早走）</div><div class="plan-body"><div class="tl-detail"><ol class="rb-legs"><li>15:17 離館，走 23 分鐘到山中溫泉（15:40 到站牌）</li><li>15:50→16:23 巴士 山中溫泉 → 加賀溫泉站（16:27 到車站）</li><li>17:18→17:36 新幹線つるぎ 30 號 加賀溫泉 → 金澤（在車站等約 50 分）</li></ol><p class="rb-note">天還亮的時候走。</p></div></div></div>
-                  <div class="plan" data-i="2" data-icon="⚠️" role="tabpanel" aria-label="方案 C"><span class="plan-title" hidden>回程｜方案 C</span><div class="plan-head"><span class="plan-tag">C</span>17:02 離館・山中溫泉 17:35（最晚）</div><div class="plan-body"><div class="tl-detail"><ol class="rb-legs"><li>17:02 離館，走 23 分鐘到山中溫泉（17:25 到站牌，天已黑）</li><li>17:35→18:08 巴士 山中溫泉 → 加賀溫泉站（18:12 到車站）</li><li>18:17→18:35 新幹線つるぎ 34 號，轉車只有 5 分</li><li>趕不上就搭 19:17→19:36 新幹線つるぎ 38 號</li></ol><p class="rb-note">要走夜路、轉車很趕，只在錯過 A 時用。</p></div></div></div>
-                </div>
-              </div>
-            </div>
-            <div class="tl-tips">
-              <div class="tip warn"><span class="tip-ico">⚠️</span><span class="tip-body"><b>暴風雪</b><br>暴風雪時改留在金澤。</span></div>
-            </div>
-            <a class="map-link" href="https://maps.google.com/maps?q=加賀温泉駅" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-              加賀溫泉站
-            </a>
-          </div>
-
-          <div class="timeline-item is-move transport">
-            <div class="tl-header">
-              <span class="tl-time">18:17</span>
+              <span class="tl-time">08:31</span>
               <span class="tl-icon">🚄</span>
-              <span class="tl-title">新幹線つるぎ 34 號｜加賀溫泉 18:17 → 金澤 18:35（周遊券自由席）</span>
+              <span class="tl-title">氷見線・新幹線｜雨晴 08:31 → 新高岡 → 金澤 09:32</span>
               <span class="tl-kind move">交通</span>
             </div>
             <div class="tl-detail">
               <p>導遊型交通指引：</p>
               <ol>
-                <li>周遊券可搭的自由席：17:18 つるぎ 30 號（17:36 到金澤）、18:17 つるぎ 34 號（18:35 到金澤）；兩班之間沒有其他新幹線。15:40 かがやき 510 號是全車指定席，不能直接搭。</li>
-                <li>回到金澤約 18:35（搭 15:50 巴士則是 17:36）。</li>
+                <li>氷見線 08:31 → 高岡 08:59。</li>
+                <li>城端線 09:03 → 新高岡 09:06。</li>
+                <li>新幹線はくたか 551 號 09:18 → 金澤 09:32，自由席。</li>
+                <li>在金澤站吃早餐，10:20 前到東口 6 號站牌。</li>
               </ol>
             </div>
-            <a class="map-link" href="https://maps.google.com/maps?q=金沢駅" target="_blank" rel="noopener">
+            <div class="tl-tips">
+              <div class="tip warn"><span class="tip-ico">⚠️</span><span class="tip-body"><b>一定要搭 08:31</b><br>搭下一班就趕不上 10:28 的公車和 12:00 的泡湯。</span></div>
+            </div>
+          </div>
+
+          <div class="timeline-item is-move transport" data-when="2">
+            <div class="tl-header">
+              <span class="tl-time">07:19</span>
+              <span class="tl-icon">🚄</span>
+              <span class="tl-title">新幹線｜金澤 07:19 → 富山 07:42</span>
+              <span class="tl-kind move">交通</span>
+            </div>
+            <div class="tl-detail">
+              <p>導遊型交通指引：</p>
+              <ol>
+                <li>07:10 從飯店出門。はくたか 554 號，周遊券自由席。</li>
+                <li>從富山站北口走約 10 分鐘。</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="timeline-item is-main" data-when="2">
+            <div class="tl-header">
+              <span class="tl-time">07:55</span>
+              <span class="tl-icon">🌉</span>
+              <span class="tl-title">富岩運河環水公園雪景、星巴克</span>
+              <span class="tl-kind main">主行程</span>
+            </div>
+            <div class="tl-detail">
+              <p>星巴克 8:00 開。09:25 往車站走。</p>
+            </div>
+            <a class="map-link" href="https://maps.google.com/maps?q=富岩運河環水公園 富山市" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-              JR 金澤站
+              富岩運河環水公園
             </a>
           </div>
 
-          <div class="timeline-item is-flex is-suggest">
+          <div class="timeline-item is-move transport" data-when="2">
             <div class="tl-header">
-              <span class="tl-time">19:15</span>
-              <span class="tl-icon">🥘</span>
-              <span class="tl-title">晚餐｜金澤（店家未定）</span>
-              <span class="tl-kind flex">彈性</span><span class="tl-plan" aria-hidden="true">A</span>
+              <span class="tl-time">09:40</span>
+              <span class="tl-icon">🚄</span>
+              <span class="tl-title">新幹線｜富山 09:40 → 金澤 10:03</span>
+              <span class="tl-kind move">交通</span>
             </div>
-            <div class="plans" data-plans>
-              <div class="plans-nav"><span class="plans-hint">方案</span><button type="button" class="plan-arrow" data-dir="-1" aria-label="上一個方案">‹</button><div class="plan-dots"><button type="button" class="plan-dot active" data-i="0" aria-label="方案 A">A</button></div><button type="button" class="plan-arrow" data-dir="1" aria-label="下一個方案">›</button></div>
-              <div class="plans-viewport">
-                <div class="plans-track">
-                  <div class="plan is-active" data-i="0" data-icon="🥘" role="tabpanel" aria-label="首選"><span class="plan-title" hidden>晚餐｜金澤（店家未定）</span><div class="plan-head"><span class="plan-tag">A</span>金澤站一帶</div><div class="plan-body"><div class="tl-detail"><p>18:35 回到金澤，在車站一帶吃，再去金澤城夜間開放（最後入場 20:45）。鄉土料理可以選治部煮、能登牛。</p></div></div></div>
-                </div>
-              </div>
+            <div class="tl-detail">
+              <p>導遊型交通指引：</p>
+              <ol>
+                <li>つるぎ 17 號，周遊券自由席。</li>
+                <li>直接到金澤站東口 6 號站牌。</li>
+              </ol>
             </div>
+            <div class="tl-tips">
+              <div class="tip warn"><span class="tip-ico">⚠️</span><span class="tip-body"><b>一定要搭 09:40</b><br>搭下一班就趕不上 10:28 的公車。</span></div>
+            </div>
+          </div>
+
+          <div class="timeline-item is-move transport">
+            <div class="tl-header">
+              <span class="tl-time">10:28</span>
+              <span class="tl-icon">🚌</span>
+              <span class="tl-title">北鐵 12 湯涌線｜金澤站東口 10:28 → 東荒屋 11:02</span>
+              <span class="tl-kind move">交通</span>
+            </div>
+            <div class="tl-detail">
+              <p>導遊型交通指引：</p>
+              <ol>
+                <li>東口 6 號乘車處，往湯涌溫泉，10:20 前到。¥460，付現金。</li>
+                <li>東荒屋下車，走約 8 分鐘到七菜。</li>
+              </ol>
+            </div>
+            <div class="tl-tips">
+              <div class="tip warn"><span class="tip-ico">⚠️</span><span class="tip-body"><b>一定要搭 10:28</b><br>下一班 12:28，13:07 才到，泡湯就過了。</span></div>
+            </div>
+          </div>
+
+          <div class="timeline-item is-main">
+            <div class="tl-header">
+              <span class="tl-time">12:00</span>
+              <span class="tl-icon">♨️</span>
+              <span class="tl-title">七菜 包場露天（岩造り）12:00–12:50</span>
+              <span class="tl-kind main">主行程</span>
+            </div>
+            <div class="tl-detail">
+              <p>已訂（2 位）。天然岩石浴池，源泉直接流放，水偏熱、鹽分高。一組約 ¥4,400，入湯稅每人 ¥100。</p>
+            </div>
+            <div class="tl-tips">
+              <div class="tip info"><span class="tip-ico">🧺</span><span class="tip-body"><b>帶毛巾</b><br>洗髮精、沐浴乳有附；毛巾要租（大 ¥440、小 ¥220）。</span></div>
+              <div class="tip warn"><span class="tip-ico">⚠️</span><span class="tip-body"><b>大雪公車可能停駛</b><br>前一晚看預報，雪很大就先聯絡七菜。附近沒什麼店，先在金澤站買點吃的。</span></div>
+            </div>
+            <a class="map-link" href="https://maps.google.com/maps?q=石川県金沢市七曲町ハ132-1" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              Onsen &amp; Garden 七菜
+            </a>
+          </div>
+
+          <div class="timeline-item is-move transport">
+            <div class="tl-header">
+              <span class="tl-time">13:37</span>
+              <span class="tl-icon">🚌</span>
+              <span class="tl-title">北鐵 12 湯涌線｜東荒屋 13:37 → 橋場町 14:05</span>
+              <span class="tl-kind move">交通</span>
+            </div>
+            <div class="tl-detail">
+              <p>導遊型交通指引：</p>
+              <ol>
+                <li>13:25 前往站牌走。往金澤站，¥460，付現金。</li>
+                <li>橋場町下車，走到東茶屋街約 5 分鐘（估算）。</li>
+                <li>想先回飯店，就坐到金澤站 14:24。</li>
+              </ol>
+            </div>
+            <div class="tl-tips">
+              <div class="tip warn"><span class="tip-ico">⚠️</span><span class="tip-body"><b>一定要搭 13:37</b><br>下一班是 15:37。</span></div>
+            </div>
+          </div>
+
+          <div class="timeline-item is-main">
+            <div class="tl-header">
+              <span class="tl-time">14:10</span>
+              <span class="tl-icon">🏮</span>
+              <span class="tl-title">東茶屋街、主計町</span>
+              <span class="tl-kind main">主行程</span>
+            </div>
+            <div class="tl-detail">
+              <p>吃點東西、逛老街和金箔店，店家多半 17:00 前後關。1/8 逛過的話，改坐到兼六園下（14:03）去金澤 21 世紀美術館，週六開到 20:00。</p>
+            </div>
+            <a class="map-link" href="https://maps.google.com/maps?q=東茶屋街" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              東茶屋街
+            </a>
           </div>
 
           <div class="timeline-item is-flex">
             <div class="tl-header">
-              <span class="tl-time">20:15</span>
+              <span class="tl-time">17:15</span>
               <span class="tl-icon">🏯</span>
               <span class="tl-title">金澤城公園 夜間開放</span>
               <span class="tl-kind flex">彈性</span><span class="tl-plan" aria-hidden="true">A</span>
@@ -1050,7 +1045,7 @@
               <div class="plans-nav"><span class="plans-hint">方案</span><button type="button" class="plan-arrow" data-dir="-1" aria-label="上一個方案">‹</button><div class="plan-dots"><button type="button" class="plan-dot active" data-i="0" aria-label="方案 A">A</button></div><button type="button" class="plan-arrow" data-dir="1" aria-label="下一個方案">›</button></div>
               <div class="plans-viewport">
                 <div class="plans-track">
-                  <div class="plan is-active" data-i="0" data-icon="🏯" role="tabpanel" aria-label="首選"><span class="plan-title" hidden>金澤城公園 夜間開放</span><div class="plan-head"><span class="plan-tag">A</span>夜間點燈（免費）</div><div class="plan-body"><div class="tl-detail"><p>1/9 有夜間開放（冬季只在指定日期）：日落到 21:00，<b>最後入場 20:45</b>。入口是石川門口、玉泉院丸口、鼠多門口。吃完晚餐再去，或先逛再吃。</p></div></div></div>
+                  <div class="plan is-active" data-i="0" data-icon="🏯" role="tabpanel" aria-label="首選"><span class="plan-title" hidden>金澤城公園 夜間開放</span><div class="plan-head"><span class="plan-tag">A</span>夜間點燈（免費）</div><div class="plan-body"><div class="tl-detail"><p>日落到 21:00，<b>最後入場 20:45</b>。入口是石川門口、玉泉院丸口、鼠多門口。看完點燈再去吃晚餐。</p></div></div></div>
                 </div>
               </div>
             </div>
@@ -1058,6 +1053,23 @@
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
               金澤城公園
             </a>
+          </div>
+
+          <div class="timeline-item is-flex is-suggest">
+            <div class="tl-header">
+              <span class="tl-time">18:30</span>
+              <span class="tl-icon">🥘</span>
+              <span class="tl-title">晚餐｜香林坊、片町</span>
+              <span class="tl-kind flex">彈性</span><span class="tl-plan" aria-hidden="true">A</span>
+            </div>
+            <div class="plans" data-plans>
+              <div class="plans-nav"><span class="plans-hint">方案</span><button type="button" class="plan-arrow" data-dir="-1" aria-label="上一個方案">‹</button><div class="plan-dots"><button type="button" class="plan-dot active" data-i="0" aria-label="方案 A">A</button></div><button type="button" class="plan-arrow" data-dir="1" aria-label="下一個方案">›</button></div>
+              <div class="plans-viewport">
+                <div class="plans-track">
+                  <div class="plan is-active" data-i="0" data-icon="🥘" role="tabpanel" aria-label="首選"><span class="plan-title" hidden>晚餐｜香林坊、片町</span><div class="plan-head"><span class="plan-tag">A</span>隨意吃</div><div class="plan-body"><div class="tl-detail"><p>從金澤城走到香林坊、片町，路邊隨意找一間。吃完搭公車回金澤站西口（21:23、22:03）。</p></div></div></div>
+                </div>
+              </div>
+            </div>
           </div>
 
           <div class="timeline-item is-night">
@@ -1129,9 +1141,6 @@
             </div>
             <div class="tl-detail">
               <p>兼六園 8:00 開園、約 2 小時（估算）；開園時間與門票以官方為準。三連休中間的週日人潮多。順路金澤城公園。</p>
-            </div>
-            <div class="tl-tips">
-              <div class="tip near"><span class="tip-ico">🏮</span><span class="tip-body"><b>1/8 沒去東茶屋街的話</b><br>09:30 離開兼六園，約 09:50–10:35 走去東茶屋街拍老街，再走到近江町市場（時間為估算）。店家多半 10:00 後才開。</span></div>
             </div>
             <a class="map-link" href="https://maps.google.com/maps?q=兼六園" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
