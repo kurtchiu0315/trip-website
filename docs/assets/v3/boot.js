@@ -34,7 +34,11 @@
         '<link rel="stylesheet" href="' + base + 'core.css">' +
         '<link rel="stylesheet" href="' + base + pageCss + '.css">' +
         '<script defer src="' + base + 'v3.js"><\/script>' +
-        '<script defer src="' + base + pageJs + '.js"><\/script>'
+        '<script defer src="' + base + pageJs + '.js"><\/script>' +
+        /* 行程頁另外載入：每天的小插圖（scenes.js）與翻面天氣卡（daycard） */
+        (page === 'final' ? '<link rel="stylesheet" href="' + base + 'daycard.css">' +
+          '<script defer src="' + base + 'scenes.js"><\/script>' +
+          '<script defer src="' + base + 'daycard.js"><\/script>' : '')
       );
       /* v3.js 沒載入成功（離線又沒快取到）：拿掉 v3 class，整頁退回 v2，才不會沒有選單 */
       window.addEventListener('load', function () {

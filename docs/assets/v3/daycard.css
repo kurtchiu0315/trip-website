@@ -1,0 +1,112 @@
+/* v3 每天的翻面天氣卡：前面是小插圖，點一下翻到背面看天氣 */
+html.v3 .v3-daycard {
+  --v3-dc-h: 150px;
+  position: relative; box-sizing: border-box; width: 100%; height: var(--v3-dc-h);
+  margin: 0 0 12px; perspective: 900px; cursor: pointer; border-radius: 22px;
+  -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none;
+  transition: transform .25s var(--v2-bounce, cubic-bezier(.34,1.56,.64,1));
+}
+@media (min-width: 900px) { html.v3 .v3-daycard { --v3-dc-h: 170px; } }
+html.v3 .v3-daycard.is-static { cursor: default; }
+html.v3 .v3-daycard:not(.is-static):active { transform: scale(.97); }
+html.v3 .v3-daycard:focus-visible { outline: 3px solid var(--v2-ink, #3E3A39); outline-offset: 3px; }
+html.v3 .v3-dc-in {
+  position: absolute; inset: 0; transform-style: preserve-3d;
+  transition: transform .5s var(--v2-bounce, cubic-bezier(.34,1.56,.64,1));
+}
+html.v3 .v3-daycard.is-flip .v3-dc-in { transform: rotateY(180deg); }
+html.v3 .v3-dc-face {
+  position: absolute; inset: 0; box-sizing: border-box; overflow: hidden;
+  border: 3px solid var(--v2-ink, #3E3A39); border-radius: 22px;
+  box-shadow: 0 4px 0 var(--v2-ink, #3E3A39);
+  -webkit-backface-visibility: hidden; backface-visibility: hidden;
+}
+html.v3 .v3-dc-front { background: #FDEBC8; }
+html.v3 .v3-dc-front > svg.v3-scene { display: block; width: 100%; height: 100%; }
+html.v3 .v3-dc-back {
+  transform: rotateY(180deg); background: var(--v2-aqua-soft, #E2F1F8); color: var(--v2-ink, #3E3A39);
+  display: flex; flex-direction: column; padding: 6px 10px 5px; font-size: 14px; line-height: 1.2;
+}
+/* 沒有插圖時的備用正面 */
+html.v3 .v3-dc-fb {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(160deg, #FDEBC8 0%, #F9D9D2 55%, #E2F1F8 100%);
+  font-size: 24px; font-weight: 700; color: var(--v2-ink, #3E3A39);
+}
+html.v3 .v3-dc-chip {
+  position: absolute; right: 10px; bottom: 10px; z-index: 2; box-sizing: border-box;
+  padding: 4px 12px; min-height: 30px; display: inline-flex; align-items: center;
+  font-size: 14px; font-weight: 700; line-height: 1.2; color: var(--v2-ink, #3E3A39);
+  background: var(--v2-paper, #FFFCF6); border: 2px solid var(--v2-ink, #3E3A39); border-radius: 999px;
+  box-shadow: 0 2px 0 var(--v2-ink, #3E3A39);
+}
+html.v3 .v3-dc-note {
+  position: absolute; left: 50%; bottom: 10px; z-index: 2; transform: translateX(-50%); white-space: nowrap;
+  padding: 3px 12px; font-size: 14px; font-weight: 700; line-height: 1.2; color: var(--v2-ink, #3E3A39);
+  background: var(--v2-paper, #FFFCF6); border: 2px solid var(--v2-ink, #3E3A39); border-radius: 999px;
+}
+/* 背面 */
+html.v3 .v3-dc-head, html.v3 .v3-dc-row { display: grid; align-items: center; column-gap: 2px; }
+html.v3 .v3-dc-6 { grid-template-columns: minmax(0, 1fr) repeat(4, 52px); }
+html.v3 .v3-dc-head { font-size: 12px; font-weight: 700; color: var(--v3-muted, #6A635F); height: 16px; }
+html.v3 .v3-dc-head span + span { text-align: center; }
+html.v3 .v3-dc-rows { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; justify-content: space-around; }
+html.v3 .v3-dc-row { flex: 1 1 0; min-height: 0; border-top: 2px dashed rgba(62,58,57,.25); }
+html.v3 .v3-dc-row:first-child { border-top: 0; }
+html.v3 .v3-dc-pl { font-size: 14px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-right: 2px; }
+html.v3 .v3-dc-c { text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1; }
+html.v3 .v3-dc-t { font-size: 14px; font-weight: 700; white-space: nowrap; }
+html.v3 .v3-dc-t i { font-style: normal; font-size: 15px; margin-right: 1px; }
+html.v3 .v3-dc-p { font-size: 12px; color: var(--v3-muted, #6A635F); white-space: nowrap; }
+html.v3 .v3-dc-d { grid-template-columns: minmax(0, 1fr) 26px 74px 40px 54px; }
+html.v3 .v3-dc-d .v3-dc-c { flex-direction: row; justify-content: center; gap: 2px; }
+html.v3 .v3-dc-d .v3-dc-i { font-size: 18px; }
+html.v3 .v3-dc-d .v3-dc-t { font-size: 14px; }
+html.v3 .v3-dc-d .v3-dc-p { font-size: 13px; }
+html.v3 .v3-n1 .v3-dc-pl { font-size: 17px; }
+html.v3 .v3-n1 .v3-dc-t { font-size: 18px; }
+html.v3 .v3-n1 .v3-dc-t i { font-size: 22px; }
+html.v3 .v3-n1 .v3-dc-p { font-size: 14px; }
+html.v3 .v3-n1 .v3-dc-d .v3-dc-i { font-size: 26px; }
+html.v3 .v3-n1 .v3-dc-d .v3-dc-t { font-size: 17px; }
+html.v3 .v3-n1 .v3-dc-d .v3-dc-p { font-size: 15px; }
+html.v3 .v3-n2 .v3-dc-t { font-size: 15px; }
+html.v3 .v3-n2 .v3-dc-t i { font-size: 18px; }
+html.v3 .v3-dc-foot { flex: 0 0 auto; height: 15px; font-size: 12px; line-height: 15px; color: var(--v3-muted, #6A635F); text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html.v3 .v3-dc-foot a { color: var(--v2-ink, #3E3A39); text-decoration: underline; }
+@media (max-width: 340px) {
+  html.v3 .v3-dc-6 { grid-template-columns: minmax(0, 1fr) repeat(4, 46px); }
+  html.v3 .v3-dc-t { font-size: 13px; }
+  html.v3 .v3-dc-d { grid-template-columns: minmax(0, 1fr) 22px 68px 36px 50px; }
+}
+@media (min-width: 900px) {
+  html.v3 .v3-dc-6 { grid-template-columns: 200px repeat(4, minmax(0, 1fr)); }
+  html.v3 .v3-dc-d { grid-template-columns: 200px 40px 1fr 1fr 1fr; }
+  html.v3 .v3-dc-back { padding: 8px 18px 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.v3 .v3-daycard, html.v3 .v3-dc-in { transition: none; }
+  html.v3 .v3-daycard.is-flip .v3-dc-in { transform: none; }
+  html.v3 .v3-dc-back { transform: none; opacity: 0; visibility: hidden; transition: opacity .2s; }
+  html.v3 .v3-dc-front { transition: opacity .2s; }
+  html.v3 .v3-daycard.is-flip .v3-dc-back { opacity: 1; visibility: visible; }
+  html.v3 .v3-daycard.is-flip .v3-dc-front { opacity: 0; visibility: hidden; }
+}
+@media print { html.v3 .v3-daycard { display: none !important; } }
+
+/* 寬螢幕：卡片寬度跟著插圖的比例（360:150），置中，插圖才不會被上下裁掉 */
+@media (min-width: 560px) {
+  html.v3 .v3-daycard { width: min(100%, calc(var(--v3-dc-h) * 2.4 + 6px)); margin-left: auto; margin-right: auto; }
+}
+@media (min-width: 900px) {
+  html.v3 .v3-daycard { --v3-dc-h: 190px; }
+  html.v3 .v3-dc-6 { grid-template-columns: minmax(0, 1.3fr) repeat(4, minmax(0, 1fr)); }
+  html.v3 .v3-dc-d { grid-template-columns: minmax(0, 1.3fr) 40px 1fr 1fr 1fr; }
+}
+
+/* 「天氣尚未提供」是小字：放右下角，不要蓋住插圖的主角 */
+html.v3 .v3-dc-note {
+  left: auto; right: 10px; bottom: 8px; transform: none;
+  padding: 2px 10px; font-size: 12px; font-weight: 400; line-height: 1.5;
+  border-width: 2px; box-shadow: none; background: rgba(255, 252, 246, .9);
+}
