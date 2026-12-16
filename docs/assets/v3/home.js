@@ -158,7 +158,7 @@
       var map = el('a', 'v3-map', '📍 地圖');
       map.href = url; map.target = '_blank'; map.rel = 'noopener';
       acts.appendChild(map);
-      if (/沒有電梯/.test(c.textContent)) acts.appendChild(el('span', 'v3-warnpill', '⚠️ 注意：沒有電梯、沒有櫃檯'));
+      if (/沒有櫃檯/.test(c.textContent)) acts.appendChild(el('span', 'v3-warnpill', '⚠️ 注意：沒有櫃檯'));
       if (h2) { c.insertBefore(addr, h2.nextSibling); c.insertBefore(acts, addr.nextSibling); }
       else { c.insertBefore(acts, c.firstChild); }
 

@@ -45,3 +45,8 @@
 - Hotel Ecclesia 的町「京都府京都市中京区西ノ京永本町」604-8421、Apartment Hotel 的町「大阪府大阪市浪速区大国」556-0014，同樣用 zipcloud 確認（町級郵遞區號）。
 - 座標：國土地理院地址檢索（msearch.gsi.go.jp）— Hotel Vista 36.58033, 136.643372；Hotel Ecclesia 35.011074, 135.737976；Apartment Hotel 34.654282, 135.496307。
 - Hotel Vista 的電話資料包沒有，網站 Visit Japan Web 頁寫「待補」。
+
+## 2026-12-17 更正（使用者提供）
+
+- Apartment Hotel 11 Namba Minami 7 **有電梯**（前面 NEWT 來源寫沒有電梯，以使用者為準）；沒有櫃檯不變。
+- Hotel Vista 金澤電話：076-260-0007（+81 76-260-0007），和 https://www.jalan.net/yad392384 、https://www.nta.co.jp/nta_jr/hotelm?HotelCD=5221-339 一致。
