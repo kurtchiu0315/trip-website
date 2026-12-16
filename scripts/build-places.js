@@ -104,6 +104,7 @@ const FIXED_COORDS = {
   '京都ゑびす神社': { lat: 34.9998536, lon: 135.7719055, osm: 'Nominatim 京都ゑびす神社, 東山区', geocodedQuery: '京都ゑびす神社' },
   '大阪木津卸売市場': { lat: 34.657272, lon: 135.500013, osm: 'Nominatim（大阪市範圍）大阪木津卸売市場, 敷津東二丁目', geocodedQuery: '木津卸売市場' },
   '関西国際空港': { lat: 34.4358178, lon: 135.2436868, osm: 'OSM 南海 空港急行 relation 18668904 的 関西空港 車站 node（第 1 航廈前）', geocodedQuery: 'OSM relation 18668904 関西空港' },
+  '住吉大社 大阪市住吉区': { lat: 34.6130027, lon: 135.4931012, osm: 'Nominatim（大阪市範圍）住吉大社, 住吉二丁目, 住吉区', geocodedQuery: '住吉大社' },
   'LUCUA South 大阪市北区': { lat: 34.7034091, lon: 135.4975597, osm: '近似：Osaka Metro 御堂筋線 梅田站的 OSM 車站 node（LUCUA South 在大阪站南側，步行數分鐘）', geocodedQuery: 'OSM relation 8028808 梅田' },
   'あべのハルカス 大阪市阿倍野区': { lat: 34.6457685, lon: 135.5140068, osm: 'Nominatim あべのハルカス', geocodedQuery: 'あべのハルカス 大阪市阿倍野区' },
   'ユニバーサル・スタジオ・ジャパン 大阪市此花区': { lat: 34.666585, lon: 135.428015, osm: '國土地理院地址檢索：ユニバーサル・スタジオ・ジャパン', geocodedQuery: 'GSI ユニバーサル・スタジオ・ジャパン' },
