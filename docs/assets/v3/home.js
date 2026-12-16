@@ -43,13 +43,7 @@
 
   /* 1. Hero */
   try {
-    var svg = document.querySelector('.hero-art');
-    if (svg) {
-      svg.setAttribute('viewBox', '0 66 360 146');
-      svg.setAttribute('preserveAspectRatio', 'xMidYMax slice');
-      var cr = document.querySelector('#hk-frame rect');
-      if (cr) { cr.setAttribute('x', '0'); cr.setAttribute('y', '0'); cr.setAttribute('width', '360'); cr.setAttribute('height', '220'); cr.setAttribute('rx', '0'); }
-    }
+    /* 插圖完整顯示，不裁切（使用者 2026-12-16：裁到了） */
     var sub = document.querySelector('.hero-sub');
     if (sub) {
       var br = sub.querySelector('br');

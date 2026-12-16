@@ -27,7 +27,13 @@ html.v3.v3-lock, html.v3.v3-lock body { overflow: hidden; }
   font: 700 12px/1.1 var(--v2-font); text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent;
 }
 .v3-tab .v3-ic { font-size: 22px; line-height: 1; }
-.v3-tab [aria-current="page"], .v3-tab button[aria-expanded="true"] { background: var(--v2-yellow); }
+/* 目前這一頁：圓潤的黃色膠囊（墨框＋硬邊陰影），不是整格平塗 */
+.v3-tab a, .v3-tab button { position: relative; z-index: 0; }
+.v3-tab [aria-current="page"]::before, .v3-tab button[aria-expanded="true"]::before {
+  content: ""; position: absolute; z-index: -1; left: 50%; top: 5px; bottom: 7px; width: min(64px, calc(100% - 8px));
+  transform: translateX(-50%);
+  background: var(--v2-yellow); border: 2.5px solid var(--v2-ink); border-radius: 18px; box-shadow: 0 3px 0 var(--v2-ink);
+}
 @media (min-width: 900px) {
   .v3-tab {
     left: 50%; right: auto; bottom: 16px; width: 520px; max-width: calc(100vw - 32px);

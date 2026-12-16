@@ -13,11 +13,7 @@ html.v3.v3-home .home.v3-fl-first > .v3-fl-sum, html.v3.v3-home .home.v3-fl-firs
 html.v3.v3-home .home > h2.v3-h-hide { display: none; }
 
 /* ---- Hero ---- */
-html.v3.v3-home .hero-art {
-  height: auto; aspect-ratio: 360 / 146; max-height: 170px;
-  border: 3px solid var(--v2-ink); border-radius: 22px; overflow: hidden; background: var(--v2-aqua-soft);
-}
-html.v3.v3-home .hero-art > rect { display: none; }
+/* 插圖維持原本的比例與外框，完整顯示 */
 html.v3.v3-home .hero h1 { margin: 10px 0 2px; font-size: 22px; line-height: 1.3; }
 html.v3.v3-home .hero-sub { font-size: var(--v3-fs-sm); line-height: 1.4; }
 html.v3.v3-home .v3-sub2 { display: none; }
