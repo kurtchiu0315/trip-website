@@ -100,7 +100,7 @@ html.v3-budget .v3-today {
 html.v3-budget .day-panel .panel-head h2 small { color: var(--v3-muted) !important; }
 html.v3-budget .day-panel .panel-head .caret, html.v3-budget .day-panel .panel-head .day-sum { font-size: var(--v3-fs-sm); }
 html.v3-budget body { padding-bottom: calc(var(--v3-tab-h) + 3px + 56px + 16px + env(safe-area-inset-bottom, 0px)); }
-@media (min-width: 900px) { html.v3-budget body { padding-bottom: calc(var(--v3-tab-h) + 6px + 28px + 56px + 16px); } }
+@media (min-width: 900px) { html.v3-budget body { padding-bottom: calc(var(--v3-tab-h) + 14px + 62px + 20px); } }
 html.v3-budget .row .label small { color: var(--v3-muted); font-size: var(--v3-fs-sm); }
 html.v3-stay .when { font-size: var(--v3-fs-sm); }
 html.v3-stay .row .k, html.v3-stay .row small { color: var(--v3-muted); }
@@ -125,7 +125,7 @@ html.v3-budget .rate-row { font-size: var(--v3-fs); padding-bottom: 12px; }
 @media (min-width: 900px) {
   html.v3-budget .total-card {
     left: 50%; right: auto; width: 520px; max-width: calc(100vw - 32px); transform: translateX(-50%);
-    bottom: calc(var(--v3-tab-h) + 6px + 16px + 12px); border: 3px solid var(--v2-ink); border-radius: 22px; box-shadow: var(--v2-drop);
+    bottom: calc(var(--v3-tab-h) + 3px + 14px); border: 3px solid var(--v2-ink); border-radius: 22px; box-shadow: var(--v2-drop);
   }
 }
 

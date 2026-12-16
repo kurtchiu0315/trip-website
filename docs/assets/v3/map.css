@@ -9,7 +9,6 @@ html.v3-map #map {
   min-height: 0; z-index: 0;
 }
 html.v3-map .statusbar { display: contents; }
-@media (min-width: 900px) { html.v3-map #map { bottom: 0; } }
 
 /* ---- 頂端：日期膠囊、圖層鈕 ---- */
 html.v3 .v3-daybar {
@@ -95,8 +94,8 @@ html.v3-map .home-ctl .home-btn:not([hidden]) {
 html.v3-map .leaflet-control-attribution { position: relative; z-index: 1; }
 @media (max-width: 899px) { html.v3-map .leaflet-control-zoom { display: none; } }
 @media (min-width: 900px) {
-  html.v3-map .statusbar #locateBtn { right: 16px; bottom: 36px; }
-  html.v3-map .leaflet-top .home-ctl.leaflet-control { right: 16px; bottom: calc(36px + 52px + 12px); }
+  html.v3-map .statusbar #locateBtn { right: 16px; bottom: calc(var(--v3-tab-h) + 36px); }
+  html.v3-map .leaflet-top .home-ctl.leaflet-control { right: 16px; bottom: calc(var(--v3-tab-h) + 36px + 52px + 12px); }
 }
 
 /* ---- 狀態：小提示，變化時才顯示 ---- */
@@ -133,7 +132,7 @@ html.v3-map .flex-ctl .fp-row { padding: 8px 0; }
 html.v3-map:has(.flex-toggle[aria-expanded="true"]) #locateBtn,
 html.v3-map:has(.flex-toggle[aria-expanded="true"]) .home-ctl { display: none; }
 @media (min-width: 900px) {
-  html.v3-map .flex-ctl.leaflet-control:not([hidden]) { right: auto; left: 16px; bottom: 24px; width: 380px; padding-bottom: 0; }
+  html.v3-map .flex-ctl.leaflet-control:not([hidden]) { right: auto; left: 16px; bottom: calc(var(--v3-tab-h) + 20px); width: 380px; padding-bottom: 0; }
   html.v3-map .flex-ctl .flex-toggle { margin-left: 0; }
   html.v3-map .flex-ctl .flex-panel { border-width: 3px; border-radius: 18px; margin-bottom: 12px; }
 }

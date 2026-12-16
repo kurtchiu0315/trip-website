@@ -87,8 +87,8 @@ html.v3.v3-final .back-to-top, html.v3.v3-final .rain-fab {
 html.v3.v3-final .back-to-top { bottom: calc(var(--v3-tab-h) + 12px + env(safe-area-inset-bottom, 0px)); z-index: 80; }
 html.v3.v3-final .rain-fab { bottom: calc(var(--v3-tab-h) + 68px + env(safe-area-inset-bottom, 0px)); z-index: 80; }
 @media (min-width: 900px) {
-  html.v3.v3-final .back-to-top { bottom: calc(var(--v3-tab-h) + 40px); }
-  html.v3.v3-final .rain-fab { bottom: calc(var(--v3-tab-h) + 96px); }
+  html.v3.v3-final .back-to-top { bottom: calc(var(--v3-tab-h) + 20px); }
+  html.v3.v3-final .rain-fab { bottom: calc(var(--v3-tab-h) + 76px); }
 }
 
 /* 搬進「更多」抽屜的既有按鈕 */

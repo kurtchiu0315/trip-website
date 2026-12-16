@@ -176,8 +176,9 @@
 
   var tab = el('nav', 'v3-tab');
   tab.setAttribute('aria-label', '主選單');
-  [['home', '⛩️', '首頁'], ['final', '📅', '行程'], ['map', '🗺️', '地圖'], ['checklist', '✅', '清單']].forEach(function (d) {
-    var a = el('a');
+  [['home', '⛩️', '首頁'], ['final', '📅', '行程'], ['map', '🗺️', '地圖'], ['checklist', '✅', '清單'],
+    ['budget', '💴', '預算'], ['stay', '🛂', 'VJW 預填']].forEach(function (d) {   // 後兩個只在寬螢幕顯示（.v3-wide），手機在「更多」裡
+    var a = el('a', d[0] === 'budget' || d[0] === 'stay' ? 'v3-wide' : null);
     a.href = links[d[0]] || '#';
     var ic = el('span', 'v3-ic', d[1]); ic.setAttribute('aria-hidden', 'true');
     a.appendChild(ic);
@@ -199,7 +200,7 @@
 
   var moreBody = el('div');
   moreBody.appendChild(toolSec);
-  var pageSec = el('div', 'v3-sec');
+  var pageSec = el('div', 'v3-sec v3-narrow');
   pageSec.appendChild(el('h3', 'v3-sec-title', '其他頁面'));
   var pageBody = el('div', 'v3-sec-body');
   [['budget', '💴', '預算'], ['stay', '🛂', 'Visit Japan Web 預填資訊']].forEach(function (d) {
