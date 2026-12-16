@@ -351,3 +351,6 @@ html.v3.v3-final { --v3-nav: 62px; }
 html.v3.v3-final .day-nav { border-bottom: 3px solid var(--v2-ink); }
 html.v3.v3-final .day-nav-inner { padding: 0 14px; align-items: center; box-shadow: none; }
 html.v3.v3-final .day-nav button.active { box-shadow: 0 3px 0 var(--v2-ink); }
+
+/* 去程／回程的航班列在行程頁不顯示（使用者 2026-12-16：自己回首頁看） */
+html.v3.v3-final .flight-banner { display: none !important; }

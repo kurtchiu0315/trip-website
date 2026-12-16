@@ -12,13 +12,6 @@
   var WD = ['日', '一', '二', '三', '四', '五', '六'];
 
   function pad(n) { return (n < 10 ? '0' : '') + n; }
-  /* 【暫時測試，會還原】把行程日期往前挪 21 天來查天氣：1/7 當成 12/17，才能現在就看到真實預報 */
-  var WX_ALIAS_DAYS = -21;
-  function wxAlias(s) {
-    var a = s.split('-'); if (a.length !== 3) return s;
-    var d = new Date(+a[0], +a[1] - 1, +a[2] + WX_ALIAS_DAYS);
-    return ymd(d);
-  }
   function ymd(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
   function utc(s) { var a = s.split('-'); return Date.UTC(+a[0], +a[1] - 1, +a[2]); }
   function addDay(s, n) { var d = new Date(utc(s) + n * 86400000); return d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate()); }
@@ -49,7 +42,7 @@
       var a = p.split('|');
       return a.length >= 3 && isFinite(+a[1]) && isFinite(+a[2]) ? { name: a[0], key: (+a[1]) + ',' + (+a[2]), lat: +a[1], lon: +a[2] } : null;
     }).filter(Boolean).slice(0, 3);
-    return { sec: s, n: i + 1, date: wxAlias(s.getAttribute('data-date') || ''), scene: s.getAttribute('data-scene') || '', places: places, card: null };
+    return { sec: s, n: i + 1, date: s.getAttribute('data-date') || '', scene: s.getAttribute('data-scene') || '', places: places, card: null };
   });
   var tripDates = days.map(function (d) { return d.date; }).filter(Boolean);
   var inTrip = {};
