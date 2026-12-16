@@ -727,10 +727,36 @@
    },
    {
     "from": "10:15",
-    "to": "15:10",
+    "to": "10:20",
     "legs": [
      {
       "mode": "walk"
+     }
+    ]
+   },
+   {
+    "from": "10:20",
+    "to": "12:15",
+    "legs": [
+     {
+      "mode": "subway",
+      "relation": 8028808,
+      "label": "Osaka Metro 御堂筋線",
+      "board": "動物園前",
+      "alight": "なんば"
+     }
+    ]
+   },
+   {
+    "from": "12:15",
+    "to": "15:10",
+    "legs": [
+     {
+      "mode": "subway",
+      "relation": 8028808,
+      "label": "Osaka Metro 御堂筋線",
+      "board": "なんば",
+      "alight": "動物園前"
      }
     ]
    },
