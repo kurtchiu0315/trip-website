@@ -576,3 +576,10 @@ html.v2 .mtabs > input:nth-of-type(1):checked ~ .mtab-panel:nth-of-type(1),
 html.v2 .mtabs > input:nth-of-type(2):checked ~ .mtab-panel:nth-of-type(2),
 html.v2 .mtabs > input:nth-of-type(3):checked ~ .mtab-panel:nth-of-type(3),
 html.v2 .mtabs > input:nth-of-type(4):checked ~ .mtab-panel:nth-of-type(4) { display: block; }
+
+/* 依大分頁換掉整天的卡片：卡片的 data-when 列出「選第幾個分頁時顯示」，沒寫的每個分頁都顯示（1/8：到晚餐才會合） */
+html.v2 .timeline:has(.mtabs > input:nth-of-type(1):checked) .timeline-item[data-when]:not([data-when*="1"]),
+html.v2 .timeline:has(.mtabs > input:nth-of-type(2):checked) .timeline-item[data-when]:not([data-when*="2"]),
+html.v2 .timeline:has(.mtabs > input:nth-of-type(3):checked) .timeline-item[data-when]:not([data-when*="3"]),
+html.v2 .timeline:has(.mtabs > input:nth-of-type(4):checked) .timeline-item[data-when]:not([data-when*="4"]) { display: none !important; }
+@media print { html.v2 .timeline .timeline-item[data-when] { display: block !important; } }
