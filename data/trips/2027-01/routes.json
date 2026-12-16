@@ -714,7 +714,7 @@
   "11": [
    {
     "from": "start",
-    "to": "11:05",
+    "to": "10:15",
     "legs": [
      {
       "mode": "subway",
@@ -722,38 +722,27 @@
       "label": "Osaka Metro 御堂筋線",
       "board": "大国町",
       "alight": "動物園前"
-     },
+     }
+    ]
+   },
+   {
+    "from": "10:15",
+    "to": "15:10",
+    "legs": [
+     {
+      "mode": "walk"
+     }
+    ]
+   },
+   {
+    "from": "15:10",
+    "to": "16:25",
+    "legs": [
      {
       "mode": "rail",
       "relation": 18668904,
       "label": "南海 空港急行",
       "board": "新今宮",
-      "alight": "関西空港"
-     }
-    ]
-   },
-   {
-    "from": "11:05",
-    "to": "11:30",
-    "legs": [
-     {
-      "mode": "rail",
-      "relation": 18630327,
-      "label": "JR 関空快速",
-      "board": "関西空港",
-      "alight": "りんくうタウン"
-     }
-    ]
-   },
-   {
-    "from": "11:30",
-    "to": "16:25",
-    "legs": [
-     {
-      "mode": "rail",
-      "relation": 18630327,
-      "label": "JR 関空快速",
-      "board": "りんくうタウン",
       "alight": "関西空港"
      }
     ]
