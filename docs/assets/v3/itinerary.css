@@ -342,3 +342,6 @@ html.v3.v3-final .mtabs > label:active { transform: scale(.94); }
 html.v3.v3-final .mtabs > input:checked + label { animation: v3-jelly .45s var(--v2-bounce); }
 html.v3.v3-final .v3-night-pill, html.v3.v3-final .v3-dn { transition: transform .25s var(--v2-bounce), box-shadow .25s; }
 /* 「現在」卡不做持續的脈動：一直在動的東西會搶注意力 */
+
+/* 頂部的「🌙 睡前 N 件事」膠囊拿掉（使用者 2026-12-16：這種東西不該在最上面）；睡前確認卡本身留在當天最後 */
+html.v3.v3-final .v3-night-pill { display: none !important; }
