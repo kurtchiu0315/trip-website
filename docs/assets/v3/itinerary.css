@@ -345,3 +345,9 @@ html.v3.v3-final .v3-night-pill, html.v3.v3-final .v3-dn { transition: transform
 
 /* 頂部的「🌙 睡前 N 件事」膠囊拿掉（使用者 2026-12-16：這種東西不該在最上面）；睡前確認卡本身留在當天最後 */
 html.v3.v3-final .v3-night-pill { display: none !important; }
+
+/* 日期列不要貼著畫面頂端（使用者 2026-12-16）：上下留白、按鈕垂直置中，底線改成整條的墨線 */
+html.v3.v3-final { --v3-nav: 62px; }
+html.v3.v3-final .day-nav { border-bottom: 3px solid var(--v2-ink); }
+html.v3.v3-final .day-nav-inner { padding: 0 14px; align-items: center; box-shadow: none; }
+html.v3.v3-final .day-nav button.active { box-shadow: 0 3px 0 var(--v2-ink); }
