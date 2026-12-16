@@ -354,3 +354,10 @@ html.v3.v3-final .day-nav button.active { box-shadow: 0 3px 0 var(--v2-ink); }
 
 /* 去程／回程的航班列在行程頁不顯示（使用者 2026-12-16：自己回首頁看） */
 html.v3.v3-final .flight-banner { display: none !important; }
+
+/* 不剪字（使用者 2026-12-16：「我就是要知道全部資訊」）：當天主題、卡片標題、交通列、摘要膠囊都換行顯示完整文字 */
+html.v3.v3-final .day-info .date-str { white-space: normal; overflow: visible; text-overflow: clip; }
+html.v3.v3-final .timeline-item > .tl-header > .tl-title,
+html.v3.v3-final .timeline-item.is-move.v3-closed > .tl-header > .tl-title,
+html.v3.v3-final .timeline-item.is-move.v3-closed.v3-next > .tl-header > .tl-title { display: block; -webkit-line-clamp: unset; overflow: visible; overflow-wrap: anywhere; }
+html.v3.v3-final .v3-pill { white-space: normal; overflow: visible; text-overflow: clip; border-radius: 14px; overflow-wrap: anywhere; }
