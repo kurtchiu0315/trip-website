@@ -454,10 +454,10 @@
     var a = $('.v3-tab a[href*="map/"]'), sec = currentSection();
     if (a && sec) a.setAttribute('href', a.getAttribute('href').split('?')[0].split('#')[0] + '?day=' + dayNumOf(sec));
   }
+  /* 換天後回到頁面最上面：最上面是當天的插圖卡，接著日期列、當天內容（使用者 2026-12-16） */
   function land() {
-    var sec = currentSection();
-    if (!sec) return;
-    jump(sec.getBoundingClientRect().top + window.scrollY - navH() - 8);
+    if (!currentSection()) return;
+    jump(0);
   }
   safe('showDay', function () {
     var prev = window.showDay;

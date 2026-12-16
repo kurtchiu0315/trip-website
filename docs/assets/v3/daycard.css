@@ -110,3 +110,9 @@ html.v3 .v3-dc-note {
   padding: 2px 10px; font-size: 12px; font-weight: 400; line-height: 1.5;
   border-width: 2px; box-shadow: none; background: rgba(255, 252, 246, .9);
 }
+
+/* 卡片在日期列上方：共用一個位置，只顯示目前這一天 */
+html.v3 .v3-dc-host { padding-top: 12px; padding-bottom: 0; }
+html.v3 .v3-dc-host .v3-daycard { margin-bottom: 10px; }
+html.v3 .v3-daycard[hidden] { display: none !important; }
+@media print { html.v3 .v3-dc-host { display: none !important; } }

@@ -297,12 +297,35 @@
     if (window.V3_SCENE_CSS && !document.getElementById('v3-scene-css')) {
       var st = mk('style'); st.id = 'v3-scene-css'; st.textContent = window.V3_SCENE_CSS; document.head.appendChild(st);
     }
+    /* 順序是「插圖 → 日期列 → 當天內容」（使用者 2026-12-16）：所有卡片放在日期列上方的同一個位置，
+       只顯示目前這一天的；往下捲時插圖捲走，sticky 的日期列留在頂端 */
+    var navEl = document.getElementById('dayNav');
+    var host = mk('div', 'container v3-dc-host');
+    if (navEl && navEl.parentNode) navEl.parentNode.insertBefore(host, navEl);
     days.forEach(function (d) {
-      var box = d.sec.querySelector('.container');
-      var hd = box && box.querySelector('.day-header');
-      if (!box || !hd) return;
-      box.insertBefore(buildCard(d), hd);
+      if (!navEl) {
+        var box = d.sec.querySelector('.container');
+        var hd = box && box.querySelector('.day-header');
+        if (box && hd) box.insertBefore(buildCard(d), hd);
+        return;
+      }
+      host.appendChild(buildCard(d));
     });
+    var syncHost = function () {
+      days.forEach(function (d) {
+        if (!d.card) return;
+        var on = d.sec.classList.contains('active');
+        if (d.card.hidden === on) {
+          d.card.hidden = !on;
+          if (!on) { d.card.classList.remove('is-flip'); if (d.card.hasAttribute('aria-pressed')) d.card.setAttribute('aria-pressed', 'false'); }
+        }
+      });
+    };
+    if (navEl) {
+      syncHost();
+      var mo2 = new MutationObserver(syncHost);
+      days.forEach(function (d) { mo2.observe(d.sec, { attributes: true, attributeFilter: ['class'] }); });
+    }
     renderAll();
     window.V3DayCard = { refresh: function () { fetched = false; return refresh(); }, _parse: parse, _render: renderAll };
     refresh();
