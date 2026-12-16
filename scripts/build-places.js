@@ -243,6 +243,8 @@ function extract() {
       // 整天切換 .day-pick：地圖只畫第 1 個方案的卡片（data-when 沒有 1 的跳過）
       const when = (item.match(/^[^>]*\bdata-when="([^"]*)"/) || [])[1];
       if (when && !when.includes('1')) continue;
+      const bath = (item.match(/^[^>]*\bdata-bath="([^"]*)"/) || [])[1];
+      if (bath && !bath.includes('1')) continue;
       const who = whoOf(idx);
       const isTransport = /^[^>]*\btransport\b/.test(item);
 

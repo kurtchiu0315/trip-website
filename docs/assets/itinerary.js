@@ -250,8 +250,7 @@
     /* 把當天行程複製成純文字，方便貼給旅伴 */
     /* 整天的方案切換 .day-pick：記住選了哪一個（顯示／隱藏由 v2/itinerary.css 的 data-when 處理） */
     document.querySelectorAll('.day-pick').forEach(function (box) {
-      var sec = box.closest('.day-section');
-      var key = window.TRIP.key('dayPick.' + sec.id);
+      var key = window.TRIP.key('dayPick.' + box.querySelector('input').name);
       try {
         var saved = document.getElementById(localStorage.getItem(key) || '');
         if (saved && box.contains(saved)) saved.checked = true;

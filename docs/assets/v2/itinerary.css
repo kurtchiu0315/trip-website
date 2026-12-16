@@ -589,16 +589,22 @@ html.v2 .day-pick > input:checked + label { background: var(--v2-yellow); box-sh
 html.v2 .day-pick > input:checked + label small { color: var(--v2-ink); }
 html.v2 .day-pick > input:focus-visible + label { outline: 3px solid var(--v2-coral); outline-offset: 2px; }
 html.v2 .day-pick > .dp-note { grid-column: 1 / -1; margin: 2px 0 0; padding: 8px 12px; border-radius: 12px; background: var(--v2-coral-soft); font-size: 14px; font-weight: 700; line-height: 1.5; }
-html.v2 .day-pick:not(:has(> input:nth-of-type(4))) > label:last-of-type { grid-column: 1 / -1; }
+html.v2 .day-pick:has(> input:nth-of-type(3)):not(:has(> input:nth-of-type(4))) > label:last-of-type { grid-column: 1 / -1; }
 @media (min-width: 760px) {
   html.v2 .day-pick { grid-template-columns: repeat(4, 1fr); }
-  html.v2 .day-pick:not(:has(> input:nth-of-type(4))) { grid-template-columns: repeat(3, 1fr); }
-  html.v2 .day-pick:not(:has(> input:nth-of-type(4))) > label:last-of-type { grid-column: auto; }
+  html.v2 .day-pick:has(> input:nth-of-type(3)):not(:has(> input:nth-of-type(4))) { grid-template-columns: repeat(3, 1fr); }
+  html.v2 .day-pick:has(> input:nth-of-type(3)):not(:has(> input:nth-of-type(4))) > label:last-of-type { grid-column: auto; }
 }
-html.v2 .container:has(> .day-pick > input:nth-of-type(1):checked) [data-when]:not([data-when*="1"]),
-html.v2 .container:has(> .day-pick > input:nth-of-type(2):checked) [data-when]:not([data-when*="2"]),
-html.v2 .container:has(> .day-pick > input:nth-of-type(3):checked) [data-when]:not([data-when*="3"]),
-html.v2 .container:has(> .day-pick > input:nth-of-type(4):checked) [data-when]:not([data-when*="4"]) { display: none !important; }
+html.v2 .container:has(> .day-pick:not(.dp-bath) > input:nth-of-type(1):checked) [data-when]:not([data-when*="1"]),
+html.v2 .container:has(> .day-pick:not(.dp-bath) > input:nth-of-type(2):checked) [data-when]:not([data-when*="2"]),
+html.v2 .container:has(> .day-pick:not(.dp-bath) > input:nth-of-type(3):checked) [data-when]:not([data-when*="3"]),
+html.v2 .container:has(> .day-pick:not(.dp-bath) > input:nth-of-type(4):checked) [data-when]:not([data-when*="4"]) { display: none !important; }
 html.v3 .day-pick > label:active { transform: scale(.97); }
 html.v3 .day-pick > input:checked + label { animation: v3-jelly .45s var(--v2-bounce); }
 @media (prefers-reduced-motion: reduce) { html.v3 .day-pick > input:checked + label { animation: none; } }
+
+/* 第二層選擇（1/9 先選溫泉）：.day-pick.dp-bath 控制 data-bath，和 data-when 各自獨立、同時生效 */
+html.v2 .dp-title { margin: 0 0 8px; font-size: 15px; font-weight: 700; }
+html.v2 .day-pick.dp-bath { grid-template-columns: 1fr 1fr; }
+html.v2 .container:has(> .dp-bath > input:nth-of-type(1):checked) [data-bath]:not([data-bath*="1"]),
+html.v2 .container:has(> .dp-bath > input:nth-of-type(2):checked) [data-bath]:not([data-bath*="2"]) { display: none !important; }
