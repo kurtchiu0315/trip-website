@@ -248,6 +248,19 @@
     });
 
     /* 把當天行程複製成純文字，方便貼給旅伴 */
+    /* 整天的方案切換 .day-pick：記住選了哪一個（顯示／隱藏由 v2/itinerary.css 的 data-when 處理） */
+    document.querySelectorAll('.day-pick').forEach(function (box) {
+      var sec = box.closest('.day-section');
+      var key = window.TRIP.key('dayPick.' + sec.id);
+      try {
+        var saved = document.getElementById(localStorage.getItem(key) || '');
+        if (saved && box.contains(saved)) saved.checked = true;
+      } catch (e) {}
+      box.addEventListener('change', function (e) {
+        try { localStorage.setItem(key, e.target.id); } catch (err) {}
+      });
+    });
+
     window.copyDay = function () {
       var sec = document.getElementById('day-' + currentDay);
       if (!sec) return;
@@ -292,6 +305,7 @@
       var who = document.body.getAttribute('data-who') || 'all';
       var tl = sec.querySelector('.timeline');
       Array.prototype.forEach.call(tl ? tl.children : [], function (el) {
+        if (getComputedStyle(el).display === 'none') return;   /* 整天切換 .day-pick：只複製目前的方案 */
         if (el.classList.contains('timeline-item')) { itemLines(el, ''); return; }
         /* 依天氣二選一：每一邊都列，標出是哪一邊；分頁裡可以再放分頁 */
         if (el.classList.contains('branch')) { branchLines(el, ''); return; }

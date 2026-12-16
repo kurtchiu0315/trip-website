@@ -235,6 +235,9 @@ function extract() {
 
     for (let idx = 0; idx < items.length; idx++) {
       const item = items[idx].split('<div class="day-maps')[0];
+      // 整天切換 .day-pick：地圖只畫第 1 個方案的卡片（data-when 沒有 1 的跳過）
+      const when = (item.match(/^[^>]*\bdata-when="([^"]*)"/) || [])[1];
+      if (when && !when.includes('1')) continue;
       const who = whoOf(idx);
       const isTransport = /^[^>]*\btransport\b/.test(item);
 

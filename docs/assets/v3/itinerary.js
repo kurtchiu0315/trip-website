@@ -320,7 +320,7 @@
     var nowItem = null, nextItem = null, nowStart = null, nextStart = null;
     todaySec = sec;
     if (sec) {
-      var list = $$('.timeline-item', sec);
+      var list = $$('.timeline-item', sec).filter(function (it) { return getComputedStyle(it).display !== 'none'; });   // 不算沒選到的方案
       var night = list.filter(isNight)[0];
       var timed = list.map(function (it) {
         var t = $('.tl-time', it);
@@ -370,6 +370,7 @@
   safe('now', function () {
     updateNow();
     setInterval(function () { safe('tick', updateNow); }, 60000);
+    $$('.day-pick').forEach(function (b) { b.addEventListener('change', function () { safe('pick', updateNow); }); });
     document.addEventListener('visibilitychange', function () { if (!document.hidden) safe('vis', updateNow); });
   });
 
