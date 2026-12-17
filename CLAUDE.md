@@ -85,7 +85,7 @@ docs/<trip>/
 - **Service Worker 全站一支 `docs/sw.js`**：整個網站都要能離線、iOS 也要能加到桌面。範圍是整個網站，快取名稱 `site-v<N>`；
   `PRECACHE` 列出首頁、final、map（含 places.json、routes.json）、checklist、budget、stay 與 `assets/` 的樣式和程式；hero 照片不預先存，看過的才存。
   每一頁的 `<head>` 都載入 `assets/offline.js`（註冊 sw.js、新版接手後自動重新整理一次），並連到根目錄的 `manifest.json` 與 `apple-touch-icon.png`。
-  首頁「📲 存到手機桌面」按鈕：Android Chrome 跳安裝視窗，iOS 只能顯示「分享 → 加入主畫面」的步驟。地圖底圖、Leaflet、Google Maps 離線不能用。**改了頁面就把 `CACHE` +1（目前 `site-v75`）；新增頁面或共用檔要加進 `PRECACHE`**
+  首頁「📲 存到手機桌面」按鈕：Android Chrome 跳安裝視窗，iOS 只能顯示「分享 → 加入主畫面」的步驟。地圖底圖、Leaflet、Google Maps 離線不能用。**改了頁面就把 `CACHE` +1（目前 `site-v76`）；新增頁面或共用檔要加進 `PRECACHE`**
 - 腳本用 `--trip <id>` 指定哪一趟，沒寫就是 `scripts/lib/trip.js` 的 `DEFAULT`（目前 `2027-01`）；
   `data/trips/` 底下有資料夾的才算一趟。`build-places.js` 會把**其他趟的 `places.json` 當座標快取**，同一個地點不必再查
 
