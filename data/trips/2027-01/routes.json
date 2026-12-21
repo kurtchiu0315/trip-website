@@ -278,7 +278,8 @@
       "relation": 10154358,
       "label": "JR 嵯峨野線",
       "board": "京都",
-      "alight": "二条"
+      "alight": "二条",
+      "time": "15:27 → 15:34"
      }
     ]
    },
@@ -299,7 +300,8 @@
       "relation": 10154358,
       "label": "JR 嵯峨野線",
       "board": "京都",
-      "alight": "二条"
+      "alight": "二条",
+      "time": "15:27 → 15:34"
      }
     ]
    },
@@ -312,14 +314,16 @@
       "relation": 536803,
       "label": "京都市営地下鉄 東西線",
       "board": "二条",
-      "alight": "烏丸御池"
+      "alight": "烏丸御池",
+      "time": "16:36 → 16:40"
      },
      {
       "mode": "subway",
       "relation": 536800,
       "label": "京都市営地下鉄 烏丸線",
       "board": "烏丸御池",
-      "alight": "四条"
+      "alight": "四条",
+      "time": "16:44 → 16:45"
      }
     ]
    },
@@ -500,14 +504,16 @@
       "relation": 10154357,
       "label": "JR 嵯峨野線",
       "board": "二条",
-      "alight": "京都"
+      "alight": "京都",
+      "time": "10:27 → 10:34"
      },
      {
       "mode": "rail",
       "relation": 11370090,
       "label": "JR 奈良線",
       "board": "京都",
-      "alight": "稲荷"
+      "alight": "稲荷",
+      "time": "10:45 → 10:50"
      }
     ]
    },
@@ -520,14 +526,16 @@
       "relation": 11370090,
       "label": "JR 奈良線",
       "board": "稲荷",
-      "alight": "京都"
+      "alight": "京都",
+      "time": "13:57 → 14:02"
      },
      {
       "mode": "rail",
       "relation": 10154358,
       "label": "JR 嵯峨野線",
       "board": "京都",
-      "alight": "二条"
+      "alight": "二条",
+      "time": "14:11 → 14:18"
      }
     ]
    },
@@ -541,14 +549,15 @@
       "label": "JR 嵯峨野線",
       "board": "二条",
       "alight": "京都",
-      "time": "14:47 發"
+      "time": "14:47 → 14:51"
      },
      {
       "mode": "rail",
       "relation": 11830271,
       "label": "JR 京都線（新快速と同じ線路）",
       "board": "京都",
-      "alight": "新大阪"
+      "alight": "新大阪",
+      "time": "15:00 → 15:23"
      },
      {
       "mode": "subway",
@@ -556,7 +565,7 @@
       "label": "Osaka Metro 御堂筋線",
       "board": "新大阪",
       "alight": "大国町",
-      "time": "15:55 到大國町"
+      "time": "15:37 → 15:55"
      }
     ]
    },
@@ -585,14 +594,16 @@
       "relation": 10073682,
       "label": "JR 大阪環状線",
       "board": "今宮",
-      "alight": "西九条"
+      "alight": "西九条",
+      "time": "07:15 → 07:24"
      },
      {
       "mode": "rail",
       "relation": 6088924,
       "label": "JR 夢咲線（桜島線）",
       "board": "西九条",
-      "alight": "ユニバーサルシティ"
+      "alight": "ユニバーサルシティ",
+      "time": "07:32 → 07:38"
      }
     ]
    }
@@ -607,7 +618,8 @@
       "relation": 8028808,
       "label": "Osaka Metro 御堂筋線",
       "board": "大国町",
-      "alight": "なんば"
+      "alight": "なんば",
+      "time": "10:03 → 10:05"
      },
      {
       "mode": "rail",
@@ -615,7 +627,7 @@
       "label": "近鉄奈良線",
       "board": "大阪難波",
       "alight": "近鉄奈良",
-      "time": "10:51 到"
+      "time": "10:14 → 10:51"
      }
     ]
    },
