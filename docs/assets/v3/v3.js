@@ -215,10 +215,6 @@
   });
   pageSec.appendChild(pageBody);
   moreBody.appendChild(pageSec);
-  var back = el('button', 'v3-btn v3-btn-quiet', '↩ 回到舊版介面（v2）');
-  back.type = 'button';
-  back.addEventListener('click', function () { window.tripUI('v2'); });
-  moreBody.appendChild(back);
 
   var moreSheet = sheet({ id: 'v3-more', title: '更多', body: moreBody });
   moreBtn.addEventListener('click', function () { moreSheet.toggle(); });
