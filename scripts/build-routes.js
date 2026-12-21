@@ -174,6 +174,13 @@ async function fetchRelationFromApi(id) {
   return { version: 0.6, generator: 'OSM API relation/full', elements: [{ type: 'relation', id, members, tags: rel.tags }, ...stopNodes] };
 }
 
+/* "13:50 → 15:05" 這種實際班次換算成行車時間「75 分鐘」；其他寫法（例如「約 10 分鐘」）原樣顯示 */
+function rideTime(t) {
+  const m = /(\d\d):(\d\d)\D+(\d\d):(\d\d)/.exec(t);
+  if (!m) return t;
+  return (t.includes('約') ? '約 ' : '') + ((+m[3] * 60 + +m[4]) - (+m[1] * 60 + +m[2])) + ' 分鐘';
+}
+
 /* ---------- 步行與接送車（OSRM），結果存在快取 ---------- */
 async function osrmFoot(a, b) { return osrmRoute(a, b, 'walk'); }
 async function osrmCar(a, b) { return osrmRoute(a, b, 'car'); }
@@ -431,7 +438,7 @@ async function buildLegs(defs, A, B, warn) {
       legs.push({
         mode: 'car',
         // 有班次的公車寫 time（行程表上的實際時刻）；沒寫才用 OSRM 開車估算
-        label: (leg.label || '接送車') + (leg.time !== undefined ? (leg.time ? '｜' + leg.time : '')
+        label: (leg.label || '接送車') + (leg.time !== undefined ? (leg.time ? '｜' + rideTime(leg.time) : '')
           : '｜約 ' + Math.round(c.seconds / 60) + ' 分鐘（' + (c.meters / 1000).toFixed(1) + ' km，OSRM 估算、不含塞車）'),
         coords: c.coords, meters: c.meters,
       });
@@ -441,7 +448,7 @@ async function buildLegs(defs, A, B, warn) {
       await walkTo(r.board);
       legs.push({
         mode: leg.mode,
-        label: (leg.label || r.service) + '｜' + leg.board + ' → ' + leg.alight + (leg.time ? '｜' + leg.time : ''),
+        label: (leg.label || r.service) + '｜' + leg.board + ' → ' + leg.alight + (leg.time ? '｜' + rideTime(leg.time) : ''),
         from: leg.board, to: leg.alight,
         coords: r.coords,
         meters: r.meters,
