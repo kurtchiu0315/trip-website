@@ -31,7 +31,7 @@
     return 'spot';
   }
 
-  var map, layer, recoLayer, altLayer, routeLayer, stationLayer, meMarker, flexCtlEl, homeCtlEl, legendCtlEl;
+  var map, layer, recoLayer, altLayer, routeLayer, stationLayer, meMarker, flexCtlEl, homeCtlEl, legendCtlEl, pickCtlEl;
   var routes = {};      // 同資料夾的 routes.json：每天每一對相鄰地點依交通方式算好的路線
   var routeLegs = {};   // routes.json 的路段（同一段車、同一段步行只存一次）
   var homeBounds = null; // 這一天（目前選的方案）全部地點與路線的範圍，「回到全觀」就是回到這裡
@@ -45,6 +45,38 @@
   var showRoute = true;  // 單日檢視時是否畫出移動路線
   var showAlts = false;  // 沒選的彈性方案位置，預設隱藏
   var panelOpen = false; // 彈性方案面板，預設收合
+
+  /* 整天的方案切換（行程表時間軸上方的大按鈕 .day-pick）：places.json 的 dayPicks 列出每天有哪幾組選擇，
+     地點帶條件（when: "13"＝選第 1、3 個時才有；bath 是 1/9 選溫泉的那一組）。
+     選擇和行程表存在同一個 localStorage key（K('dayPick.' + input 的 name)，值是 input 的 id），兩邊同步 */
+  var dayPicks = {};      // { <day>: [{ name, attr, title, options: [{ id, ico, b, text }] }] }
+  var routeVariants = {}; // routes.json 的 variants：{ <day>: { 'when=2': [區段…] } }，預設的選擇用 routes[day]
+  var pickOpen = false;   // 地圖上的方案選單，預設收合
+  var pickCache = {};
+  function pickSel(day) {
+    if (pickCache[day]) return pickCache[day];
+    var sel = {};
+    (dayPicks[day] || []).forEach(function (pk) {
+      var id = null;
+      try { id = localStorage.getItem(K('dayPick.' + pk.name)); } catch (e) { /* 忽略 */ }
+      var i = pk.options.map(function (o) { return o.id; }).indexOf(id);
+      sel[pk.attr] = String(i < 0 ? 1 : i + 1);
+    });
+    return (pickCache[day] = sel);
+  }
+  /* 這個地點（或彈性行程）在目前的選擇下有沒有 */
+  function pickOk(p) {
+    if (!p.when && !p.bath) return true;
+    var sel = pickSel(p.day);
+    return (!p.when || !sel.when || p.when.indexOf(sel.when) >= 0) && (!p.bath || !sel.bath || p.bath.indexOf(sel.bath) >= 0);
+  }
+  /* 目前選擇的路線：全部選第 1 個用 routes[day]，其他選擇用 routeVariants；沒有資料就是空的（畫紅色虛線） */
+  function daySegs(day) {
+    var sel = pickSel(day);
+    var attrs = Object.keys(sel).sort();
+    if (attrs.every(function (a) { return sel[a] === '1'; })) return routes[day] || [];
+    return (routeVariants[day] || {})[attrs.map(function (a) { return a + '=' + sel[a]; }).join('&')] || [];
+  }
 
   /* 分頭行動（行程表的 .split，地點帶 who: family／solo）：看全部時兩條線都畫，
      只看家人或獨旅時只留那一條。和行程表共用 localStorage K('who') */
@@ -164,6 +196,20 @@
       syncHomeBtn();
     });
     map.on('zoomend', syncStations);
+
+    /* 右上角：整天的方案選單（那一天有 .day-pick 才出現），排在彈性方案面板上面 */
+    var PickCtl = L.Control.extend({
+      options: { position: 'topright' },
+      onAdd: function () {
+        var div = L.DomUtil.create('div', 'pick-ctl');
+        L.DomEvent.disableClickPropagation(div);
+        L.DomEvent.disableScrollPropagation(div);
+        div.hidden = true;
+        pickCtlEl = div;
+        return div;
+      },
+    });
+    new PickCtl().addTo(map);
 
     /* 右上角的彈性方案面板；地圖上的點擊、捲動不要穿透到面板後面的地圖 */
     var FlexCtl = L.Control.extend({
@@ -350,9 +396,9 @@
   /* 某一天的所有地點：行程地點＋每組彈性行程「目前選的方案」。
      彈性行程在 places 裡的是方案 A，這裡換成選的那一個 */
   function dayPoints(day) {
-    var list = places.filter(function (p) { return p.day === day && !p.slot; });
+    var list = places.filter(function (p) { return p.day === day && !p.slot && pickOk(p); });
     slots.forEach(function (s) {
-      if (s.day !== day) return;
+      if (s.day !== day || !pickOk(s)) return;
       var pl = selectedPlan(s);
       pl.pts.forEach(function (pt, j) {
         if (pt.lat == null) return;
@@ -377,7 +423,7 @@
   /* ---------- 彈性方案面板 ---------- */
   function renderPanel() {
     if (!flexCtlEl) return;
-    var list = activeDay === 'all' ? [] : slots.filter(function (s) { return s.day === activeDay && s.plans.length > 1 && byWho(s); });
+    var list = activeDay === 'all' ? [] : slots.filter(function (s) { return s.day === activeDay && s.plans.length > 1 && byWho(s) && pickOk(s); });
     flexCtlEl.hidden = !list.length;
     if (!list.length) { flexCtlEl.innerHTML = ''; return; }
     var changed = list.filter(function (s) { return selectedPlan(s).k !== 'A'; }).length;
@@ -398,6 +444,55 @@
     flexCtlEl.innerHTML = html;
   }
 
+  /* ---- 整天的方案選單 ---- */
+  function renderPick() {
+    if (!pickCtlEl) return;
+    var picks = activeDay === 'all' ? [] : (dayPicks[activeDay] || []);
+    pickCtlEl.hidden = !picks.length;
+    if (!picks.length) { pickCtlEl.innerHTML = ''; pickOpen = false; return; }
+    var sel = pickSel(activeDay);
+    var cur = picks.map(function (pk) {
+      var o = pk.options[+sel[pk.attr] - 1] || pk.options[0];
+      return (o.ico ? o.ico + ' ' : '') + esc(o.b || o.text);
+    }).join('・');
+    var html = '<button type="button" class="pick-toggle" data-act="pick" aria-expanded="' + pickOpen + '">'
+      + '<span class="pick-lead">方案</span><span class="pick-cur">' + cur + '</span><span class="pick-arrow" aria-hidden="true">' + (pickOpen ? '▴' : '▾') + '</span></button>';
+    if (pickOpen) {
+      html += '<div class="pick-panel">';
+      picks.forEach(function (pk) {
+        html += '<div class="pick-group" role="radiogroup" aria-label="' + esc(pk.title) + '">'
+          + (pk.title ? '<p class="pick-title">' + esc(pk.title) + '</p>' : '');
+        pk.options.forEach(function (o, i) {
+          var on = String(i + 1) === sel[pk.attr];
+          html += '<button type="button" class="pick-opt' + (on ? ' on' : '') + '" role="radio" aria-checked="' + on + '"'
+            + ' data-pick="' + esc(pk.name) + '" data-id="' + esc(o.id) + '">'
+            + '<span class="pick-ico" aria-hidden="true">' + esc(o.ico) + '</span>'
+            + '<span class="pick-txt"><b>' + esc(o.b) + '</b>' + (o.text ? '<span>' + esc(o.text) + '</span>' : '') + '</span></button>';
+        });
+        html += '</div>';
+      });
+      html += '<p class="pick-note">和行程表的選擇同步</p></div>';
+    }
+    pickCtlEl.innerHTML = html;
+  }
+
+  /* 換整天的方案：地點差很遠（白川鄉、雨晴、東尋坊），換完直接看新方案的全觀 */
+  function setPick(name, id) {
+    try { localStorage.setItem(K('dayPick.' + name), id); } catch (e) { /* 忽略 */ }
+    if ((dayPicks[activeDay] || []).length < 2) pickOpen = false;
+    map.closePopup();
+    render({ keepView: true });
+    fitHome();
+  }
+
+  /* 行程表在另一個分頁改了選擇、或從行程表按上一頁回來：跟著重畫 */
+  window.addEventListener('storage', function (e) {
+    if (map && (!e.key || e.key.indexOf(K('dayPick.')) === 0)) render({ keepView: true });
+  });
+  window.addEventListener('pageshow', function (e) {
+    if (map && e.persisted) render({ keepView: true });
+  });
+
   /* 換方案：保留目前的縮放與位置（不重置成整張地圖）。
      新方案的點不在畫面裡時，只平移過去、不改縮放；從彈窗換的會在新的點上再打開彈窗，方便繼續比較 */
   function setPlan(slotId, k, fromPopup) {
@@ -410,14 +505,18 @@
   /* 面板、彈窗裡的按鈕都是動態產生的，統一在 document 上接點擊
      （Leaflet 只擋 mousedown／touchstart 的冒泡，click 會傳上來） */
   document.addEventListener('click', function (e) {
-    var el = e.target && e.target.closest ? e.target.closest('[data-slot][data-k], [data-act]') : null;
+    var el = e.target && e.target.closest ? e.target.closest('[data-slot][data-k], [data-act], [data-pick]') : null;
+    // 點方案選單以外的地方就收起來
+    if (pickOpen && !(e.target && e.target.closest && e.target.closest('.pick-ctl'))) { pickOpen = false; renderPick(); }
     if (!el) return;
+    if (el.hasAttribute('data-pick')) { setPick(el.getAttribute('data-pick'), el.getAttribute('data-id')); return; }
     if (el.hasAttribute('data-slot')) {
       setPlan(el.getAttribute('data-slot'), el.getAttribute('data-k'), !!el.closest('.leaflet-popup'));
       return;
     }
     var act = el.getAttribute('data-act');
     if (act === 'home') { fitHome(); }
+    else if (act === 'pick') { pickOpen = !pickOpen; if (pickOpen && panelOpen) panelOpen = false; renderPanel(); renderPick(); }
     else if (act === 'panel') { panelOpen = !panelOpen; renderPanel(); }
     else if (act === 'alts') { showAlts = !showAlts; render({ keepView: true }); }
     else if (act === 'resetA') {
@@ -430,6 +529,7 @@
   /* ---------- 重繪 ---------- */
   function render(opts) {
     opts = opts || {};
+    pickCache = {};   // 每次重畫都重讀整天方案的選擇（行程表可能改過）
     layer.clearLayers();
     recoLayer.clearLayers();
     altLayer.clearLayers();
@@ -471,7 +571,7 @@
             pairs.push([sp[k - 1], sp[k]]);
           }
         });
-        var segs = routes[activeDay] || [];
+        var segs = daySegs(activeDay);
         for (var i = 0; i < pairs.length; i++) {
           var A = pairs[i][0], B = pairs[i][1];
           var seg = segs.filter(function (s) { return s.from === A.query && s.to === B.query; })[0];
@@ -496,7 +596,7 @@
     }
 
     var shown = (activeDay === 'all'
-      ? places.filter(function (p) { return !p.start; })   // 全部檢視：每天的出發飯店就是前一天的住宿，不重複標
+      ? places.filter(function (p) { return !p.start && pickOk(p); })   // 全部檢視：每天的出發飯店就是前一天的住宿，不重複標
       : ordered.concat(dayPoints(activeDay).filter(function (p) { return !p.time; }))
     ).filter(function (p) { return p.lat != null && byWho(p) && activeCats.has(categorize(p)); });
 
@@ -525,7 +625,7 @@
     var altShown = 0;
     if (showAlts && activeDay !== 'all') {
       slots.forEach(function (s) {
-        if (s.day !== activeDay || !byWho(s)) return;
+        if (s.day !== activeDay || !byWho(s) || !pickOk(s)) return;
         var sel = selectedPlan(s).k;
         s.plans.forEach(function (pl) {
           if (pl.k === sel) return;
@@ -586,6 +686,7 @@
       + (missing ? '<span><i class="lg-miss"></i>缺路線資料</span>' : '');
 
     renderPanel();
+    renderPick();
 
     // 這一天的全觀範圍：只依行程地點與路線決定，避免被散落各地的推薦景點拉遠
     homeBounds = shown.length
@@ -751,6 +852,7 @@
       if (rd && rd.days) {
         routeLegs = rd.legs || {};
         Object.keys(rd.days).forEach(function (d) { routes[+d] = rd.days[d]; });
+        Object.keys(rd.variants || {}).forEach(function (d) { routeVariants[+d] = rd.variants[d]; });
       }
       return fetch('places.json');
     })
@@ -761,6 +863,7 @@
     .then(function (data) {
       places = (data.places || []).filter(function (p) { return p.lat != null; });
       slots = data.slots || [];
+      dayPicks = data.dayPicks || {};
       recos = (data.recommended || []).filter(function (r) { return r.lat != null; });
       if (!places.length && !recos.length) throw new Error('places.json 沒有任何含座標的地點');
       // 行程還沒排（例如剛開始規劃的下一趟）：先把推薦景點打開，地圖才不是空的

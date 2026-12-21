@@ -135,6 +135,28 @@ html.v2-map .home-btn:active, html.v2-map .flex-toggle:active { transform: trans
 html.v2-map .flex-toggle b { display: inline-block; min-width: 22px; padding: 0 6px; margin-left: 2px; background: #fff; border: 2px solid var(--v2-ink); border-radius: 999px; color: var(--v2-ink); text-align: center; }
 html.v2-map .flex-ctl { text-align: right; }
 
+/* 整天的方案選單：黃色＝目前選的（和行程表的 .day-pick 一樣） */
+html.v2-map .pick-toggle {
+  min-height: 40px; padding: 6px 14px; background: #fff; border: var(--v2-line); border-radius: 22px; box-shadow: var(--shadow);
+  color: var(--v2-ink); font-size: 14px; transition: transform .25s var(--v2-bounce);
+}
+html.v2-map .pick-toggle:hover { border-color: var(--v2-ink); }
+html.v2-map .pick-toggle:active { transform: translateY(3px); box-shadow: 0 0 0 var(--v2-ink); }
+html.v2-map .pick-toggle[aria-expanded="true"] { background: var(--v2-aqua); }
+html.v2-map .pick-lead { font-size: 12px; color: var(--v2-muted); }
+html.v2-map .pick-toggle:focus-visible, html.v2-map .pick-opt:focus-visible { outline: 3px solid var(--v2-coral); outline-offset: 2px; }
+html.v2-map .pick-panel {
+  margin-top: 10px; padding: 10px 12px; width: 300px; max-width: calc(100vw - 76px); max-height: min(60vh, 460px);
+  background: var(--v2-paper); border: var(--v2-line); border-radius: var(--v2-radius); box-shadow: var(--v2-drop);
+  font-size: 14px; animation: v2-pop .3s var(--v2-bounce);
+}
+html.v2-map .pick-title { font-size: 14px; margin: 0 0 6px; }
+html.v2-map .pick-opt { min-height: 48px; margin: 0 0 7px; padding: 7px 12px; background: #fff; border: var(--v2-line-sm); border-radius: 14px; color: var(--v2-ink); }
+html.v2-map .pick-opt.on { background: var(--v2-yellow); box-shadow: 0 3px 0 var(--v2-ink); }
+html.v2-map .pick-txt b { font-size: 15px; }
+html.v2-map .pick-txt span { font-size: 12.5px; }
+html.v2-map .pick-note { color: var(--v2-muted); font-size: 12px; }
+
 html.v2-map .flex-panel {
   margin-top: 10px; padding: 10px 12px 12px; text-align: left;
   width: 300px; max-width: calc(100vw - 24px); max-height: min(52vh, 420px);

@@ -48,9 +48,9 @@ const FIXED_COORDS = {
     geocodedQuery: 'GSI 京都府京都市中京区天性寺前町525',
   },
   '石川県金沢市七曲町ハ132-1': {
-    lat: 36.504501, lon: 136.717957,
-    osm: '近似：石川県金沢市七曲町（國土地理院 地址檢索只到町）',
-    geocodedQuery: 'GSI 石川県金沢市七曲町',
+    lat: 36.50674, lon: 136.72013,
+    osm: '七菜（金澤市七曲町ハ132-1）的位置，2026-12-21 更正',
+    geocodedQuery: '石川県金沢市七曲町ハ132-1',
   },
   '大阪府大阪市西成区太子1-3-22': {
     lat: 34.648708, lon: 135.50386,
@@ -115,6 +115,16 @@ const FIXED_COORDS = {
   'ユニバーサル・スタジオ・ジャパン 大阪市此花区': { lat: 34.666585, lon: 135.428015, osm: '國土地理院地址檢索：ユニバーサル・スタジオ・ジャパン', geocodedQuery: 'GSI ユニバーサル・スタジオ・ジャパン' },
 };
 
+/* 這趟另外查證過的座標（data/trips/<trip>/coords.json，格式 { "coords": { "<?q= 的內容>": { lat, lon, osm } } }），
+ * 和 FIXED_COORDS 同等優先；整天切換 .day-pick 其他方案的地點放這裡，不必再改程式 */
+const TRIP_COORDS = path.join(TRIP.data, 'coords.json');
+if (fs.existsSync(TRIP_COORDS)) {
+  const extra = JSON.parse(fs.readFileSync(TRIP_COORDS, 'utf8')).coords || {};
+  for (const q of Object.keys(extra)) {
+    if (!FIXED_COORDS[q]) FIXED_COORDS[q] = Object.assign({ geocodedQuery: rel(TRIP_COORDS) }, extra[q]);
+  }
+}
+
 /* 彈性行程各方案（B～E，以及沒有 map-link 的方案 A）的地點座標。
  * 店家座標取食べログ地圖頁，景點與車站用 Nominatim 查過再逐一核對；見 data/plan-coords.json */
 const PLAN_COORDS = path.join(TRIP.root, 'data', 'plan-coords.json');
@@ -178,6 +188,8 @@ function extract() {
   const html = fs.readFileSync(SRC, 'utf8');
   const places = [];
   const slots = [];
+  const dayPicks = {};  // 整天切換 .day-pick：{ <day>: [{ name, attr: 'when'|'bath', title, options: [{ id, ico, b, text }] }] }
+  const slotIds = new Set();
   let order = 0;       // 行程表上的先後順序，地圖同一時間的地點依此排序
   let hotel = null;    // 前一晚住的飯店（最近一張「入住｜」卡片）
 
@@ -224,27 +236,77 @@ function extract() {
     const itemPos = [...sec.matchAll(/<div class="timeline-item/g)].map((m) => m.index);
     const whoOf = (i) => { const l = lanes.find((x) => itemPos[i] > x.start && itemPos[i] < x.end); return l ? l.who : undefined; };
 
-    /* 第 2 天起，每天都從前一晚住的飯店出發，地圖上標 0。
-       當天第一張卡片就是「從飯店出發」的交通或退房時，順便標出發時間 */
-    if (hotel) {
-      const first = items[0] || '';
-      const firstTime = strip((first.match(/<span class="tl-time">([^<]*)<\/span>/) || [])[1] || '');
-      const firstTitle = strip((first.match(/<span class="tl-title">([\s\S]*?)<\/span>/) || [])[1] || '');
-      const leaves = /^[^>]*\bis-move\b/.test(first) || /退房/.test(firstTitle);
-      places.push({
-        day, date, time: firstTime, start: true, startTime: leaves ? firstTime : '',
-        icon: '🏨', title: '出發｜' + hotel.name, ja: '', label: hotel.name,
-        tag: '', kind: 'start', note: '前一晚住的飯店', query: hotel.query, order: order++,
+    /* 整天切換 .day-pick（時間軸上方的大按鈕）：一般的控制卡片的 data-when，.dp-bath 控制 data-bath；
+       兩種可以同時存在（1/9），條件同時生效。地點帶上條件（when: "13"、bath: "2"），地圖頁依選擇顯示 */
+    const picks = [];
+    for (const m of sec.matchAll(/<div class="day-pick([^"]*)"([^>]*)>([\s\S]*?)<\/div>/g)) {
+      const options = [...m[3].matchAll(/<input type="radio" name="([^"]+)" id="([^"]+)"[^>]*>\s*<label[^>]*>([\s\S]*?)<\/label>/g)].map((o) => ({
+        name: o[1], id: o[2],
+        ico: strip((o[3].match(/<span class="dp-ico"[^>]*>([\s\S]*?)<\/span>/) || [])[1] || ''),
+        b: strip((o[3].match(/<b>([\s\S]*?)<\/b>/) || [])[1] || ''),
+        text: strip((o[3].match(/<\/b>([\s\S]*?)(?:<small|<\/span>)/) || [])[1] || ''),
+      }));
+      if (!options.length) continue;
+      picks.push({
+        name: options[0].name, attr: /\bdp-bath\b/.test(m[1]) ? 'bath' : 'when',
+        title: ((m[2].match(/aria-label="([^"]*)"/) || [])[1] || '').replace(/^\d+\/\d+\s*/, ''),
+        options: options.map((o) => ({ id: o.id, ico: o.ico, b: o.b, text: o.text })),
       });
+    }
+    if (picks.length) dayPicks[day] = picks;
+    const condOf = (item) => {
+      const c = {};
+      const when = (item.match(/^[^>]*\bdata-when="([^"]*)"/) || [])[1];
+      const bath = (item.match(/^[^>]*\bdata-bath="([^"]*)"/) || [])[1];
+      if (when) c.when = when;
+      if (bath) c.bath = bath;
+      return c;
+    };
+    const visible = (c, sel) => ['when', 'bath'].every((a) => !c[a] || !sel[a] || c[a].includes(sel[a]));
+    // 每一種選擇的組合（沒有 .day-pick 的天就是一組空的）
+    let combos = [{}];
+    for (const pk of picks) {
+      combos = [].concat(...combos.map((c) => pk.options.map((o, i) => Object.assign({}, c, { [pk.attr]: String(i + 1) }))));
+    }
+
+    /* 第 2 天起，每天都從前一晚住的飯店出發，地圖上標 0。
+       當天第一張卡片就是「從飯店出發」的交通或退房時，順便標出發時間。
+       有 .day-pick 的天，每個方案的第一張卡片不同，出發點各放一個並帶條件 */
+    if (hotel) {
+      const groups = new Map();
+      for (const c of combos) {
+        const first = items.find((it) => visible(condOf(it), c)) || '';
+        const firstTime = strip((first.match(/<span class="tl-time">([^<]*)<\/span>/) || [])[1] || '');
+        const firstTitle = strip((first.match(/<span class="tl-title">([\s\S]*?)<\/span>/) || [])[1] || '');
+        const leaves = /^[^>]*\bis-move\b/.test(first) || /退房/.test(firstTitle);
+        const k = firstTime + '|' + (leaves ? 1 : 0) + '|' + (c.bath || '');
+        if (!groups.has(k)) groups.set(k, { time: firstTime, startTime: leaves ? firstTime : '', bath: c.bath, whens: [] });
+        groups.get(k).whens.push(c.when);
+      }
+      // 不同溫泉選擇但出發時間一樣的併成一個
+      const merged = new Map();
+      for (const g of groups.values()) {
+        const k = g.time + '|' + g.startTime + '|' + g.whens.join('');
+        if (!merged.has(k)) merged.set(k, Object.assign({}, g, { baths: [] }));
+        merged.get(k).baths.push(g.bath);
+      }
+      const count = (attr) => ((picks.find((pk) => pk.attr === attr) || {}).options || []).length;
+      for (const g of merged.values()) {
+        const p = {
+          day, date, time: g.time, start: true, startTime: g.startTime,
+          icon: '🏨', title: '出發｜' + hotel.name, ja: '', label: hotel.name,
+          tag: '', kind: 'start', note: '前一晚住的飯店', query: hotel.query, order: order++,
+        };
+        if (g.whens[0] && g.whens.length < count('when')) p.when = g.whens.join('');
+        if (g.baths[0] && g.baths.length < count('bath')) p.bath = g.baths.join('');
+        places.push(p);
+      }
     }
 
     for (let idx = 0; idx < items.length; idx++) {
       const item = items[idx].split('<div class="day-maps')[0];
-      // 整天切換 .day-pick：地圖只畫第 1 個方案的卡片（data-when 沒有 1 的跳過）
-      const when = (item.match(/^[^>]*\bdata-when="([^"]*)"/) || [])[1];
-      if (when && !when.includes('1')) continue;
-      const bath = (item.match(/^[^>]*\bdata-bath="([^"]*)"/) || [])[1];
-      if (bath && !bath.includes('1')) continue;
+      // 整天切換 .day-pick：每個方案的卡片都收，帶上條件（when／bath），地圖頁依選擇顯示
+      const cond = condOf(item);
       const who = whoOf(idx);
       const isTransport = /^[^>]*\btransport\b/.test(item);
 
@@ -266,7 +328,10 @@ function extract() {
 
       // 彈性行程：places 裡放方案 A 的地點，slots 裡放全部方案
       const isFlex = /^[^>]*\bis-flex\b/.test(item);
-      const slot = isFlex ? 'd' + day + '-' + time.replace(':', '') : undefined;
+      let slot = isFlex ? 'd' + day + '-' + time.replace(':', '') : undefined;
+      // 不同方案在同一個時間各有一張彈性卡時，代號加上條件才不會重複
+      if (slot && slotIds.has(slot)) slot += (cond.bath ? '-b' + cond.bath : '') + (cond.when ? '-w' + cond.when : '');
+      if (slot) slotIds.add(slot);
       const itemOrder = order++;
 
       for (const m of item.matchAll(MAP_LINK)) {
@@ -280,10 +345,11 @@ function extract() {
           note, query, order: itemOrder, slot,
         });
         if (who) places[places.length - 1].who = who;
+        Object.assign(places[places.length - 1], cond);
         if (/^入住｜/.test(title)) hotel = { name: title.replace(/^入住｜/, ''), query };
       }
       if (isFlex) {
-        const sl = extractSlot(item, Object.assign({ id: slot, day, date, time, order: itemOrder }, who ? { who } : {}));
+        const sl = extractSlot(item, Object.assign({ id: slot, day, date, time, order: itemOrder }, who ? { who } : {}, cond));
         // 沒有方案的彈性卡（例如「下午待排」「晚餐未定」）沒有地點，不放進 slots，地圖頁才不會讀到空的 plans
         if (sl.plans.length) slots.push(sl);
       }
@@ -303,7 +369,7 @@ function extract() {
     }
   }
 
-  return { places, slots };
+  return { places, slots, dayPicks };
 }
 
 /* 繁體漢字 → 日文新字體。OSM 的日本資料用日文漢字，
@@ -400,7 +466,7 @@ function extractRecommended() {
 }
 
 (async () => {
-  const { places, slots } = extract();
+  const { places, slots, dayPicks } = extract();
   const recommended = extractRecommended();
   const planPts = [].concat(...slots.map((s) => [].concat(...s.plans.map((p) => p.pts))));
   const planCoords = fs.existsSync(PLAN_COORDS) ? JSON.parse(fs.readFileSync(PLAN_COORDS, 'utf8')).coords || {} : {};
@@ -464,16 +530,17 @@ function extractRecommended() {
   for (const p of all) Object.assign(p, coords[p.query] || {});
 
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
-  fs.writeFileSync(OUT, JSON.stringify({
+  fs.writeFileSync(OUT, JSON.stringify(Object.assign({
     generatedAt: new Date().toISOString().slice(0, 10),
     source: rel(SRC),
     recommendedSource: rel(RECO_SRC),
     attribution: '© OpenStreetMap contributors — 座標由 Nominatim 查詢',
+  }, Object.keys(dayPicks).length ? { dayPicks } : {}, {
     places,
     slots,
     recommended: recommended.filter((r) => r.lat != null),
     unresolved,
-  }, null, 2) + '\n', 'utf8');
+  }), null, 2) + '\n', 'utf8');
 
   console.log('\n新查 ' + hit + ' / 沿用快取 ' + cached + ' / 查無座標 ' + miss);
   const noPts = planPts.filter((p) => p.lat == null);

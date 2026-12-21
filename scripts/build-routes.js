@@ -23,6 +23,14 @@
  *   - OSM 上只有一條 way、沒有 route relation 的路線（摩耶山的空中纜車）寫 "way": <id>；
  *     relation 的站序缺了某一站（神戶市巴士 18 系統沒列三宮）時，用 "stations": { "站名": [緯度, 經度] } 指定
  *
+ * 整天切換 .day-pick（places.json 的 dayPicks；地點帶條件 when／bath）：
+ *   - days[<day>] 是預設（每個選擇都是第 1 個）的走法
+ *   - 其他選擇寫在最上層的 "variants": { "<day>": [ { "when": 2, "bath": 1, "segments": [ …和 days 同樣的格式… ] } ] }
+ *     （沒寫 when 或 bath 的那一組，表示那個選擇選哪個都適用；同一種選擇符合好幾組時全部都用）
+ *   - variants 沒寫到的區段，如果前後兩張卡片和預設完全一樣（同樣的地點），就沿用 days 的走法
+ *   - 輸出的 routes.json 多一個 variants: { "<day>": { "when=2": [...], "bath=2&when=1": [...] } }，地圖頁依選擇取用；
+ *     其他選擇缺區段不會中斷，只印警告，地圖上那一段畫紅色虛線
+ *
  * 用法：
  *   node scripts/build-routes.js            沿用已抓過的 relation 與已算過的步行路徑（存在 scripts/.cache/）
  *   node scripts/build-routes.js --refresh  全部重抓重算
@@ -433,8 +441,11 @@ async function buildLegs(defs, A, B, warn) {
     if (leg.mode === 'walk') {
       await walkTo(end);
     } else if (leg.mode === 'car') {
-      // 接送車直接開到下一站門口（OSRM 開車路徑），不補步行
-      const c = await osrmCar(cursor, end);
+      // 接送車直接開到下一站門口（OSRM 開車路徑），不補步行。
+      // 公車後面還要接電車時，用 "to": [緯度, 經度] 指定下車的地方（"from" 是上車的地方，先走過去）
+      if (leg.from) await walkTo(leg.from);
+      const carEnd = leg.to || end;
+      const c = await osrmCar(cursor, carEnd);
       legs.push({
         mode: 'car',
         // 有班次的公車寫 time（行程表上的實際時刻）；沒寫才用 OSRM 開車估算
@@ -442,7 +453,7 @@ async function buildLegs(defs, A, B, warn) {
           : '｜約 ' + Math.round(c.seconds / 60) + ' 分鐘（' + (c.meters / 1000).toFixed(1) + ' km，OSRM 估算、不含塞車）'),
         coords: c.coords, meters: c.meters,
       });
-      cursor = end;
+      cursor = carEnd;
     } else if (MODES.includes(leg.mode)) {
       const r = await transitLeg(leg);
       await walkTo(r.board);
@@ -467,11 +478,13 @@ async function buildLegs(defs, A, B, warn) {
 }
 
 /* ---------- 當天的項目：行程表上的每一張卡片（有地點的），彈性行程帶全部方案 ---------- */
-function dayItems(data, day) {
+function dayItems(data, day, sel) {
   const items = [];
   const byOrder = new Map();
+  // 整天切換 .day-pick：只留這一種選擇看得到的卡片
+  const on = (p) => ['when', 'bath'].every((a) => !p[a] || !sel || !sel[a] || p[a].includes(sel[a]));
   for (const p of data.places) {
-    if (p.day !== day || !p.time || p.lat == null || p.slot) continue;
+    if (p.day !== day || !p.time || p.lat == null || p.slot || !on(p)) continue;
     const key = p.start ? 'start' : p.time;
     const id = p.start ? 'start' : 'o' + p.order;
     if (!byOrder.has(id)) {
@@ -482,7 +495,7 @@ function dayItems(data, day) {
     byOrder.get(id).variants[0].pts.push(p);
   }
   for (const s of data.slots || []) {
-    if (s.day !== day) continue;
+    if (s.day !== day || !on(s)) continue;
     items.push({
       key: s.time, time: s.time, start: false, order: s.order, slot: s.id, who: s.who,
       variants: s.plans.map((pl) => ({ k: pl.k, pts: pl.pts.filter((pt) => pt.lat != null) })),
@@ -534,33 +547,68 @@ function pickLegs(def, fromK, toK) {
   const warnings = new Set();
   let segCount = 0;
 
+  const variantsOut = {};       // 整天切換 .day-pick 的其他選擇：{ <day>: { 'when=2': [區段…] } }
+  const itemSig = (it) => JSON.stringify(it.variants.map((v) => [v.k, v.pts.map((p) => p.query)]));
+
   const allDays = [...new Set(data.places.map((p) => p.day))].sort((a, b) => a - b);
   for (const day of allDays) {
-    const items = dayItems(data, day);
+    // 每一種選擇的組合；第一組（全部選第 1 個）是預設，沒有 .day-pick 的天只有一組
+    const picks = ((data.dayPicks || {})[day] || []).slice().sort((x, y) => x.attr.localeCompare(y.attr));
+    let combos = [{}];
+    for (const pk of picks) {
+      combos = [].concat(...combos.map((c) => pk.options.map((o, i) => Object.assign({}, c, { [pk.attr]: String(i + 1) }))));
+    }
+    combos.sort((x, y) => (picks.every((pk) => y[pk.attr] === '1') ? 1 : 0) - (picks.every((pk) => x[pk.attr] === '1') ? 1 : 0));
+    const baseGaps = def.days[String(day)];
+    const varDefs = (def.variants || {})[String(day)] || [];
+    let baseItems = null;
+
+    for (let ci = 0; ci < combos.length; ci++) {
+    const sel = combos[ci];
+    const isDefault = ci === 0;
+    const comboKey = picks.map((pk) => pk.attr + '=' + sel[pk.attr]).join('&');
+    const tag = 'Day ' + day + (isDefault ? '' : '（' + comboKey + '）');
+    const items = dayItems(data, day, sel);
     const pointCount = items.length;
     if (pointCount < 2) continue;
-    const gaps = def.days[String(day)];
-    if (!gaps) { errors.push('Day ' + day + ' 沒有路線定義（八天都要定義，地圖不再畫直線）'); continue; }
-    days[day] = [];
+    if (!baseGaps) { if (isDefault) errors.push('Day ' + day + ' 沒有路線定義（八天都要定義，地圖不再畫直線）'); continue; }
+    if (isDefault) baseItems = new Map(items.map((it) => [it.key, itemSig(it)]));
+    // 這一種選擇自己的區段（variants）；找不到時，前後兩張卡片和預設完全一樣才沿用預設的區段
+    const ownGaps = isDefault ? baseGaps
+      : [].concat(...varDefs.filter((v) => picks.every((pk) => v[pk.attr] == null || String(v[pk.attr]) === sel[pk.attr])).map((v) => v.segments || []));
+    const sameAsBase = (it) => baseItems && baseItems.get(it.key) === itemSig(it);
+    const gapFor = (I, J, lane) => findGap(ownGaps, I.key, J.key, lane)
+      || (!isDefault && sameAsBase(I) && sameAsBase(J) ? findGap(baseGaps, I.key, J.key, lane) : undefined);
+    const segsOut = [];
+    if (isDefault) days[day] = segsOut;
+    else (variantsOut[day] = variantsOut[day] || {})[comboKey] = segsOut;
     const seen = new Map();
-    process.stdout.write('Day ' + day + ' ');
+    process.stdout.write(tag + ' ');
 
     const addSeg = async (from, to, legDefs, ctx) => {
       if (from.lat === to.lat && from.lon === to.lon) return;
       const pair = from.query + ' → ' + to.query;
       const sig = JSON.stringify(legDefs);
       if (seen.has(pair)) {
-        if (seen.get(pair) !== sig) warnings.add('Day ' + day + ' 同一對地點有兩種走法（' + ctx + '）：' + pair);
+        if (seen.get(pair) !== sig) warnings.add(tag + ' 同一對地點有兩種走法（' + ctx + '）：' + pair);
         return;
       }
       seen.set(pair, sig);
-      const legs = await buildLegs(legDefs, from, to, (w) => warnings.add('Day ' + day + ' ' + w + '（' + ctx + '）'));
+      let legs;
+      try {
+        legs = await buildLegs(legDefs, from, to, (w) => warnings.add(tag + ' ' + w + '（' + ctx + '）'));
+      } catch (e) {
+        // 預設的走法算不出來就中斷；其他選擇只印警告，地圖上那一段畫紅色虛線
+        if (isDefault) throw e;
+        warnings.add(tag + ' ' + ctx + ' 算不出路線：' + e.message);
+        return;
+      }
       const ids = legs.map((l) => {
         const id = 'L' + hash([l.mode, l.label, l.coords]);
         legsOut[id] = l;
         return id;
       });
-      days[day].push({ from: from.query, to: to.query, legs: ids });
+      segsOut.push({ from: from.query, to: to.query, legs: ids });
       segCount++;
       process.stdout.write('.');
     };
@@ -574,13 +622,14 @@ function pickLegs(def, fromK, toK) {
       // 和後面的項目相連：下一個項目；若中間的彈性行程選了「沒有地點」的方案，也要能跨過去
       for (let j = i + 1; j < seq.length; j++) {
         const J = seq[j];
-        const gap = findGap(gaps, I.key, J.key, lane);
+        const gap = gapFor(I, J, lane);
         const needed = I.variants.some((v) => v.pts.length) && J.variants.some((v) => v.pts.length);
         if (needed) {
           if (!gap) {
             const missing = '{ "from": "' + I.key + '", "to": "' + J.key + '"' + (lane && (I.who || J.who) ? ', "who": "' + lane + '"' : '') + ' }';
-            if (!errors.some((e) => e.includes(missing))) errors.push('Day ' + day + ' 缺少區段定義：' + missing
-              + (j > i + 1 ? '（中間的彈性行程選了沒有地點的方案時會用到）' : ''));
+            const msg = tag + ' 缺少區段定義：' + missing + (j > i + 1 ? '（中間的彈性行程選了沒有地點的方案時會用到）' : '');
+            if (!isDefault) warnings.add(msg);
+            else if (!errors.some((e) => e.includes(missing))) errors.push(msg);
           } else {
             gap._used = true;
             for (const vi of I.variants) {
@@ -598,11 +647,13 @@ function pickLegs(def, fromK, toK) {
         if (J.variants.length && !J.variants.some((v) => !v.pts.length)) break;
       }
     }
-    for (const g of gaps) {
-      if (!g._used) warnings.add('Day ' + day + ' 的區段定義沒被用到（時間可能改了）：' + g.from + ' → ' + g.to);
-      for (const c of g.cases || []) if (!c._used) warnings.add('Day ' + day + ' ' + g.from + ' → ' + g.to + ' 有一個 case 沒被用到：' + JSON.stringify({ from: c.from, to: c.to }));
+    console.log(' ' + segsOut.length + ' 段');
     }
-    console.log(' ' + days[day].length + ' 段');
+    for (const g of (baseGaps || []).concat(...varDefs.map((v) => (v.segments || []).map((g) => Object.assign(g, { _in: JSON.stringify({ when: v.when, bath: v.bath }) }))))) {
+      const where = 'Day ' + day + (g._in ? '（variants ' + g._in + '）' : '');
+      if (!g._used) warnings.add(where + ' 的區段定義沒被用到（時間可能改了）：' + g.from + ' → ' + g.to);
+      for (const c of g.cases || []) if (!c._used) warnings.add(where + ' ' + g.from + ' → ' + g.to + ' 有一個 case 沒被用到：' + JSON.stringify({ from: c.from, to: c.to }));
+    }
   }
 
   [...warnings].forEach((w) => console.log('  ⚠ ' + w));
@@ -611,13 +662,13 @@ function pickLegs(def, fromK, toK) {
     process.exit(1);
   }
 
-  fs.writeFileSync(OUT, JSON.stringify({
+  fs.writeFileSync(OUT, JSON.stringify(Object.assign({
     generatedAt: new Date().toISOString().slice(0, 10),
     source: rel(DEF),
     attribution: '© OpenStreetMap contributors — 鐵路、地鐵、公車的路線取自 OSM route relation，步行路徑由 OSRM 計算',
     legs: legsOut,
     days,
-  }) + '\n', 'utf8');
+  }, Object.keys(variantsOut).length ? { variants: variantsOut } : {})) + '\n', 'utf8');
 
   const size = fs.statSync(OUT).size;
   console.log('\n路線：' + segCount + ' 段、' + Object.keys(legsOut).length + ' 個路段，'

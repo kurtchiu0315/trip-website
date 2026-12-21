@@ -251,10 +251,16 @@
     /* 整天的方案切換 .day-pick：記住選了哪一個（顯示／隱藏由 v2/itinerary.css 的 data-when 處理） */
     document.querySelectorAll('.day-pick').forEach(function (box) {
       var key = window.TRIP.key('dayPick.' + box.querySelector('input').name);
-      try {
-        var saved = document.getElementById(localStorage.getItem(key) || '');
-        if (saved && box.contains(saved)) saved.checked = true;
-      } catch (e) {}
+      var restore = function () {
+        try {
+          var saved = document.getElementById(localStorage.getItem(key) || '');
+          if (saved && box.contains(saved)) saved.checked = true;
+        } catch (e) {}
+      };
+      restore();
+      /* 地圖頁也能換同一個選擇：從地圖按上一頁回來、或地圖開在另一個分頁時跟著更新 */
+      window.addEventListener('pageshow', function (e) { if (e.persisted) restore(); });
+      window.addEventListener('storage', function (e) { if (!e.key || e.key === key) restore(); });
       box.addEventListener('change', function (e) {
         try { localStorage.setItem(key, e.target.id); } catch (err) {}
       });

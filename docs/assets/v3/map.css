@@ -137,6 +137,31 @@ html.v3-map:has(.flex-toggle[aria-expanded="true"]) .home-ctl { display: none; }
   html.v3-map .flex-ctl .flex-panel { border-width: 3px; border-radius: 18px; margin-bottom: 12px; }
 }
 
+/* ---- 整天的方案選單：日期膠囊下面靠左（窄螢幕的圖層鈕在同一列靠右） ---- */
+html.v3-map .leaflet-right .pick-ctl.leaflet-control { margin: 0; float: none; clear: none; }
+html.v3-map .pick-ctl.leaflet-control:not([hidden]) {
+  position: fixed; z-index: 1200; top: calc(var(--v3-bar-top) + 50px + 8px); left: 8px; right: auto;
+  max-width: calc(100vw - 16px); text-align: left; transition: opacity .15s;
+}
+html.v3-map .pick-toggle {
+  min-height: 48px; max-width: calc(100vw - 16px); padding: 6px 14px; border-width: 3px; border-radius: 24px;
+  box-shadow: 0 3px 0 var(--v2-ink); font-size: 15px;
+}
+html.v3-map .pick-toggle[aria-expanded="true"] { background: var(--v2-yellow); }
+html.v3-map .pick-panel {
+  width: 340px; max-width: calc(100vw - 16px); margin-top: 8px; border-width: 3px; overscroll-behavior: contain;
+  max-height: calc(100vh - var(--v3-bar-top) - 50px - 8px - 56px - var(--v3-tab-h) - 24px - env(safe-area-inset-bottom, 0px));
+  animation: none;
+}
+html.v3-map .pick-opt { border-width: 2.5px; }
+@media (max-width: 380px) { html.v3-map .pick-toggle { max-width: calc(100vw - 80px); } }
+/* 寬螢幕左上角有縮放鈕，選單排在它右邊 */
+@media (min-width: 900px) { html.v3-map .pick-ctl.leaflet-control:not([hidden]) { left: 66px; } }
+/* 狀態小提示往下讓；選單打開時不顯示，彈窗打開時選單先隱藏 */
+html.v3-map:has(.pick-ctl:not([hidden])) #status { top: calc(var(--v3-bar-top) + 50px + 8px + 62px); }
+html.v3-map:has(.pick-toggle[aria-expanded="true"]) #status { opacity: 0; }
+html.v3:has(.leaflet-popup) .pick-ctl { opacity: 0; pointer-events: none; }
+
 /* ---- 彈窗：主要按鈕全寬 ---- */
 html.v3 .leaflet-popup-content { min-width: 220px; }
 html.v3 .pop-actions { display: flex; flex-direction: column; flex-wrap: nowrap; gap: 8px; margin-top: 8px; }

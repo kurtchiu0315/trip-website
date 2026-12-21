@@ -361,3 +361,6 @@ html.v3.v3-final .timeline-item > .tl-header > .tl-title,
 html.v3.v3-final .timeline-item.is-move.v3-closed > .tl-header > .tl-title,
 html.v3.v3-final .timeline-item.is-move.v3-closed.v3-next > .tl-header > .tl-title { display: block; -webkit-line-clamp: unset; overflow: visible; overflow-wrap: anywhere; }
 html.v3.v3-final .v3-pill { white-space: normal; overflow: visible; text-overflow: clip; border-radius: 14px; overflow-wrap: anywhere; }
+
+/* 站名小標籤不拆成兩行：拆開時每一段各自加內距，會比標題框寬幾 px（384px 寬的 1/16 交通卡）。整個標籤換到下一行 */
+html.v3 .tl-title .stn { display: inline-block; max-width: 100%; box-sizing: border-box; padding-top: 0; padding-bottom: 0; }
