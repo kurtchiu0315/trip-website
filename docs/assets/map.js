@@ -309,7 +309,12 @@
       .addTo(routeLayer);
     L.polyline(leg.coords, { color: '#000', weight: 20, opacity: 0, interactive: true })
       .bindTooltip(st.icon + ' ' + esc(leg.label), { sticky: true, className: 'route-tip' })
-      .on('click', function (e) { this.openTooltip(e.latlng); })
+      /* 手指點路線：開一個會留在畫面上的小視窗（滑過才出現的提示在手機上一下就消失） */
+      .on('click', function (e) {
+        this.closeTooltip();
+        L.popup({ className: 'route-pop', maxWidth: 240, autoPanPadding: [12, 12] }).setLatLng(e.latlng)
+          .setContent('<div class="pop-note">' + st.icon + ' ' + esc(leg.label).split('｜').join('<br>') + '</div>').openOn(map);
+      })
       .addTo(routeLayer);
 
     // 接送車直接開到門口，沒有上下車站

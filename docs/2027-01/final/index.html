@@ -2598,10 +2598,15 @@
           </div>
           <div class="day-info">
             <h2>Day 11｜1月17日（日）</h2>
-            <p class="date-str">新世界早午餐、難波毛線店，回台（台灣虎航 IT213，18:55 起飛）</p>
+            <p class="date-str">寄放行李後自由活動，回台（台灣虎航 IT213，18:55 起飛）</p>
           </div>
         </div>
         <div class="kind-legend"><span><b style="color:var(--primary)">▌</b>主行程＝已訂或非去不可</span><span><b style="color:var(--on-surface-muted)">┆</b>交通＝移動，不算在行程裡</span><span><b style="color:var(--secondary)">┊</b>彈性＝可左右滑動換方案</span></div>
+
+        <div class="day-pick" role="radiogroup" aria-label="1/17 寄完行李去哪">
+          <input type="radio" name="d11-where" id="d11w-1" checked><label for="d11w-1"><span class="dp-ico" aria-hidden="true">🧶</span><span class="dp-txt"><b>新世界＋難波</b>早午餐、毛線店<small>不用搭遠</small></span></label>
+          <input type="radio" name="d11-where" id="d11w-2"><label for="d11w-2"><span class="dp-ico" aria-hidden="true">⚓</span><span class="dp-txt"><b>大阪港</b>港邊自由活動<small>單程 25 分，¥290</small></span></label>
+        </div>
 
         <div class="timeline">
 
@@ -2640,7 +2645,7 @@
             </a>
           </div>
 
-          <div class="timeline-item is-flex">
+          <div class="timeline-item is-flex" data-when="1">
             <div class="tl-header">
               <span class="tl-time">10:20</span>
               <span class="tl-icon">🍢</span>
@@ -2662,7 +2667,7 @@
             </a>
           </div>
 
-          <div class="timeline-item is-move transport">
+          <div class="timeline-item is-move transport" data-when="1">
             <div class="tl-header">
               <span class="tl-time">12:03</span>
               <span class="tl-icon">🚇</span>
@@ -2678,7 +2683,7 @@
             </div>
           </div>
 
-          <div class="timeline-item is-main">
+          <div class="timeline-item is-main" data-when="1">
             <div class="tl-header">
               <span class="tl-time">12:15</span>
               <span class="tl-icon">🧶</span>
@@ -2694,7 +2699,7 @@
             </a>
           </div>
 
-          <div class="timeline-item is-move transport">
+          <div class="timeline-item is-move transport" data-when="1">
             <div class="tl-header">
               <span class="tl-time">14:17</span>
               <span class="tl-icon">🚇</span>
@@ -2709,6 +2714,59 @@
             </div>
             <div class="tl-tips">
               <div class="tip warn"><span class="tip-ico">⚠️</span><span class="tip-body"><b>14:40 前回到動物園前站</b><br>14:45 拿行李，才趕得上 15:10 的車。</span></div>
+            </div>
+          </div>
+
+          <div class="timeline-item is-move transport" data-when="2">
+            <div class="tl-header">
+              <span class="tl-time">10:31</span>
+              <span class="tl-icon">🚇</span>
+              <span class="tl-title">堺筋線＋中央線｜動物園前 10:31 → 大阪港 10:56</span>
+              <span class="tl-kind move">交通</span>
+            </div>
+            <div class="tl-detail">
+              <p>導遊型交通指引：</p>
+              <ol>
+                <li>動物園前搭<b>堺筋線</b>（2 號月台，往天神橋筋六丁目方向）10:31 → 堺筋本町 10:37，4 站。</li>
+                <li>堺筋本町換<b>中央線</b>（2 號月台，往コスモスクエア、夢洲方向）10:43 → 大阪港 10:56，6 站。</li>
+                <li>全程 25 分，¥290，換 1 次車。下一班 10:37 → 11:04。</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="timeline-item is-main" data-when="2">
+            <div class="tl-header">
+              <span class="tl-time">11:00</span>
+              <span class="tl-icon">⚓</span>
+              <span class="tl-title">大阪港</span>
+              <span class="tl-kind main">主行程</span>
+            </div>
+            <div class="tl-detail">
+              <p>港邊自由活動，早午餐也在這裡吃。可以待到 13:50，約 2 小時 50 分。</p>
+            </div>
+            <a class="map-link" href="https://maps.google.com/maps?q=大阪港駅" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              大阪港站
+            </a>
+          </div>
+
+          <div class="timeline-item is-move transport" data-when="2">
+            <div class="tl-header">
+              <span class="tl-time">13:57</span>
+              <span class="tl-icon">🚇</span>
+              <span class="tl-title">中央線＋堺筋線｜大阪港 13:57 → 動物園前 14:20</span>
+              <span class="tl-kind move">交通</span>
+            </div>
+            <div class="tl-detail">
+              <p>導遊型交通指引：</p>
+              <ol>
+                <li>大阪港搭<b>中央線</b>（1 號月台，往生駒、學研奈良登美丘方向）13:57 → 堺筋本町 14:10，6 站。</li>
+                <li>堺筋本町換<b>堺筋線</b>（1 號月台，往天下茶屋方向）14:13 → 動物園前 14:20，4 站。</li>
+                <li>全程 23 分，¥290。前一班 13:49 → 14:13。</li>
+              </ol>
+            </div>
+            <div class="tl-tips">
+              <div class="tip warn"><span class="tip-ico">⚠️</span><span class="tip-body"><b>13:50 前回到大阪港站</b><br>14:40 前要回到動物園前，14:45 拿行李，才趕得上 15:10 的車。</span></div>
             </div>
           </div>
 

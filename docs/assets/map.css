@@ -543,3 +543,7 @@ body {
 @media (min-width: 640px) {
   .topbar h1 { font-size: 1.15rem; }
 }
+
+/* 點路線後不要出現瀏覽器的黑色焦點框（路線上疊了一條看不見的粗線當觸控範圍） */
+.leaflet-overlay-pane path.leaflet-interactive:focus { outline: none; }
+.route-pop .pop-note { margin: 0; padding-right: 18px; font-weight: 700; }

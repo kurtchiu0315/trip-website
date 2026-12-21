@@ -430,7 +430,9 @@ async function buildLegs(defs, A, B, warn) {
       const c = await osrmCar(cursor, end);
       legs.push({
         mode: 'car',
-        label: (leg.label || '接送車') + '｜約 ' + Math.round(c.seconds / 60) + ' 分鐘（' + (c.meters / 1000).toFixed(1) + ' km，OSRM 估算、不含塞車）',
+        // 有班次的公車寫 time（行程表上的實際時刻）；沒寫才用 OSRM 開車估算
+        label: (leg.label || '接送車') + (leg.time !== undefined ? (leg.time ? '｜' + leg.time : '')
+          : '｜約 ' + Math.round(c.seconds / 60) + ' 分鐘（' + (c.meters / 1000).toFixed(1) + ' km，OSRM 估算、不含塞車）'),
         coords: c.coords, meters: c.meters,
       });
       cursor = end;
@@ -439,7 +441,7 @@ async function buildLegs(defs, A, B, warn) {
       await walkTo(r.board);
       legs.push({
         mode: leg.mode,
-        label: (leg.label || r.service) + '｜' + leg.board + ' → ' + leg.alight,
+        label: (leg.label || r.service) + '｜' + leg.board + ' → ' + leg.alight + (leg.time ? '｜' + leg.time : ''),
         from: leg.board, to: leg.alight,
         coords: r.coords,
         meters: r.meters,
