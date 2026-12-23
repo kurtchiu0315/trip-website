@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21",
+  "generatedAt": "2026-12-23",
   "source": "docs/2027-01/final/index.html",
   "recommendedSource": "data/attractions.json",
   "attribution": "© OpenStreetMap contributors — 座標由 Nominatim 查詢",
@@ -876,9 +876,9 @@
     {
       "day": 4,
       "date": "2027-01-10",
-      "time": "10:30",
+      "time": "11:00",
       "icon": "🦪",
-      "title": "近江町市場早午餐：現烤干貝、烤蝦、蟹肉可樂餅",
+      "title": "近江町市場：現烤干貝、海鮮",
       "ja": "",
       "label": "近江町市場",
       "tag": "彈性",
@@ -886,7 +886,7 @@
       "note": "",
       "query": "近江町市場",
       "order": 72,
-      "slot": "d4-1030",
+      "slot": "d4-1100",
       "lat": 36.571866,
       "lon": 136.655778,
       "osm": "近江町市場, 国道157号, 彦三町二丁目, 下堤町, 金沢市, 石川県, 920-0907, 日本",
@@ -2088,16 +2088,16 @@
       ]
     },
     {
-      "id": "d4-1030",
+      "id": "d4-1100",
       "day": 4,
       "date": "2027-01-10",
-      "time": "10:30",
+      "time": "11:00",
       "order": 72,
       "plans": [
         {
           "k": "A",
           "icon": "🦪",
-          "title": "近江町市場早午餐：現烤干貝、烤蝦、蟹肉可樂餅",
+          "title": "近江町市場：現烤干貝、海鮮",
           "head": "",
           "pts": [
             {
